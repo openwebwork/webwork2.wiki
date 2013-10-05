@@ -17,7 +17,7 @@
    * cd .../webwork2/webwork3/environment/
    * `cp development.yml.dist  development.yml`
    * Edit file: `webwork2/webwork3/environment/development.yml` 
-     *  Replaceme
+     *  Replacements
          * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
          * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
 * Configure proxy on apache so that it communicates with Dancer
