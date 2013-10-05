@@ -28,13 +28,13 @@
         * or use a2enmod  or symlinks to enable these modules (e.g. in ubuntu)
     * Add this to webwork2/conf/webwork.apache2-config   just after the <Perl>... </Perl> section:
     * These lines are in webwork.apache2-config.dist where they are commented out.
-  ProxyPass /webwork3 http://localhost:3000
+  ```ProxyPass /webwork3 http://localhost:3000
   ProxyPassReverse /webwork3 http://localhost:3000
 
   <Proxy *>
       Order allow,deny
       Allow from all
-  </Proxy>* Permissions
+  </Proxy>* Permissions```
 
    * set chmod 777 webwork2/logs/debug.log -- so that both Dancer and apache can write to log
    * if this is a brand new installation there are other permissions that need to be set on webwork2 directories
