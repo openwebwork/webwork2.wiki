@@ -1,24 +1,23 @@
 ###  Instructions for installing WeBWorK3 (Peter Staab's new UI )
 
 *  Use git to pull the branch with new features from Peter Staab's github account
-   *  cd ..../webwork/webwork2/
-   *  git remote add pstaab   http://github.com/pstaabp/webwork2.git -- add Peter's github as remote pstaab
-   *  git fetch pstaab   -- update data from Peter's github
-   *  git branch -t features/new-ui pstaab/features/new-ui  -- create a local branch which tracks Peter's repo
-   *  git checkout features/new-ui   -- checkout this local branch
-   *  git pull                       -- get recent updates (probably not needed this first time)
+   *  `cd ..../webwork/webwork2/`
+   *  `git remote add pstaab   http://github.com/pstaabp/webwork2.git` -- add Peter's github as remote pstaab
+   *  `git fetch pstaab`   -- update data from Peter's github
+   *  `git branch -t features/new-ui pstaab/features/new-ui`  -- create a local branch which tracks Peter's repo
+   *  `git checkout features/new-ui`   -- checkout this local branch
+   *  `git pull`                       -- get recent updates (probably not needed this first time)
 *  Install Dancer and it's dependencies
-   * (sudo) cpan Template  -- (uses gcc-4.2 to compile -- this caused problems on the Mac)
+   * (sudo) `cpan Template`  -- (uses gcc-4.2 to compile -- this caused problems on the Mac)
         *  Fix:  create a link  in /usr/bin   gcc-4.2 ----> gcc 
-   * cpan Dancer::Plugin::Database
+   * `cpan Dancer::Plugin::Database`
    *  possibly   cpan Find::File::Rule ?
-   * cpan Dancer -- install Dancer
+   * `cpan Dancer` -- install Dancer
 * Configure Dancer
-   * webwork2/webwork3/environment/development.yml 
-   *  Addition
-       * webwork_dir: /opt/webwork/webwork2   -- define toplevel webwork directory
-   *  Replacement
-       * plugins:Database:password: "password"  -- replace password with the webworkWrite password for mysql
+   * Edit file: `webwork2/webwork3/environment/development.yml` 
+     *  Replacement
+         * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
+         * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
 * Configure proxy on apache so that it communicates with Dancer
     * Make sure the mod_proxy and mod_proxy_http are installed and turned on for apache. 
         * In the httpd.conf file -- the locations of the .so files may vary.
