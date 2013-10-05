@@ -37,14 +37,14 @@ ProxyPassReverse /webwork3 http://localhost:3000
    * cd .../webwork2/webwork3/bin
    * perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl  -- pass library locations
    * Output : [23094]  core @0.000015> 
-loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer/Handler.pm l. 45
-[23094]  core @0.000281> loading handler 'Dancer::Handler::Standalone' in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer.pm l. 483
->> Dancer 1.3118 server 23094 listening on http://0.0.0.0:3000
->> Dancer::Plugin::Database::Core (0.04)
->> Dancer::Plugin::Database::Core::Handle (0.02)
->> Dancer::Plugin::Database (2.08)
->> Dancer::Plugin::Ajax (1.00)
-== Entering the development dance floor ...
+       * loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer/Handler.pm l. 45
+       * [23094]  core @0.000281> loading handler 'Dancer::Handler::Standalone' in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer.pm l. 483
+       * >> Dancer 1.3118 server 23094 listening on http://0.0.0.0:3000
+       * >> Dancer::Plugin::Database::Core (0.04)
+       * >> Dancer::Plugin::Database::Core::Handle (0.02)
+       * >> Dancer::Plugin::Database (2.08)
+       * >> Dancer::Plugin::Ajax (1.00)
+       * == Entering the development dance floor ...
 
 
 
