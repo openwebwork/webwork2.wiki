@@ -11,6 +11,7 @@
    * (sudo) cpan Template  -- (uses gcc-4.2 to compile -- this caused problems on the Mac)
         *  Fix:  create a link  in /usr/bin   gcc-4.2 ----> gcc 
    * cpan Dancer::Plugin::Database
+   *  possibly   cpan Find::File::Rule ?
    * cpan Dancer -- install Dancer
 * Configure Dancer
    * webwork2/webwork3/environment/development.yml 
