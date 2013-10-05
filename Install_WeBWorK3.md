@@ -18,8 +18,9 @@
    * `cp development.yml.dist  development.yml`
    * Edit file: `webwork2/webwork3/environment/development.yml` 
      *  Replacements
-         * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
          * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
+         * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
+ 
 * Configure proxy on apache so that it communicates with Dancer
     * Make sure the mod_proxy and mod_proxy_http are installed and enabled for apache (not commented out).
         * In the httpd.conf file -- the locations of the .so files may vary.
@@ -66,6 +67,5 @@ loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/pe
 
 
 * Report issues using "Bugs"  button in new-ui
-
 
 
