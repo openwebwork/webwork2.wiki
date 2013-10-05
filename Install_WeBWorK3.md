@@ -58,8 +58,14 @@ loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/pe
   == Entering the development dance floor ...
 ```
 
+* Tests:
+   * (assuming running on local host)
+   * localhost:3000   -- should give error page signed by Dancer -- Dancer is running
+   * localhost/webwork3  -- should give the same error page signed by Dancer -- Proxy redirect to Dancer works
+   * localhost/webwork2   -- choose your course -- everything will work perfectly!!!!
+
+
+* Report issues using "Bugs"  button in new-ui
 
 
 
-
-### # Initial issues for WeBWorK3 (Oct 5, 2013)
