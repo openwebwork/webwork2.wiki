@@ -46,6 +46,7 @@
 * Start Dancer from command line and run it in background
    * cd .../webwork2/webwork3/bin
    * `(perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl &)`  -- pass library locations
+   * (or run  the .../webwork2/webwork3/bin/startDancer script
    * Sample Output : 
 ```
 [23094]  core @0.000015> 
