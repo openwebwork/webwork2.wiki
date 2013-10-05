@@ -28,29 +28,34 @@
         * or use a2enmod  or symlinks to enable these modules (e.g. in ubuntu)
     * Add this to webwork2/conf/webwork.apache2-config   just after the <Perl>... </Perl> section:
     * These lines are in webwork.apache2-config.dist where they are commented out.
-  ```ProxyPass /webwork3 http://localhost:3000
+  
+```
+  ProxyPass /webwork3 http://localhost:3000
   ProxyPassReverse /webwork3 http://localhost:3000
-
   <Proxy *>
       Order allow,deny
       Allow from all
-  </Proxy>* Permissions```
-
-   * set chmod 777 webwork2/logs/debug.log -- so that both Dancer and apache can write to log
+  </Proxy>
+```
+* Permissions
+   * cd .../webwork2/logs
+   * `chmod 777 debug.log` -- so that both Dancer and apache can write to log
    * if this is a brand new installation there are other permissions that need to be set on webwork2 directories
 * Restart apache and webwork
-* Start Dancer
+* Start Dancer from command line and run it in background
    * cd .../webwork2/webwork3/bin
-   * perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl  -- pass library locations
-   * Output : [23094]  core @0.000015> 
-       * loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer/Handler.pm l. 45
-       * [23094]  core @0.000281> loading handler 'Dancer::Handler::Standalone' in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer.pm l. 483
-       * >> Dancer 1.3118 server 23094 listening on http://0.0.0.0:3000
-       * >> Dancer::Plugin::Database::Core (0.04)
-       * >> Dancer::Plugin::Database::Core::Handle (0.02)
-       * >> Dancer::Plugin::Database (2.08)
-       * >> Dancer::Plugin::Ajax (1.00)
-       * == Entering the development dance floor ...
+   * `(perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl &)`  -- pass library locations
+   * Sample Output : 
+```
+[23094]  core @0.000015> 
+loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer/Handler.pm l. 45
+[23094]  core @0.000281> loading handler 'Dancer::Handler::Standalone' in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer.pm l. 483
+>> Dancer 1.3118 server 23094 listening on http://0.0.0.0:3000
+>> Dancer::Plugin::Database::Core (0.04)
+>> Dancer::Plugin::Database::Core::Handle (0.02)
+>> Dancer::Plugin::Database (2.08)
+>> Dancer::Plugin::Ajax (1.00)
+  == Entering the development dance floor ...
 
 
 
