@@ -1,7 +1,7 @@
 ###  Instructions for installing WeBWorK3 (Peter Staab's new UI )
 
 *  Use git to pull the branch with new features from Peter Staab's github account
-   *  `cd ..../webwork/webwork2/`
+   *  cd ..../webwork/webwork2/
    *  `git remote add pstaab   http://github.com/pstaabp/webwork2.git` -- add Peter's github as remote pstaab
    *  `git fetch pstaab`   -- update data from Peter's github
    *  `git branch -t features/new-ui pstaab/features/new-ui`  -- create a local branch which tracks Peter's repo
@@ -14,23 +14,28 @@
    *  possibly   cpan Find::File::Rule ?
    * `cpan Dancer` -- install Dancer
 * Configure Dancer
+   * cd .../webwork2/webwork3/environment/
+   * `cp development.yml.dist  development.yml`
    * Edit file: `webwork2/webwork3/environment/development.yml` 
-     *  Replacement
+     *  Replaceme
          * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
          * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
 * Configure proxy on apache so that it communicates with Dancer
-    * Make sure the mod_proxy and mod_proxy_http are installed and turned on for apache. 
+    * Make sure the mod_proxy and mod_proxy_http are installed and enabled for apache (not commented out).
         * In the httpd.conf file -- the locations of the .so files may vary.
-          * LoadModule proxy_module ( modules/mod_proxy.so)
-          * LoadModule proxy_http_module (modules/mod_proxy_http.so )
+            * `LoadModule proxy_module ( modules/mod_proxy.so)`
+            * `LoadModule proxy_http_module (modules/mod_proxy_http.so )`
+        * or use a2enmod  or symlinks to enable these modules (e.g. in ubuntu)
     * Add this to webwork2/conf/webwork.apache2-config   just after the <Perl>... </Perl> section:
-    * ProxyPass /webwork3 http://localhost:3000
-ProxyPassReverse /webwork3 http://localhost:3000
+    * These lines are in webwork.apache2-config.dist where they are commented out.
+  ProxyPass /webwork3 http://localhost:3000
+  ProxyPassReverse /webwork3 http://localhost:3000
 
-<Proxy *>
+  <Proxy *>
       Order allow,deny
       Allow from all
-</Proxy>* Permissions
+  </Proxy>* Permissions
+
    * set chmod 777 webwork2/logs/debug.log -- so that both Dancer and apache can write to log
    * if this is a brand new installation there are other permissions that need to be set on webwork2 directories
 * Restart apache and webwork
