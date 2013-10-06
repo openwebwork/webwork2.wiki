@@ -45,8 +45,9 @@
 * Restart apache and webwork
 * Start Dancer from command line and run it in background
    * cd .../webwork2/webwork3/bin
-   * `(perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl &)`  -- pass library locations
+   * `perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl`  -- pass library locations
    * (or run  the .../webwork2/bin/startDancer script if the library locations are correct in that script)
+   * (or run as a background script `(perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl &)`
    * Sample Output : 
 ```
 [23094]  core @0.000015> 
@@ -59,14 +60,20 @@ loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/pe
 >> Dancer::Plugin::Ajax (1.00)
   == Entering the development dance floor ...
 ```
-
+Keep this window open to see error messages from Dancer.  Use control-C to end the job and close
+Dancer, unless you have set Dancer up as a background job.
 * Tests:
    * (assuming running on local host)
-   * localhost:3000   -- should give error page signed by Dancer -- Dancer is running
-   * localhost/webwork3  -- should give the same error page signed by Dancer -- Proxy redirect to Dancer works
+   * localhost:3000   
+       * should return error page 
+       * messages should appear in the window running dancer
+       * means Dancer is running
+   * localhost/webwork3 
+       * should give the same error page signed by Dancer 
+       * messages should appear in the window running dancer
+       * Proxy redirect to Dancer works
    * localhost/webwork2   -- choose your course -- everything will work perfectly!!!!
 
 
 * Report issues using "Bugs"  button in new-ui
-
 
