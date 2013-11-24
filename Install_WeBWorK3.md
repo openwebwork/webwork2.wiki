@@ -39,7 +39,7 @@
   </Proxy>
 ```
 * Permissions
-   * cd .../webwork2/logs
+   * cd .../logs
    * `chmod 777 debug.log` -- so that both Dancer and apache can write to log
    * if this is a brand new installation there are other permissions that need to be set on webwork2 directories
 * Restart apache and webwork
@@ -76,4 +76,6 @@ Dancer, unless you have set Dancer up as a background job.
 
 
 * Report issues using "Bugs"  button in new-ui
+=== What could possibly go wrong? ===
+* I have a request to install CPAN module Path::Class
 
