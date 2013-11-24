@@ -14,7 +14,7 @@
    *  possibly   cpan Find::File::Rule ?
    * `cpan Dancer` -- install Dancer
 * Configure Dancer
-   * cd .../webwork2/webwork3/environment/
+   * cd .../webwork2/webwork3/environments/
    * `cp development.yml.dist  development.yml`
    * Edit file: `webwork2/webwork3/environment/development.yml` 
      *  Replacements
