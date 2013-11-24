@@ -76,6 +76,6 @@ Dancer, unless you have set Dancer up as a background job.
 
 
 * Report issues using "Bugs"  button in new-ui
-=== What could possibly go wrong? ===
+## What could possibly go wrong?
 * I have a request to install CPAN module Path::Class
 
