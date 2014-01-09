@@ -39,6 +39,21 @@ This page explains how to deploy WW3 in a more robust manner than as a standalon
 
     Also, make sure that the log locations are writeable by www-data (or the wwdata group).  
 
+4. Change the session type for dancer
+
+   Dancer comes standard using the simple session, however they do not persist.  One alternative is the YAML session. Comment out the session: 'simple' line in either `/opt/webwork/webwork2/webwork3/environments/development.yml` or `/opt/webwork/webwork2/webwork3/environments/production.yml` (whichever is used) and add YAML.  It should look like:
+
+    ````
+    # use the simple session
+    # session: "Simple" 
+
+    # use a YAML session
+    session: "YAML"
+    session_dir: "/tmp/dancer-sessions"
+    ````
+
+    and of course the session directory can be changed to other options. 
+
 4. Add all webwork libraries to the PERL5LIB variable.  Add the following line to the file `/etc/environment`
 
     ````
