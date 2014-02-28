@@ -8,7 +8,7 @@ There also are a number of temporary branches in this model, and these include h
 
 All of these branches are described in more detail in the sections below.
 
-[** this needs to break into sections for people *using* WeBWorK, and those *developing* webwork.  Not sure what the right breakdown is**]
+[**This needs to break into sections for people *using* WeBWorK, and those *developing* webwork.  Not sure what the right breakdown is**]
 
 Things to include:
 * Which branch to check out
