@@ -1,11 +1,11 @@
 ###  Instructions for installing WeBWorK3 (Peter Staab's new UI )
 
-*  Use git to pull the branch with new features from Peter Staab's github account
+*  Use git to pull the branch with new features from the openwebwork account
    *  cd ..../webwork/webwork2/
-   *  `git remote add pstaab   http://github.com/pstaabp/webwork2.git` -- add Peter's github as remote pstaab
-   *  `git fetch pstaab`   -- update data from Peter's github
-   *  `git branch -t features/new-ui pstaab/features/new-ui`  -- create a local branch which tracks Peter's repo
-   *  `git checkout features/new-ui`   -- checkout this local branch
+   *  `git remote add openwebwork   http://github.com/openwebwork/webwork2.git` -- add the openwebwork github as remote
+   *  `git fetch openwebwork`   -- update data from Peter's github
+   *  `git branch -t ww3 openwebwork/ww3`  -- create a local branch which tracks the WW3 repo
+   *  `git checkout ww3`   -- checkout this local branch
    *  `git pull`                       -- get recent updates (probably not needed this first time)
 *  Install Dancer and it's dependencies
    * (sudo) `cpan Template`  -- (uses gcc-4.2 to compile -- this caused problems on the Mac)
