@@ -1,0 +1,391 @@
+WeBWorK::DB::Record::Achievement
+---------
+Represents an achievement record containing data for an achievement. 
+```
+	    achievement_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    course_id  => { type=>"INT NOT NULL", key=>1 },
+	    name                      => { type=>"TEXT" },
+	    description               => { type=>"TEXT" },
+	    tags                      => { type=>"TEXT" },
+	    points                    => { type=>"INT"  },
+	    test                      => { type=>"TEXT" },
+	    icon                      => { type=>"TEXT" },
+	    category                  => { type=>"TEXT" },
+	    enabled                   => { type=>"INT"  },
+	    max_counter               => { type=>"INT"  },
+	    number                    => { type=>"INT NON NULL" },
+```
+
+WeBWorK::DB::Record::Course
+-----------------
+This represents a course.  
+```
+	    course_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp         => { type=>"TIMESTAMP" },
+	    course_name       => { type=>"INT", key=>1},
+            start_date        => { type=>"BIGINT" },
+	    end_date          => { type=>"BIGINT" },
+            status            => { type=>"INT" },
+            description       => { type=>"TEXT"},
+	    state             => { type=>"INT"},
+	    tags              => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::Depths;
+----------
+This represents a depths record. 
+use base WeBWorK::DB::Record;
+```
+	    depths_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    md5   => { type=>"CHAR(33) NOT NULL", key=>1 },
+	    depth => { type=>"SMALLINT" },
+```
+
+WeBWorK::DB::Record::GlobalUserAchievement
+-------------------
+This represents global achievement data for a user.  It has a one to one relationship with User
+```
+	    global_user_achievement_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_id             => { type=>"INT NOT NULL", key=>1 },
+	    achievement_points  => { type=>"INT" },
+	    next_level_points   => { type=>"INT" },
+	    level_achievement_id => { type=>"TEXT" },
+	    # VARCHAR(1024) is only supported by MySQL version 5.0.3 and 
+	    # later, but it makes freezing and thawing safer to have 
+	    # more available characters
+	    frozen_hash         => { type=>"VARCHAR(1024)" },
+	    facebooker          => { type=>"INT" },
+```
+
+WeBWorK::DB::Record::Key;
+-----------------------
+This is a record in the Key database. 
+```
+	    key_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"INT NOT NULL" },
+	    user_id   => { type=>"INT NOT NULL", key=>1 },
+	    key       => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::LocationAddresses;
+-----------------------------
+This is a location address.  It is has a many to one relationship with Locations
+```
+	    location_address_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    location_id => { type=>"INT NOT NULL", key=> 1 },
+	    ip_mask     => { type=>"VARCHAR(255)", key=> 1 },
+```
+
+WeBWorK::DB::Record::Locations;
+----------------------
+This is a location entry.  
+```
+	    location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    location_name => { type=>"TEXT", key=>1 },
+	    description => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::Password;
+-----------------------
+This is a password entry.  It has a one to one relationship with User
+```
+	    password_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_id  => { type=>"INT NOT NULL", key=>1 },
+	    password => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::PastAnswer;
+--------------------------
+This represents a past answer.  It has a many to one relationship with UserProblem
+```
+	    past_answer_id         => {   type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp         => { type=>"TIMESTAMP" }, 
+	    user_problem_id   => { type=>"INT NOT NULL", key=>1},	
+	    source_file       => { type=>"TEXT"},
+	    problem_seed  => { type=>"INT" },
+	    status        => { type=>"FLOAT" },
+	    num_correct   => { type=>"INT" },
+	    num_incorrect => { type=>"INT" },
+	    scores            => { type=>"TINYTEXT"}, 
+	    answer_string     => { type=>"VARCHAR(5012)"},
+	    comment_string    => { type=>"VARCHAR(5012)"},    
+```
+
+WeBWorK::DB::Record::Permission;
+````
+This is a permission.
+```
+	    permission_id => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    permission_name    => { type=>"TINYBLOB NOT NULL", key=>1 },
+            description => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::PermissionLevel;
+````
+This is a permission level.  It has a one to one relationship with pairs of UserCourse and Permission entries. 
+```
+	    permission_level_id => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_course_id    => { type=>"INT NOT NULL", key=>1 },
+            permission_id     => { type=>"INT NOT NULL", key=>1 },
+	    permission => { type=>"INT" },
+```
+
+WeBWorK::DB::Record::Problem;
+------------------
+This represents a problem.  It has a many to one relationship with Set. 
+
+```
+	    problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_number => { type=>"INT NOT NULL" },
+            problem_name => { type=>"TEXT" },
+            description => { type=>"TEXT" }, 
+	    source_file  => { type=>"TEXT" },
+	    value        => { type=>"INT" },
+	    max_attempts => { type=>"INT" },
+	    flags => { type =>"TEXT" },
+```
+
+WeBWorK::DB::Record::ProblemPool;
+---------------------
+This is a problem pool record.  It has a many to one relationship with Set. 
+```
+	    problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_number => { type=>"INT NOT NULL" },
+	    flags => { type =>"TEXT" },
+```
+
+WeBWorK::DB::Record::ProblemPoolProblem 
+----------------
+This represents a problem in a problem pool.  It has a one to one relationship between pairs of Problem and ProblemPool. 
+```
+	    problem_pool_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    problem_pool_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_id       => { type=>"INT NOT NULL", key=>1 },
+```
+
+WeBWorK::DB::Record::ProblemVersion;
+-------------------
+This represents a particular version of a problem.  It has a one to one relationship between pairs of SetVersion and Problem 
+```
+	    problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_version_id   => { type=>"INT NOT NULL", key=>1 },
+	    problem_id    => { type=>"INT NOT NULL", key=>1 },
+	    @nonkeyfields,
+```
+
+WeBWorK::DB::Record::SetGateway;
+--------------------
+This holds information for a gateway set.  It has a maybe to one relationship with Set.  (Gateway sets will have this extra information joined on to their set data). 
+```
+	    set_gateway_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_id  => { type=>"INT NOT NULL", key=>1 },
+	    attempts_per_version      => { type=>"INT" },
+	    time_interval             => { type=>"INT" },
+	    versions_per_interval     => { type=>"INT" },
+	    version_time_limit        => { type=>"INT" },
+	    version_creation_time     => { type=>"BIGINT" },
+	    problem_randorder         => { type=>"INT" },
+	    version_last_attempt_time => { type=>"BIGINT" },
+	    problems_per_page         => { type=>"INT" },
+	    hide_score                => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
+	    hide_score_by_problem     => { type=>"ENUM('N','Y')" },
+	    hide_work                 => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
+	    time_limit_cap            => { type=>"ENUM('0','1')" },
+	    restrict_ip               => { type=>"ENUM('No','RestrictTo','DenyFrom') DEFAULT 'No'" },
+	    relax_restrict_ip         => { type=>"ENUM('No','AfterAnswerDate','AfterVersionAnswerDate') DEFAULT 'No'" },
+	    restricted_login_proctor  => { type=>"ENUM('No','Yes')" },
+```
+
+WeBWorK::DB::Record::SetLocations;
+------------------------
+Represents a valid location for a set.  Has a one to one relationship between pairs of Set and Locations
+```
+	    set_location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_id      => { type=>"INT NOT NULL", key=>1 },
+	    location_id => { type=>"INT NOT NULL", key=>1 },
+```
+
+WeBWorK::DB::Record::Set;
+---------------------
+Represents data for a set.  Has a many to one relationship with Course.  
+```
+	    set_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    course_id  => { type=>"INT NOT NULL", key=>1 },
+	    set_name                  => { type=>"TEXT"},
+	    set_header                => { type=>"TEXT" },
+	    hardcopy_header           => { type=>"TEXT" },
+	    open_date                 => { type=>"BIGINT" },
+	    due_date                  => { type=>"BIGINT" },
+	    answer_date               => { type=>"BIGINT" },
+	    visible                   => { type=>"INT" },
+	    enable_reduced_scoring    => { type=>"INT" },
+	    assignment_type           => { type=>"TEXT" },
+	    description               => { type=>"TEXT" },
+	    tags                      => { type=>"TEXT" },
+	    restricted_release	      => { type=>"TEXT" },
+	    restricted_status	      => { type=>"FLOAT" },
+	    hide_hint                 => { type=>"INT" },
+```
+
+WeBWorK::DB::Record::Setting;
+-----------------------
+Represents a course setting. Has a many to one relationship with Course
+```
+	    setting_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+            course_id => {type=>"INT NOT NULL" }
+	    name  => { type=>"VARCHAR(255) NOT NULL", key=>1 },
+	    value => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::SetVersion;
+------------------
+Represents a particular version of a users set.  Has a many to one relationship with UserSet
+```
+	    set_version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_set_id => { type=>"INT NOT NULL", key=>1 },
+	    version_number => { type=>"INT NOT NULL" },
+	    @nonkeyfields,
+```
+
+package WeBWorK::DB::Record::UserAchievement;
+---------------------------
+Represents user data for an achievement.  Has a one to one relationship with pairs of User and Achievement.
+```
+	    user_achievement_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_id        => { type=>"INT", key=>1 },
+	    achievement_id => { type=>"INT", key=>1 },
+	    earned                    => { type=>"INT" },
+	    counter                   => { type=>"INT" },
+	    # VARCHAR(1024) is only supported by MySQL version 5.0.3 and 
+	    # later, but it makes freezing and thawing safer to have 
+	    # more available characters
+	    frozen_hash               => { type=>"VARCHAR(1024)" },
+```
+
+WeBWorK::DB::Record::UserCourse;
+-----------------
+Represents a user in a course.  Has a one to one relationship with pairs of User and Course. 
+```
+	    user_course_id         => { type=>"INT AUTO_INCREMENT", key=>1},
+	    timestamp         => { type=>"TIMESTAMP" },
+	    user_id           => { type=>"INT NOT NULL" },
+	    course_id         => { type=>"INT NOT NULL" },
+	    status        => { type=>"TEXT" },
+	    section       => { type=>"TEXT" },
+	    recitation    => { type=>"TEXT" },
+	    comment       => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::User;
+----------------
+Represents a user
+```
+	    user_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_name       => { type=>"TINYBLOB NOT NULL", key=>1 },
+	    first_name    => { type=>"TEXT" },
+	    last_name     => { type=>"TEXT" },
+	    email_address => { type=>"TEXT" },
+	    student_id    => { type=>"TEXT" },
+	    tags          => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::UserProblem;
+-----------
+Represents user data for a particular problem.  Has a one to one relationship with pairs of User and Problem. 
+```
+	    user_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_id    => { type=>"INT NOT NULL", key=>1 },
+	    source_file   => { type=>"TEXT" },
+	    # FIXME i think value should be able to hold decimal values...
+	    value         => { type=>"INT" },
+	    max_attempts  => { type=>"INT" },
+	    problem_seed  => { type=>"INT" },
+	    status        => { type=>"FLOAT" },
+	    attempted     => { type=>"INT" },
+	    last_answer   => { type=>"TEXT" },
+	    num_correct   => { type=>"INT" },
+	    num_incorrect => { type=>"INT" },
+	    sub_status    => { type=>"FLOAT" },    # A subsidiary status used to implement the reduced scoring period
+	    #a field for flags which need to be set 
+	    flags => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::UserSetGateway 
+---------------------
+represents the gateway portion from the user set table.  This has a maybe to one relationship with UserSet and is meant to be joined with UserSet for gateway type sets. 
+```
+	    user_set_gateway_id  => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_set_id => { type=>"INT NOT NULL", key=>1 },
+	    attempts_per_version      => { type=>"INT" },
+	    time_interval             => { type=>"INT" },
+	    versions_per_interval     => { type=>"INT" },
+	    version_time_limit        => { type=>"INT" },
+	    version_creation_time     => { type=>"BIGINT" },
+	    problem_randorder         => { type=>"INT" },
+	    version_last_attempt_time => { type=>"BIGINT" },
+	    problems_per_page         => { type=>"INT" },
+	    hide_score                => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
+	    hide_score_by_problem     => { type=>"ENUM('N','Y')" },
+	    hide_work                 => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
+	    time_limit_cap            => { type=>"ENUM('0','1')" },
+	    restrict_ip               => { type=>"ENUM('No','RestrictTo','DenyFrom')" },
+	    relax_restrict_ip         => { type=>"ENUM('No','AfterAnswerDate','AfterVersionAnswerDate')" },
+	    restricted_login_proctor  => { type=>"ENUM('No','Yes')" },
+```
+
+WeBWorK::DB::Record::UserSetLocations 
+---------------
+Represents a valid location for a UserSet.  Has a one to one relationship with pairs of UserSet and Locations
+```
+	    user_set_location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_set_id     => { type=>"INT NOT NULL", key=>1 },
+	    location_id => { type=>"INT NOT NULL", key=>1 },
+```
+
+WeBWorK::DB::Record::UserSet;
+-------------------
+Represents user data for a set.  Has a one to one relationship with pairs of User and Set
+```
+	    user_set_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_id                   => { type=>"INT NOT NULL", key=>1 },
+	    set_id                    => { type=>"INT NOT NULL", key=>1 },
+	    psvn                      => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT" },
+	    set_header                => { type=>"TEXT" },
+	    hardcopy_header           => { type=>"TEXT" },
+	    open_date                 => { type=>"BIGINT" },
+	    due_date                  => { type=>"BIGINT" },
+	    answer_date               => { type=>"BIGINT" },
+	    visible                   => { type=>"INT" },
+	    enable_reduced_scoring    => { type=>"INT" },
+	    assignment_type           => { type=>"TEXT" },
+	    description               => { type=>"TEXT" },
+	    restricted_release	      => { type=>"TEXT" },
+	    restricted_status	      => { type=>"FLOAT" },
+	    hide_hint                 => { type=>"INT" },
+```
