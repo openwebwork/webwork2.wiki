@@ -128,7 +128,7 @@ This is a permission.
 ```
 
 WeBWorK::DB::Record::PermissionLevel;
-````
+-----------
 This is a permission level.  It has a one to one relationship with pairs of UserCourse and Permission entries. 
 ```
 	    permission_level_id => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
