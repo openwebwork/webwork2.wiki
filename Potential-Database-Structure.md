@@ -118,7 +118,7 @@ This represents a past answer.  It has a many to one relationship with UserProbl
 ```
 
 WeBWorK::DB::Record::Permission;
-````
+------------
 This is a permission.
 ```
 	    permission_id => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
