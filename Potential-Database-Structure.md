@@ -140,12 +140,11 @@ This is a permission level.  It has a one to one relationship with pairs of User
 
 WeBWorK::DB::Record::Problem;
 ------------------
-This represents a problem.  It has a many to one relationship with Set. 
+This represents a problem. 
 
 ```
 	    problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-	    set_id       => { type=>"INT NOT NULL", key=>1 },
 	    problem_number => { type=>"INT NOT NULL" },
             problem_name => { type=>"TEXT" },
             description => { type=>"TEXT" }, 
@@ -219,6 +218,16 @@ Represents a valid location for a set.  Has a one to one relationship between pa
 	    timestamp  => { type=>"TIMESTAMP" },
 	    set_id      => { type=>"INT NOT NULL", key=>1 },
 	    location_id => { type=>"INT NOT NULL", key=>1 },
+```
+
+WeBWorK::DB::Record::SetProblem 
+----------------
+This represents a problem in a set.  It has a one to one relationship between pairs of Problem and Set. 
+```
+	    set_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_id       => { type=>"INT NOT NULL", key=>1 },
 ```
 
 WeBWorK::DB::Record::Set;
