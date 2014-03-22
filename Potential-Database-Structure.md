@@ -189,11 +189,11 @@ This represents a problem in a problem pool.  It has a one to one relationship b
 	    max_attempts => { type=>"INT" },
 ```
 
-WeBWorK::DB::Record::ProblemVersion;
+WeBWorK::DB::Record::UserProblemVersion;
 -------------------
 This represents a particular version of a problem.  It has a one to one relationship between pairs of Version and UserProblem 
 ```
-	    problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    user_problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    version_id   => { type=>"INT NOT NULL", key=>1 },
 	    user_problem_id    => { type=>"INT NOT NULL", key=>1 },
