@@ -4,7 +4,7 @@ This graphs shows the complicated relationships.  Things like locations, setting
 
 ![WW DB Graph](http://webwork.maa.org/w/images/0/0e/WWDBgraph.png)
 
-I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change.  I also haven't fully integrated versioning, it is still something that sits to the side a little bit.  
+I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change. 
 
 
 WeBWorK::DB::Record::Achievement
@@ -115,7 +115,7 @@ This represents a past answer.  It has a many to one relationship with UserProbl
 ```
 	    past_answer_id         => {   type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" }, 
-	    user_problem_id   => { type=>"INT NOT NULL", key=>1},	
+	    user_problem_version_id   => { type=>"INT NOT NULL", key=>1},	
 	    source_file       => { type=>"TEXT"},
 	    problem_seed  => { type=>"INT" },
 	    status        => { type=>"FLOAT" },
@@ -206,6 +206,14 @@ This represents a particular version of a problem.  It has a one to one relation
 	    timestamp  => { type=>"TIMESTAMP" },
 	    version_id   => { type=>"INT NOT NULL", key=>1 },
 	    user_problem_id    => { type=>"INT NOT NULL", key=>1 },
+            problem_pool_problem_id => { type=>"INT NOT NULL", key=>1 },
+	    problem_seed  => { type=>"INT" },
+	    status        => { type=>"FLOAT" },
+	    attempted     => { type=>"INT" },
+	    last_answer   => { type=>"TEXT" },
+	    num_correct   => { type=>"INT" },
+	    num_incorrect => { type=>"INT" },
+	    sub_status    => { type=>"FLOAT" }, 
 	    @nonkeyfields,
 ```
 
@@ -334,24 +342,12 @@ Represents a user
 
 WeBWorK::DB::Record::UserProblem;
 -----------
-Represents user data for a particular problem.  Has a one to one relationship with triplits of User and ProblemPoolSet and ProblemPoolProblem. 
+Represents user data for a particular problem.  Has a one to one relationship with pairs of User and ProblemPoolSet 
 ```
 	    user_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    user_course_id       => { type=>"INT NOT NULL", key=>1 },
-	    problem_pool_problem_id    => { type=>"INT NOT NULL", key=>1 },
             problem_pool_set_id   => { type=>"INT NOT NULL", key=>1 },
-	    source_file   => { type=>"TEXT" },
-	    # FIXME i think value should be able to hold decimal values...
-	    value         => { type=>"INT" },
-	    max_attempts  => { type=>"INT" },
-	    problem_seed  => { type=>"INT" },
-	    status        => { type=>"FLOAT" },
-	    attempted     => { type=>"INT" },
-	    last_answer   => { type=>"TEXT" },
-	    num_correct   => { type=>"INT" },
-	    num_incorrect => { type=>"INT" },
-	    sub_status    => { type=>"FLOAT" },    # A subsidiary status used to implement the reduced scoring period
 	    #a field for flags which need to be set 
 	    flags => { type=>"TEXT" },
 ```
