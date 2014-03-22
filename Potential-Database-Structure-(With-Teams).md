@@ -2,7 +2,7 @@ Intro
 ------------------
 This graphs shows the complicated relationships.  Things like locations, settings, achievements, etc ... are all more straightforward. 
 
-![WW DB Graph](http://webwork.maa.org/w/images/5/55/Wwdbteam.png)
+![WW DB Graph](http://webwork.maa.org/w/images/8/84/Wwdbteam_%281%29.png)
 
 I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change. 
 
