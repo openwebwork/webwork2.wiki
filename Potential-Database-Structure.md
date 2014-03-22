@@ -2,9 +2,9 @@ Intro
 ------------------
 This graphs shows the complicated relationships.  Things like locations, settings, achievements, etc ... are all more straightforward. 
 
-![WW DB Graph](http://webwork.maa.org/w/images/0/0e/WWDBgraph.png)
+![WW DB Graph](http://webwork.maa.org/w/images/5/55/Wwdbteam.png)
 
-I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change.   That potential change is on the page [[Potential Database Structure (With Teams)]]
+I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change. 
 
 
 WeBWorK::DB::Record::Achievement
@@ -112,8 +112,8 @@ This represents a past answer.  It has a many to one relationship with UserProbl
 ```
 	    past_answer_id         => {   type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" }, 
-	    user_problem_version_id   => { type=>"INT NOT NULL", key=>1},
-	    user_id   =>     { type=>"INT NOT NULL", key=>1},	
+	    user_problem_version_id   => { type=>"INT NOT NULL", key=>1},	
+	    team_id   => { type=>"INT NOT NULL", key=>1},
 	    source_file       => { type=>"TEXT"},
 	    problem_seed  => { type=>"INT" },
 	    status        => { type=>"FLOAT" },
@@ -263,10 +263,119 @@ Represents a course setting. Has a many to one relationship with Course
 	    name  => { type=>"VARCHAR(255) NOT NULL", key=>1 },
 	    value => { type=>"TEXT" },
 ```
+WeBWorK::DB::Record::Team;
+-----------------
+Represents a team in a course.  All users have to be part of teams before they can be assigned sets, however every user will be associated to a unique team of one.   
+```
+	    team_id         => { type=>"INT AUTO_INCREMENT", key=>1},
+	    timestamp         => { type=>"TIMESTAMP" },
+	    course_id         => { type=>"INT NOT NULL", key=>1 },
+	    status        => { type=>"TEXT" },
+	    section       => { type=>"TEXT" },
+	    recitation    => { type=>"TEXT" },
+	    comment       => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::TeamProblem;
+-----------
+Represents team data for a particular problem. (Note teams can be just one user.) Is a one to one relationship between User and ProblemPoolSet.  Note this represents the team data for a particular ProblemPool in a particular set.  Its not what we usually think of as a TeamProblem since it can't be used to deliver a problem to a user.  For that it needs to be used to generate a particular version.  We expect that many TeamProblems will only have one version.  
+```
+	    team_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    team_id       => { type=>"INT NOT NULL", key=>1 },
+            problem_pool_set_id   => { type=>"INT NOT NULL", key=>1 },
+	    flags => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::TeamProblemVersion;
+-------------------
+This represents a particular version of a problem.  In particular it is created from a ProblemPool when TeamProblem is used to generate a specific version.  Is a one to one relationship between Version and TeamProblem and contains a ProblemPoolProblem
+```
+	    team_problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    version_id   => { type=>"INT NOT NULL", key=>1 },
+	    team_problem_id    => { type=>"INT NOT NULL", key=>1 },
+            problem_pool_problem_id => { type=>"INT NOT NULL"},
+	    problem_seed  => { type=>"INT" },
+	    status        => { type=>"FLOAT" },
+	    attempted     => { type=>"INT" },
+	    last_answer   => { type=>"TEXT" },
+	    num_correct   => { type=>"INT" },
+	    num_incorrect => { type=>"INT" },
+	    sub_status    => { type=>"FLOAT" }
+```
+
+WeBWorK::DB::Record::TeamSet;
+-------------------
+Represents team data for a set (remembering that teams can have only one user).  Is a one to one relationship between Team and Set.  Note, this is not what is traditionally UserSet.  This would need to be used to generate a version before it can be delivered to a student.  In particular we expect many TeamSets to only have one associated Version. 
+```
+	    team_set_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    team_id            => { type=>"INT NOT NULL", key=>1 },
+	    set_id                    => { type=>"INT NOT NULL", key=>1 },
+	    set_header                => { type=>"TEXT" },
+	    hardcopy_header           => { type=>"TEXT" },
+	    open_date                 => { type=>"BIGINT" },
+	    due_date                  => { type=>"BIGINT" },
+	    answer_date               => { type=>"BIGINT" },
+	    visible                   => { type=>"INT" },
+	    enable_reduced_scoring    => { type=>"INT" },
+	    restricted_release	      => { type=>"TEXT" },
+	    restricted_status	      => { type=>"FLOAT" },
+	    hide_hint                 => { type=>"INT" },
+```
+
+WeBWorK::DB::Record::TeamSetGateway 
+---------------------
+represents the gateway portion from the user set table.  This has a one or zero to one relationship with TeamSet and is meant to be joined with TeamSet for gateway type sets. 
+```
+	    team_set_gateway_id  => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    team_set_id => { type=>"INT NOT NULL", key=>1 },
+	    attempts_per_version      => { type=>"INT" },
+	    time_interval             => { type=>"INT" },
+	    versions_per_interval     => { type=>"INT" },
+	    version_time_limit        => { type=>"INT" },
+	    version_creation_time     => { type=>"BIGINT" },
+	    problem_randorder         => { type=>"INT" },
+	    version_last_attempt_time => { type=>"BIGINT" },
+	    problems_per_page         => { type=>"INT" },
+	    hide_score                => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
+	    hide_score_by_problem     => { type=>"ENUM('N','Y')" },
+	    hide_work                 => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
+	    time_limit_cap            => { type=>"ENUM('0','1')" },
+	    restrict_ip               => { type=>"ENUM('No','RestrictTo','DenyFrom')" },
+	    relax_restrict_ip         => { type=>"ENUM('No','AfterAnswerDate','AfterVersionAnswerDate')" },
+	    restricted_login_proctor  => { type=>"ENUM('No','Yes')" },
+```
+
+WeBWorK::DB::Record::TeamSetLocations 
+---------------
+Represents a valid location for a TeamSet.  Has a one to one relationship with pairs of TeamSet and Locations
+```
+	    team_set_location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    team_set_id     => { type=>"INT NOT NULL", key=>1 },
+	    location_id => { type=>"INT NOT NULL", key=>1 },
+```
+
+WeBWorK::DB::Record::TeamSetVersion;
+------------------
+Represents a particular version of a teams set.  This is what actually gets delivered to a student.  Is a one to one relationship between TeamSet and Version. 
+```
+	    team_set_version_id   => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    team_set_id => { type=>"INT NOT NULL", key=>1 },
+	    version_id => { type=>"INT NOT NULL", key=>1 },
+	    open_date                 => { type=>"BIGINT" },
+	    due_date                  => { type=>"BIGINT" },
+	    answer_date               => { type=>"BIGINT" },
+	    visible                   => { type=>"INT" },
+```
 
 WeBWorK::DB::Record::User;
 ----------------
-Represents a user.  This user is course independent (although in practice we are a bit of a ways off from that.)  
+Represents a user.  This user is course independent (although in practice we are a bit of a ways off from that.)  Also, this is a little different from before in that Users dont get assigned sets.  Users are part of teams, which get assigned sets.  
 ```
 	    user_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -291,115 +400,14 @@ Represents user data for an achievement.  Is a one to one relationship between U
 	    frozen_hash               => { type=>"VARCHAR(1024)" },
 ```
 
-WeBWorK::DB::Record::UserCourse;
+WeBWorK::DB::Record::UserTeam;
 -----------------
-Represents a user in a course.  Is a one to one relationship between User and Course. 
+Represents a user in a team.  Is a one to one relationship between User and Team. 
 ```
-	    user_course_id         => { type=>"INT AUTO_INCREMENT", key=>1},
+	    user_team_id         => { type=>"INT AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" },
 	    user_id           => { type=>"INT NOT NULL", key=>1 },
-	    course_id         => { type=>"INT NOT NULL", key=>1 },
-	    status        => { type=>"TEXT" },
-	    section       => { type=>"TEXT" },
-	    recitation    => { type=>"TEXT" },
-	    comment       => { type=>"TEXT" },
-```
-
-WeBWorK::DB::Record::UserProblem;
------------
-Represents user data for a particular problem.  Is a one to one relationship between User and ProblemPoolSet.  Note this represents the user data for a particular ProblemPool in a particular set.  Its not what we usually think of as a UserProblem since it can't be used to deliver a problem to a user.  For that it needs to be used to generate a particular version.  We expect that many UserProblems will only have one version.  
-```
-	    user_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    user_course_id       => { type=>"INT NOT NULL", key=>1 },
-            problem_pool_set_id   => { type=>"INT NOT NULL", key=>1 },
-	    flags => { type=>"TEXT" },
-```
-
-WeBWorK::DB::Record::UserProblemVersion;
--------------------
-This represents a particular version of a problem.  In particular it is created from a ProblemPool when UserProblem is used to generate a specific version.  Is a one to one relationship between Version and UserProblem and contains a ProblemPoolProblem
-```
-	    user_problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    version_id   => { type=>"INT NOT NULL", key=>1 },
-	    user_problem_id    => { type=>"INT NOT NULL", key=>1 },
-            problem_pool_problem_id => { type=>"INT NOT NULL"},
-	    problem_seed  => { type=>"INT" },
-	    status        => { type=>"FLOAT" },
-	    attempted     => { type=>"INT" },
-	    last_answer   => { type=>"TEXT" },
-	    num_correct   => { type=>"INT" },
-	    num_incorrect => { type=>"INT" },
-	    sub_status    => { type=>"FLOAT" }
-```
-
-WeBWorK::DB::Record::UserSet;
--------------------
-Represents user data for a set.  Is a one to one relationship between UserCourse and Set.  Note, this is not what is traditionally UserSet.  This would need to be used to generate a version before it can be delivered to a student.  In particular we expect many UserSets to only have one associated Version. 
-```
-	    user_set_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    user_course_id            => { type=>"INT NOT NULL", key=>1 },
-	    set_id                    => { type=>"INT NOT NULL", key=>1 },
-	    set_header                => { type=>"TEXT" },
-	    hardcopy_header           => { type=>"TEXT" },
-	    open_date                 => { type=>"BIGINT" },
-	    due_date                  => { type=>"BIGINT" },
-	    answer_date               => { type=>"BIGINT" },
-	    visible                   => { type=>"INT" },
-	    enable_reduced_scoring    => { type=>"INT" },
-	    restricted_release	      => { type=>"TEXT" },
-	    restricted_status	      => { type=>"FLOAT" },
-	    hide_hint                 => { type=>"INT" },
-```
-
-WeBWorK::DB::Record::UserSetGateway 
----------------------
-represents the gateway portion from the user set table.  This has a one or zero to one relationship with UserSet and is meant to be joined with UserSet for gateway type sets. 
-```
-	    user_set_gateway_id  => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    user_set_id => { type=>"INT NOT NULL", key=>1 },
-	    attempts_per_version      => { type=>"INT" },
-	    time_interval             => { type=>"INT" },
-	    versions_per_interval     => { type=>"INT" },
-	    version_time_limit        => { type=>"INT" },
-	    version_creation_time     => { type=>"BIGINT" },
-	    problem_randorder         => { type=>"INT" },
-	    version_last_attempt_time => { type=>"BIGINT" },
-	    problems_per_page         => { type=>"INT" },
-	    hide_score                => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
-	    hide_score_by_problem     => { type=>"ENUM('N','Y')" },
-	    hide_work                 => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
-	    time_limit_cap            => { type=>"ENUM('0','1')" },
-	    restrict_ip               => { type=>"ENUM('No','RestrictTo','DenyFrom')" },
-	    relax_restrict_ip         => { type=>"ENUM('No','AfterAnswerDate','AfterVersionAnswerDate')" },
-	    restricted_login_proctor  => { type=>"ENUM('No','Yes')" },
-```
-
-WeBWorK::DB::Record::UserSetLocations 
----------------
-Represents a valid location for a UserSet.  Has a one to one relationship with pairs of UserSet and Locations
-```
-	    user_set_location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    user_set_id     => { type=>"INT NOT NULL", key=>1 },
-	    location_id => { type=>"INT NOT NULL", key=>1 },
-```
-
-WeBWorK::DB::Record::UserSetVersion;
-------------------
-Represents a particular version of a users set.  This is what actually gets delivered to a student.  Is a one to one relationship between UserSet and Version. 
-```
-	    user_set_version_id   => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    user_set_id => { type=>"INT NOT NULL", key=>1 },
-	    version_id => { type=>"INT NOT NULL", key=>1 },
-	    open_date                 => { type=>"BIGINT" },
-	    due_date                  => { type=>"BIGINT" },
-	    answer_date               => { type=>"BIGINT" },
-	    visible                   => { type=>"INT" },
+	    team_id         => { type=>"INT NOT NULL", key=>1 },
 ```
 
 WeBWorK::DB::Record::Version;
