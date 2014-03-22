@@ -190,11 +190,11 @@ This represents a problem in a problem pool.  It has a one to one relationship b
 
 WeBWorK::DB::Record::ProblemVersion;
 -------------------
-This represents a particular version of a problem.  It has a one to one relationship between pairs of SetVersion and UserProblem 
+This represents a particular version of a problem.  It has a one to one relationship between pairs of Version and UserProblem 
 ```
 	    problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-	    set_version_id   => { type=>"INT NOT NULL", key=>1 },
+	    version_id   => { type=>"INT NOT NULL", key=>1 },
 	    user_problem_id    => { type=>"INT NOT NULL", key=>1 },
 	    @nonkeyfields,
 ```
@@ -274,7 +274,7 @@ Represents a particular version of a users set.  Has a many to one relationship 
 	    set_version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    user_set_id => { type=>"INT NOT NULL", key=>1 },
-	    version_number => { type=>"INT NOT NULL" },
+	    version_id => { type=>"INT NOT NULL", key=>1 },
 	    @nonkeyfields,
 ```
 
@@ -401,4 +401,13 @@ Represents user data for a set.  Has a one to one relationship with pairs of Use
 	    restricted_release	      => { type=>"TEXT" },
 	    restricted_status	      => { type=>"FLOAT" },
 	    hide_hint                 => { type=>"INT" },
+```
+
+WeBWorK::DB::Record::Version;
+-------------------
+Represents user data for a version.  Provides a link between versioned problems and sets
+```
+	    version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    version_number => {type=>"INT" },
 ```
