@@ -268,11 +268,11 @@ Represents a course setting. Has a many to one relationship with Course
 	    value => { type=>"TEXT" },
 ```
 
-WeBWorK::DB::Record::SetVersion;
+WeBWorK::DB::Record::UserSetVersion;
 ------------------
 Represents a particular version of a users set.  Has a many to one relationship with UserSet
 ```
-	    set_version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    user_set_version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    user_set_id => { type=>"INT NOT NULL", key=>1 },
 	    version_id => { type=>"INT NOT NULL", key=>1 },
