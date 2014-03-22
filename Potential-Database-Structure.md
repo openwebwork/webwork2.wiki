@@ -145,12 +145,9 @@ This represents a problem.
 ```
 	    problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-	    problem_number => { type=>"INT NOT NULL" },
             problem_name => { type=>"TEXT" },
-            description => { type=>"TEXT" }, 
+            description => { type=>"TEXT" },
 	    source_file  => { type=>"TEXT" },
-	    value        => { type=>"INT" },
-	    max_attempts => { type=>"INT" },
 	    flags => { type =>"TEXT" },
 ```
 
@@ -160,9 +157,24 @@ This is a problem pool record.  It has a many to one relationship with Set.
 ```
 	    problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-	    set_id       => { type=>"INT NOT NULL", key=>1 },
-	    problem_number => { type=>"INT NOT NULL" },
+	    problem_pool_name => { type =>"TEXT" },
+            description => {type =>"TEXT"},
+            tags => {type=>"TEXT"}
+```
+
+WeBWorK::DB::Record::SetProblemPool;
+--------------------------
+This is a problem pool record associated to a particular set.  It has a one to one relationship with pairs of Set and ProblemPool
+
+```
+	    set_problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
 	    flags => { type =>"TEXT" },
+	    set_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_pool_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_number => { type=>"INT NOT NULL" },
+	    value        => { type=>"INT" }, 
+            flags        => { type=>"TEXT"},
 ```
 
 WeBWorK::DB::Record::ProblemPoolProblem 
@@ -173,16 +185,17 @@ This represents a problem in a problem pool.  It has a one to one relationship b
 	    timestamp  => { type=>"TIMESTAMP" },
 	    problem_pool_id       => { type=>"INT NOT NULL", key=>1 },
 	    problem_id       => { type=>"INT NOT NULL", key=>1 },
+	    max_attempts => { type=>"INT" },
 ```
 
 WeBWorK::DB::Record::ProblemVersion;
 -------------------
-This represents a particular version of a problem.  It has a one to one relationship between pairs of SetVersion and Problem 
+This represents a particular version of a problem.  It has a one to one relationship between pairs of SetVersion and UserProblem 
 ```
 	    problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    set_version_id   => { type=>"INT NOT NULL", key=>1 },
-	    problem_id    => { type=>"INT NOT NULL", key=>1 },
+	    user_problem_id    => { type=>"INT NOT NULL", key=>1 },
 	    @nonkeyfields,
 ```
 
@@ -218,16 +231,6 @@ Represents a valid location for a set.  Has a one to one relationship between pa
 	    timestamp  => { type=>"TIMESTAMP" },
 	    set_id      => { type=>"INT NOT NULL", key=>1 },
 	    location_id => { type=>"INT NOT NULL", key=>1 },
-```
-
-WeBWorK::DB::Record::SetProblem 
-----------------
-This represents a problem in a set.  It has a one to one relationship between pairs of Problem and Set. 
-```
-	    set_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    set_id       => { type=>"INT NOT NULL", key=>1 },
-	    problem_id       => { type=>"INT NOT NULL", key=>1 },
 ```
 
 WeBWorK::DB::Record::Set;
@@ -321,12 +324,13 @@ Represents a user
 
 WeBWorK::DB::Record::UserProblem;
 -----------
-Represents user data for a particular problem.  Has a one to one relationship with pairs of User and Problem. 
+Represents user data for a particular problem.  Has a one to one relationship with triplits of User and ProblemPoolSet and ProblemPoolProblem. 
 ```
 	    user_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    user_id       => { type=>"INT NOT NULL", key=>1 },
-	    problem_id    => { type=>"INT NOT NULL", key=>1 },
+	    problem_pool_problem_id    => { type=>"INT NOT NULL", key=>1 },
+            problem_pool_set_id   => { type=>"INT NOT NULL", key=>1 },
 	    source_file   => { type=>"TEXT" },
 	    # FIXME i think value should be able to hold decimal values...
 	    value         => { type=>"INT" },
