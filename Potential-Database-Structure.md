@@ -420,4 +420,5 @@ Represents user data for a version.  Provides a link between versioned problems 
 	    version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    version_number => {type=>"INT" },
+            previous_version_id => { type=>"INT" },
 ```
