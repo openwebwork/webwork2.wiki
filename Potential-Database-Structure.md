@@ -157,6 +157,7 @@ This is a problem pool record.  It has a many to one relationship with Set.
 ```
 	    problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
+            course_id  => { type=>"INT NOT NULL", key=>1},
 	    problem_pool_name => { type =>"TEXT" },
             description => {type =>"TEXT"},
             tags => {type=>"TEXT"}
