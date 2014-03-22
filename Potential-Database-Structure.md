@@ -54,7 +54,7 @@ use base WeBWorK::DB::Record;
 
 WeBWorK::DB::Record::GlobalUserAchievement
 -------------------
-This represents global achievement data for a user.  It has a one to one relationship with User
+This represents global achievement data for a user.  It has a zero or one to one relationship with User
 ```
 	    global_user_achievement_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -62,9 +62,6 @@ This represents global achievement data for a user.  It has a one to one relatio
 	    achievement_points  => { type=>"INT" },
 	    next_level_points   => { type=>"INT" },
 	    level_achievement_id => { type=>"TEXT" },
-	    # VARCHAR(1024) is only supported by MySQL version 5.0.3 and 
-	    # later, but it makes freezing and thawing safer to have 
-	    # more available characters
 	    frozen_hash         => { type=>"VARCHAR(1024)" },
 	    facebooker          => { type=>"INT" },
 ```
@@ -73,20 +70,10 @@ WeBWorK::DB::Record::Key;
 -----------------------
 This is a record in the Key database. 
 ```
-	    key_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    key_id      => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"INT NOT NULL" },
 	    user_id   => { type=>"INT NOT NULL", key=>1 },
 	    key       => { type=>"TEXT" },
-```
-
-WeBWorK::DB::Record::LocationAddresses;
------------------------------
-This is a location address.  It is has a many to one relationship with Locations
-```
-	    location_address_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    location_id => { type=>"INT NOT NULL", key=> 1 },
-	    ip_mask     => { type=>"VARCHAR(255)", key=> 1 },
 ```
 
 WeBWorK::DB::Record::Locations;
@@ -97,6 +84,16 @@ This is a location entry.
 	    timestamp  => { type=>"TIMESTAMP" },
 	    location_name => { type=>"TEXT", key=>1 },
 	    description => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::LocationAddresses;
+-----------------------------
+This is a location address.  It is has a many to one relationship with Locations
+```
+	    location_address_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    location_id => { type=>"INT NOT NULL", key=> 1 },
+	    ip_mask     => { type=>"VARCHAR(255)", key=> 1 },
 ```
 
 WeBWorK::DB::Record::Password;
@@ -111,7 +108,7 @@ This is a password entry.  It has a one to one relationship with User
 
 WeBWorK::DB::Record::PastAnswer;
 --------------------------
-This represents a past answer.  It has a many to one relationship with UserProblem
+This represents a past answer.  It has a many to one relationship with UserProblemVersion
 ```
 	    past_answer_id         => {   type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" }, 
@@ -138,7 +135,7 @@ This is a permission.
 
 WeBWorK::DB::Record::PermissionLevel;
 -----------
-This is a permission level.  It has a one to one relationship with pairs of UserCourse and Permission entries. 
+This is a permission level.  It is a one to one relationship with UserCourse and Permission entries. 
 ```
 	    permission_level_id => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -149,7 +146,7 @@ This is a permission level.  It has a one to one relationship with pairs of User
 
 WeBWorK::DB::Record::Problem;
 ------------------
-This represents a problem. 
+This represents a problem. Note, this is a more abstract version of Problem than is currently in the system.  This is more like an arbitrary problem from the library, unconnected to a Set/ProblemPool
 
 ```
 	    problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
@@ -157,12 +154,12 @@ This represents a problem.
             problem_name => { type=>"TEXT" },
             description => { type=>"TEXT" },
 	    source_file  => { type=>"TEXT" },
-	    flags => { type =>"TEXT" },
+	    tags => { type =>"TEXT" },
 ```
 
 WeBWorK::DB::Record::ProblemPool;
 ---------------------
-This is a problem pool record.  It has a many to one relationship with Set. 
+This is a problem pool record.  It contains Problems, but, by itself, is not connected to a set.  It is course specific, however. 
 ```
 	    problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -172,83 +169,15 @@ This is a problem pool record.  It has a many to one relationship with Set.
             tags => {type=>"TEXT"}
 ```
 
-WeBWorK::DB::Record::SetProblemPool;
---------------------------
-This is a problem pool record associated to a particular set.  It has a one to one relationship with pairs of Set and ProblemPool
-
-```
-	    set_problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    flags => { type =>"TEXT" },
-	    set_id       => { type=>"INT NOT NULL", key=>1 },
-	    problem_pool_id       => { type=>"INT NOT NULL", key=>1 },
-	    problem_number => { type=>"INT NOT NULL" },
-	    value        => { type=>"INT" }, 
-            flags        => { type=>"TEXT"},
-```
-
 WeBWorK::DB::Record::ProblemPoolProblem 
 ----------------
-This represents a problem in a problem pool.  It has a one to one relationship between pairs of Problem and ProblemPool. 
+This represents a problem in a problem pool.  It is a one to one relationship between pairs of Problem and ProblemPool. 
 ```
 	    problem_pool_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    problem_pool_id       => { type=>"INT NOT NULL", key=>1 },
 	    problem_id       => { type=>"INT NOT NULL", key=>1 },
 	    max_attempts => { type=>"INT" },
-```
-
-WeBWorK::DB::Record::UserProblemVersion;
--------------------
-This represents a particular version of a problem.  It has a one to one relationship between pairs of Version and UserProblem 
-```
-	    user_problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    version_id   => { type=>"INT NOT NULL", key=>1 },
-	    user_problem_id    => { type=>"INT NOT NULL", key=>1 },
-            problem_pool_problem_id => { type=>"INT NOT NULL", key=>1 },
-	    problem_seed  => { type=>"INT" },
-	    status        => { type=>"FLOAT" },
-	    attempted     => { type=>"INT" },
-	    last_answer   => { type=>"TEXT" },
-	    num_correct   => { type=>"INT" },
-	    num_incorrect => { type=>"INT" },
-	    sub_status    => { type=>"FLOAT" }, 
-	    @nonkeyfields,
-```
-
-WeBWorK::DB::Record::SetGateway;
---------------------
-This holds information for a gateway set.  It has a maybe to one relationship with Set.  (Gateway sets will have this extra information joined on to their set data). 
-```
-	    set_gateway_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    set_id  => { type=>"INT NOT NULL", key=>1 },
-	    attempts_per_version      => { type=>"INT" },
-	    time_interval             => { type=>"INT" },
-	    versions_per_interval     => { type=>"INT" },
-	    version_time_limit        => { type=>"INT" },
-	    version_creation_time     => { type=>"BIGINT" },
-	    problem_randorder         => { type=>"INT" },
-	    version_last_attempt_time => { type=>"BIGINT" },
-	    problems_per_page         => { type=>"INT" },
-	    hide_score                => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
-	    hide_score_by_problem     => { type=>"ENUM('N','Y')" },
-	    hide_work                 => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
-	    time_limit_cap            => { type=>"ENUM('0','1')" },
-	    restrict_ip               => { type=>"ENUM('No','RestrictTo','DenyFrom') DEFAULT 'No'" },
-	    relax_restrict_ip         => { type=>"ENUM('No','AfterAnswerDate','AfterVersionAnswerDate') DEFAULT 'No'" },
-	    restricted_login_proctor  => { type=>"ENUM('No','Yes')" },
-```
-
-WeBWorK::DB::Record::SetLocations;
-------------------------
-Represents a valid location for a set.  Has a one to one relationship between pairs of Set and Locations
-```
-	    set_location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    set_id      => { type=>"INT NOT NULL", key=>1 },
-	    location_id => { type=>"INT NOT NULL", key=>1 },
 ```
 
 WeBWorK::DB::Record::Set;
@@ -274,61 +203,69 @@ Represents data for a set.  Has a many to one relationship with Course.
 	    hide_hint                 => { type=>"INT" },
 ```
 
+WeBWorK::DB::Record::SetGateway;
+--------------------
+This holds information for a gateway set.  It has a one or zero to one relationship with Set.  (Gateway sets will have this extra information joined on to their set data). 
+```
+	    set_gateway_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_id  => { type=>"INT NOT NULL", key=>1 },
+	    attempts_per_version      => { type=>"INT" },
+	    time_interval             => { type=>"INT" },
+	    versions_per_interval     => { type=>"INT" },
+	    version_time_limit        => { type=>"INT" },
+	    version_creation_time     => { type=>"BIGINT" },
+	    problem_randorder         => { type=>"INT" },
+	    version_last_attempt_time => { type=>"BIGINT" },
+	    problems_per_page         => { type=>"INT" },
+	    hide_score                => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
+	    hide_score_by_problem     => { type=>"ENUM('N','Y')" },
+	    hide_work                 => { type=>"ENUM('N','Y','BeforeAnswerDate')" },
+	    time_limit_cap            => { type=>"ENUM('0','1')" },
+	    restrict_ip               => { type=>"ENUM('No','RestrictTo','DenyFrom') DEFAULT 'No'" },
+	    relax_restrict_ip         => { type=>"ENUM('No','AfterAnswerDate','AfterVersionAnswerDate') DEFAULT 'No'" },
+	    restricted_login_proctor  => { type=>"ENUM('No','Yes')" },
+```
+
+WeBWorK::DB::Record::SetLocations;
+------------------------
+Represents a valid location for a set.  Is a one to one relationship between Set and Locations
+```
+	    set_location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_id      => { type=>"INT NOT NULL", key=>1 },
+	    location_id => { type=>"INT NOT NULL", key=>1 },
+```
+
+
+WeBWorK::DB::Record::SetProblemPool;
+--------------------------
+This is a problem pool record associated to a particular set.  It is a one to one relationship between  Set and ProblemPool.  It is envisioned that every set will be made up of ProblemPools, although many will consist of only one problem. 
+
+```
+	    set_problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    set_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_pool_id       => { type=>"INT NOT NULL", key=>1 },
+	    problem_number => { type=>"INT NOT NULL" },
+	    value        => { type=>"INT" }, 
+            flags        => { type=>"TEXT"},
+```
+
 WeBWorK::DB::Record::Setting;
 -----------------------
 Represents a course setting. Has a many to one relationship with Course
 ```
 	    setting_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-            course_id => {type=>"INT NOT NULL" }
+            course_id => {type=>"INT NOT NULL", key=>1 },
 	    name  => { type=>"VARCHAR(255) NOT NULL", key=>1 },
 	    value => { type=>"TEXT" },
 ```
 
-WeBWorK::DB::Record::UserSetVersion;
-------------------
-Represents a particular version of a users set.  Has a many to one relationship with UserSet
-```
-	    user_set_version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    user_set_id => { type=>"INT NOT NULL", key=>1 },
-	    version_id => { type=>"INT NOT NULL", key=>1 },
-	    @nonkeyfields,
-```
-
-package WeBWorK::DB::Record::UserAchievement;
----------------------------
-Represents user data for an achievement.  Has a one to one relationship with pairs of User and Achievement.
-```
-	    user_achievement_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
-	    timestamp  => { type=>"TIMESTAMP" },
-	    user_course_id        => { type=>"INT", key=>1 },
-	    achievement_id => { type=>"INT", key=>1 },
-	    earned                    => { type=>"INT" },
-	    counter                   => { type=>"INT" },
-	    # VARCHAR(1024) is only supported by MySQL version 5.0.3 and 
-	    # later, but it makes freezing and thawing safer to have 
-	    # more available characters
-	    frozen_hash               => { type=>"VARCHAR(1024)" },
-```
-
-WeBWorK::DB::Record::UserCourse;
------------------
-Represents a user in a course.  Has a one to one relationship with pairs of User and Course. 
-```
-	    user_course_id         => { type=>"INT AUTO_INCREMENT", key=>1},
-	    timestamp         => { type=>"TIMESTAMP" },
-	    user_id           => { type=>"INT NOT NULL" },
-	    course_id         => { type=>"INT NOT NULL" },
-	    status        => { type=>"TEXT" },
-	    section       => { type=>"TEXT" },
-	    recitation    => { type=>"TEXT" },
-	    comment       => { type=>"TEXT" },
-```
-
 WeBWorK::DB::Record::User;
 ----------------
-Represents a user
+Represents a user.  This user is course independent (although in practice we are a bit of a ways off from that.)  
 ```
 	    user_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -340,21 +277,85 @@ Represents a user
 	    tags          => { type=>"TEXT" },
 ```
 
+package WeBWorK::DB::Record::UserAchievement;
+---------------------------
+Represents user data for an achievement.  Is a one to one relationship between UserCourse and Achievement.
+```
+	    user_achievement_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_course_id        => { type=>"INT", key=>1 },
+	    achievement_id => { type=>"INT", key=>1 },
+	    earned                    => { type=>"INT" },
+	    counter                   => { type=>"INT" },
+	    frozen_hash               => { type=>"VARCHAR(1024)" },
+```
+
+WeBWorK::DB::Record::UserCourse;
+-----------------
+Represents a user in a course.  Is a one to one relationship between User and Course. 
+```
+	    user_course_id         => { type=>"INT AUTO_INCREMENT", key=>1},
+	    timestamp         => { type=>"TIMESTAMP" },
+	    user_id           => { type=>"INT NOT NULL", key=>1 },
+	    course_id         => { type=>"INT NOT NULL", key=>1 },
+	    status        => { type=>"TEXT" },
+	    section       => { type=>"TEXT" },
+	    recitation    => { type=>"TEXT" },
+	    comment       => { type=>"TEXT" },
+```
+
 WeBWorK::DB::Record::UserProblem;
 -----------
-Represents user data for a particular problem.  Has a one to one relationship with pairs of User and ProblemPoolSet 
+Represents user data for a particular problem.  Is a one to one relationship between User and ProblemPoolSet.  Note this represents the user data for a particular ProblemPool in a particular set.  Its not what we usually think of as a UserProblem since it can't be used to deliver a problem to a user.  For that it needs to be used to generate a particular version.  We expect that many UserProblems will only have one version.  
 ```
 	    user_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    user_course_id       => { type=>"INT NOT NULL", key=>1 },
             problem_pool_set_id   => { type=>"INT NOT NULL", key=>1 },
-	    #a field for flags which need to be set 
 	    flags => { type=>"TEXT" },
+```
+
+WeBWorK::DB::Record::UserProblemVersion;
+-------------------
+This represents a particular version of a problem.  In particular it is created from a ProblemPool when UserProblem is used to generate a specific version.  Is a one to one relationship between Version and UserProblem and contains a ProblemPoolProblem
+```
+	    user_problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    version_id   => { type=>"INT NOT NULL", key=>1 },
+	    user_problem_id    => { type=>"INT NOT NULL", key=>1 },
+            problem_pool_problem_id => { type=>"INT NOT NULL"},
+	    problem_seed  => { type=>"INT" },
+	    status        => { type=>"FLOAT" },
+	    attempted     => { type=>"INT" },
+	    last_answer   => { type=>"TEXT" },
+	    num_correct   => { type=>"INT" },
+	    num_incorrect => { type=>"INT" },
+	    sub_status    => { type=>"FLOAT" }
+```
+
+WeBWorK::DB::Record::UserSet;
+-------------------
+Represents user data for a set.  Is a one to one relationship between UserCourse and Set.  Note, this is not what is traditionally UserSet.  This would need to be used to generate a version before it can be delivered to a student.  In particular we expect many UserSets to only have one associated Version. 
+```
+	    user_set_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
+	    timestamp  => { type=>"TIMESTAMP" },
+	    user_course_id            => { type=>"INT NOT NULL", key=>1 },
+	    set_id                    => { type=>"INT NOT NULL", key=>1 },
+	    set_header                => { type=>"TEXT" },
+	    hardcopy_header           => { type=>"TEXT" },
+	    open_date                 => { type=>"BIGINT" },
+	    due_date                  => { type=>"BIGINT" },
+	    answer_date               => { type=>"BIGINT" },
+	    visible                   => { type=>"INT" },
+	    enable_reduced_scoring    => { type=>"INT" },
+	    restricted_release	      => { type=>"TEXT" },
+	    restricted_status	      => { type=>"FLOAT" },
+	    hide_hint                 => { type=>"INT" },
 ```
 
 WeBWorK::DB::Record::UserSetGateway 
 ---------------------
-represents the gateway portion from the user set table.  This has a maybe to one relationship with UserSet and is meant to be joined with UserSet for gateway type sets. 
+represents the gateway portion from the user set table.  This has a one or zero to one relationship with UserSet and is meant to be joined with UserSet for gateway type sets. 
 ```
 	    user_set_gateway_id  => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -386,32 +387,23 @@ Represents a valid location for a UserSet.  Has a one to one relationship with p
 	    location_id => { type=>"INT NOT NULL", key=>1 },
 ```
 
-WeBWorK::DB::Record::UserSet;
--------------------
-Represents user data for a set.  Has a one to one relationship with pairs of User and Set
+WeBWorK::DB::Record::UserSetVersion;
+------------------
+Represents a particular version of a users set.  This is what actually gets delivered to a student.  Is a one to one relationship between UserSet and Version. 
 ```
-	    user_set_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
+	    user_set_version_id   => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-	    user_course_id                   => { type=>"INT NOT NULL", key=>1 },
-	    set_id                    => { type=>"INT NOT NULL", key=>1 },
-	    psvn                      => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT" },
-	    set_header                => { type=>"TEXT" },
-	    hardcopy_header           => { type=>"TEXT" },
+	    user_set_id => { type=>"INT NOT NULL", key=>1 },
+	    version_id => { type=>"INT NOT NULL", key=>1 },
 	    open_date                 => { type=>"BIGINT" },
 	    due_date                  => { type=>"BIGINT" },
 	    answer_date               => { type=>"BIGINT" },
 	    visible                   => { type=>"INT" },
-	    enable_reduced_scoring    => { type=>"INT" },
-	    assignment_type           => { type=>"TEXT" },
-	    description               => { type=>"TEXT" },
-	    restricted_release	      => { type=>"TEXT" },
-	    restricted_status	      => { type=>"FLOAT" },
-	    hide_hint                 => { type=>"INT" },
 ```
 
 WeBWorK::DB::Record::Version;
 -------------------
-Represents user data for a version.  Provides a link between versioned problems and sets
+Represents a version.  Provides a link between versioned problems and sets.  In particular version_id plays the same role as the old psvn.  Given a version id you can get the UserSetVersion and its associated UserProblemVersions.  
 ```
 	    version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
