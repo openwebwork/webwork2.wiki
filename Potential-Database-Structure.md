@@ -112,7 +112,8 @@ This represents a past answer.  It has a many to one relationship with UserProbl
 ```
 	    past_answer_id         => {   type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" }, 
-	    user_problem_version_id   => { type=>"INT NOT NULL", key=>1},	
+	    user_problem_version_id   => { type=>"INT NOT NULL", key=>1},
+	    user_id   =>     { type=>"INT NOT NULL", key=>1},	
 	    source_file       => { type=>"TEXT"},
 	    problem_seed  => { type=>"INT" },
 	    status        => { type=>"FLOAT" },
