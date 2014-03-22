@@ -4,7 +4,7 @@ This graphs shows the complicated relationships.  Things like locations, setting
 
 ![WW DB Graph](http://webwork.maa.org/w/images/0/0e/WWDBgraph.png)
 
-I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change.  
+I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change.  I also haven't fully integrated versioning, it is still something that sits to the side a little bit.  
 
 
 WeBWorK::DB::Record::Achievement
