@@ -404,7 +404,7 @@ WeBWorK::DB::Record::UserCourse;
 -----------------
 Represents a user in a course.  This is a one to one relationship between User and Course.  Note: This is not used for set assignment purposes, but for course administration and grading.   
 ```
-	    user_team_id         => { type=>"INT AUTO_INCREMENT", key=>1},
+	    user_course_id         => { type=>"INT AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" },
 	    user_id           => { type=>"INT NOT NULL", key=>1 },
 	    course_id         => { type=>"INT NOT NULL", key=>1 },
