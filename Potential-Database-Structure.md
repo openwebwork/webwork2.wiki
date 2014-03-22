@@ -4,7 +4,7 @@ This graphs shows the complicated relationships.  Things like locations, setting
 
 ![WW DB Graph](http://webwork.maa.org/w/images/0/0e/WWDBgraph.png)
 
-I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change.   That potential change is on the page ![Potential Database Structure (With Teams)]
+I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change.   That potential change is on the page [[Potential Database Structure (With Teams)]]
 
 
 WeBWorK::DB::Record::Achievement
