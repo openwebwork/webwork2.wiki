@@ -285,7 +285,7 @@ Represents user data for an achievement.  Has a one to one relationship with pai
 ```
 	    user_achievement_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-	    user_id        => { type=>"INT", key=>1 },
+	    user_course_id        => { type=>"INT", key=>1 },
 	    achievement_id => { type=>"INT", key=>1 },
 	    earned                    => { type=>"INT" },
 	    counter                   => { type=>"INT" },
@@ -329,7 +329,7 @@ Represents user data for a particular problem.  Has a one to one relationship wi
 ```
 	    user_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-	    user_id       => { type=>"INT NOT NULL", key=>1 },
+	    user_course_id       => { type=>"INT NOT NULL", key=>1 },
 	    problem_pool_problem_id    => { type=>"INT NOT NULL", key=>1 },
             problem_pool_set_id   => { type=>"INT NOT NULL", key=>1 },
 	    source_file   => { type=>"TEXT" },
@@ -387,7 +387,7 @@ Represents user data for a set.  Has a one to one relationship with pairs of Use
 ```
 	    user_set_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
-	    user_id                   => { type=>"INT NOT NULL", key=>1 },
+	    user_course_id                   => { type=>"INT NOT NULL", key=>1 },
 	    set_id                    => { type=>"INT NOT NULL", key=>1 },
 	    psvn                      => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT" },
 	    set_header                => { type=>"TEXT" },
