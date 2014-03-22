@@ -136,7 +136,7 @@ This is a permission.
 
 WeBWorK::DB::Record::PermissionLevel;
 -----------
-This is a permission level.  It is a one to one relationship with UserCourse and Permission entries. 
+This is a permission level.  It is a many to many relationship with UserCourse and Permission entries. 
 ```
 	    permission_level_id => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -160,7 +160,7 @@ This represents a problem. Note, this is a more abstract version of Problem than
 
 WeBWorK::DB::Record::ProblemPool;
 ---------------------
-This is a problem pool record.  It contains Problems, but, by itself, is not connected to a set.  It is course specific, however. 
+This is a problem pool record.  It contains Problems, but, by itself, is not connected to a set.  It is course specific, and has a many to one relationship with Course. 
 ```
 	    problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -172,7 +172,7 @@ This is a problem pool record.  It contains Problems, but, by itself, is not con
 
 WeBWorK::DB::Record::ProblemPoolProblem 
 ----------------
-This represents a problem in a problem pool.  It is a one to one relationship between pairs of Problem and ProblemPool. 
+This represents a problem in a problem pool.  It is a many to many relationship between Problem and ProblemPool. 
 ```
 	    problem_pool_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -230,7 +230,7 @@ This holds information for a gateway set.  It has a one or zero to one relations
 
 WeBWorK::DB::Record::SetLocations;
 ------------------------
-Represents a valid location for a set.  Is a one to one relationship between Set and Locations
+Represents a valid location for a set.  Is a many to many relationship between Set and Locations
 ```
 	    set_location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -241,7 +241,7 @@ Represents a valid location for a set.  Is a one to one relationship between Set
 
 WeBWorK::DB::Record::SetProblemPool;
 --------------------------
-This is a problem pool record associated to a particular set.  It is a one to one relationship between  Set and ProblemPool.  It is envisioned that every set will be made up of ProblemPools, although many will consist of only one problem. 
+This is a problem pool record associated to a particular set.  It is a many to many relationship between Set and ProblemPool.  It is envisioned that every set will be made up of ProblemPools, although many will consist of only one problem. 
 
 ```
 	    set_problem_pool_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
@@ -265,7 +265,7 @@ Represents a course setting. Has a many to one relationship with Course
 ```
 WeBWorK::DB::Record::Team;
 -----------------
-Represents a team in a course.  All users have to be part of teams before they can be assigned sets, however every user will be associated to a unique team of one.   
+Represents a team in a course.  All users have to be part of teams before they can be assigned sets, however every user will be associated to a unique team of one.   It has a many to one relationship with course. 
 ```
 	    team_id         => { type=>"INT AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" },
@@ -278,7 +278,7 @@ Represents a team in a course.  All users have to be part of teams before they c
 
 WeBWorK::DB::Record::TeamProblem;
 -----------
-Represents team data for a particular problem. (Note teams can be just one user.) Is a one to one relationship between User and ProblemPoolSet.  Note this represents the team data for a particular ProblemPool in a particular set.  Its not what we usually think of as a TeamProblem since it can't be used to deliver a problem to a user.  For that it needs to be used to generate a particular version.  We expect that many TeamProblems will only have one version.  
+Represents team data for a particular problem. (Note teams can be just one user.) Is a many to many relationship between User and ProblemPoolSet.  Note this represents the team data for a particular ProblemPool in a particular set.  Its not what we usually think of as a TeamProblem since it can't be used to deliver a problem to a user.  For that it needs to be used to generate a particular version.  We expect that many TeamProblems will only have one version.  
 ```
 	    team_problem_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -289,7 +289,7 @@ Represents team data for a particular problem. (Note teams can be just one user.
 
 WeBWorK::DB::Record::TeamProblemVersion;
 -------------------
-This represents a particular version of a problem.  In particular it is created from a ProblemPool when TeamProblem is used to generate a specific version.  Is a one to one relationship between Version and TeamProblem and contains a ProblemPoolProblem
+This represents a particular version of a problem.  In particular it is created from a ProblemPool when TeamProblem is used to generate a specific version.  It represents a one to many relationship between Version and TeamProblem and contains a ProblemPoolProblem
 ```
 	    team_problem_version_id    => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -307,7 +307,7 @@ This represents a particular version of a problem.  In particular it is created 
 
 WeBWorK::DB::Record::TeamSet;
 -------------------
-Represents team data for a set (remembering that teams can have only one user).  Is a one to one relationship between Team and Set.  Note, this is not what is traditionally UserSet.  This would need to be used to generate a version before it can be delivered to a student.  In particular we expect many TeamSets to only have one associated Version. 
+Represents team data for a set (remembering that teams can have only one user).  It represents a many to many relationship between Team and Set.  Note, this is not what is traditionally UserSet.  This would need to be used to generate a version before it can be delivered to a student.  In particular we expect many TeamSets to only have one associated Version. 
 ```
 	    team_set_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -327,7 +327,7 @@ Represents team data for a set (remembering that teams can have only one user). 
 
 WeBWorK::DB::Record::TeamSetGateway 
 ---------------------
-represents the gateway portion from the user set table.  This has a one or zero to one relationship with TeamSet and is meant to be joined with TeamSet for gateway type sets. 
+represents the gateway portion from the team set table.  This has a one or zero to one relationship with TeamSet and is meant to be joined with TeamSet for gateway type sets. 
 ```
 	    team_set_gateway_id  => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -351,7 +351,7 @@ represents the gateway portion from the user set table.  This has a one or zero 
 
 WeBWorK::DB::Record::TeamSetLocations 
 ---------------
-Represents a valid location for a TeamSet.  Has a one to one relationship with pairs of TeamSet and Locations
+Represents a valid location for a TeamSet.  It represents a many to many relationship between TeamSet and Locations
 ```
 	    team_set_location_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -361,7 +361,7 @@ Represents a valid location for a TeamSet.  Has a one to one relationship with p
 
 WeBWorK::DB::Record::TeamSetVersion;
 ------------------
-Represents a particular version of a teams set.  This is what actually gets delivered to a student.  Is a one to one relationship between TeamSet and Version. 
+Represents a particular version of a teams set.  This is what actually gets delivered to a student.  It represents a one to one relationship between TeamSet and Version. 
 ```
 	    team_set_version_id   => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -389,7 +389,7 @@ Represents a user.  This user is course independent (although in practice we are
 
 package WeBWorK::DB::Record::UserAchievement;
 ---------------------------
-Represents user data for an achievement.  Is a one to one relationship between UserCourse and Achievement.
+Represents user data for an achievement.  It represents a many to many relationship between UserCourse and Achievement.
 ```
 	    user_achievement_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCREMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
@@ -402,7 +402,7 @@ Represents user data for an achievement.  Is a one to one relationship between U
 
 WeBWorK::DB::Record::UserCourse;
 -----------------
-Represents a user in a course.  This is a one to one relationship between User and Course.  Note: This is not used for set assignment purposes, but for course administration and grading.   
+Represents a user in a course.  This represents a many to one relationship between User and Course.  Note: This is not used for set assignment purposes, but for course administration and grading.   
 ```
 	    user_course_id         => { type=>"INT AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" },
@@ -417,7 +417,7 @@ Represents a user in a course.  This is a one to one relationship between User a
 
 WeBWorK::DB::Record::UserTeam;
 -----------------
-Represents a user in a team.  Is a one to one relationship between User and Team. 
+Represents a user in a team.  It represents a many to many relationship between User and Team. 
 ```
 	    user_team_id         => { type=>"INT AUTO_INCREMENT", key=>1},
 	    timestamp         => { type=>"TIMESTAMP" },
