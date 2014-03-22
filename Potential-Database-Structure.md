@@ -400,6 +400,21 @@ Represents user data for an achievement.  Is a one to one relationship between U
 	    frozen_hash               => { type=>"VARCHAR(1024)" },
 ```
 
+WeBWorK::DB::Record::UserCourse;
+-----------------
+Represents a user in a course.  This is a one to one relationship between User and Course.  Note: This is not used for set assignment purposes, but for course administration and grading.   
+```
+	    user_team_id         => { type=>"INT AUTO_INCREMENT", key=>1},
+	    timestamp         => { type=>"TIMESTAMP" },
+	    user_id           => { type=>"INT NOT NULL", key=>1 },
+	    course_id         => { type=>"INT NOT NULL", key=>1 },
+	    status        => { type=>"TEXT" },
+	    section       => { type=>"TEXT" },
+	    recitation    => { type=>"TEXT" },
+	    comment => { type=>"TEXT" },
+	    tags => { type=>"TEXT" },
+```
+
 WeBWorK::DB::Record::UserTeam;
 -----------------
 Represents a user in a team.  Is a one to one relationship between User and Team. 
