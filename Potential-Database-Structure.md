@@ -408,5 +408,4 @@ Represents a version.  Provides a link between versioned problems and sets.  In 
 	    version_id         => { type=>"INT UNIQUE NOT NULL AUTO_INCRMENT", key=>1},
 	    timestamp  => { type=>"TIMESTAMP" },
 	    version_number => {type=>"INT" },
-            previous_version_id => { type=>"INT" },
 ```
