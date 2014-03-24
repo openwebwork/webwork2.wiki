@@ -6,8 +6,8 @@ This graphs shows the complicated relationships.  Things like locations, setting
 
 I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm not sure if I should try to add teams or not, since this is already a pretty big change. 
 
+Note:  I say database structure, bit its really the object laer.  The objects in here don't have to be implemented in mysql.  In the future they could be saved in some other kind of database. 
 
-WeBWorK::DB::Record::Achievement
 ---------
 Represents an achievement record containing data for an achievement. 
 ```
