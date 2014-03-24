@@ -8,6 +8,12 @@ I'm mostly trying to follow the stuff we did at Ann Arbor (within reason).  I'm 
 
 Note:  I say database structure, but its really the object laer.  The objects in here don't have to be implemented in mysql.  In the future they could be saved in some other kind of database. That being said, they are being designed with a relational database in mind.  
 
+Questions: 
+
+1) Sets currently have a many to one relationiship with course.  Does this need to be many to many? 
+2) Is UNSIGNED INT big enough for ids?  It goes up to 4294967295. 
+
+
 ---------
 Represents an achievement record containing data for an achievement. 
 ```
