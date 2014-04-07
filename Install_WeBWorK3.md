@@ -11,16 +11,17 @@
    * (sudo) `cpan Template`  -- (uses gcc-4.2 to compile -- this caused problems on the Mac)
         *  Fix:  create a link  in /usr/bin   gcc-4.2 ----> gcc 
    * `cpan Dancer::Plugin::Database`
-   *  possibly   cpan Find::File::Rule ?
+   * `cpan Find::File::Rule `
    * `cpan Dancer` -- install Dancer
 * Configure Dancer
-   * cd .../webwork2/webwork3/environments/
-   * `cp development.yml.dist  development.yml`
-   * Edit file: `webwork2/webwork3/environment/development.yml` 
+   * Edit file: `webwork2/conf/webwork3.conf` 
      *  Replacements
          * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
+         * `pg_dir: /opt/webwork/pg`                -- define pg directory
          * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
+  * 
  
+* There are two ways to get the perl dancer integrated with webwork2: 1) Using a fast-cgi script (default) 
 * Configure proxy on apache so that it communicates with Dancer
     * Make sure the mod_proxy and mod_proxy_http are installed and enabled for apache (not commented out).
         * In the httpd.conf file -- the locations of the .so files may vary.
