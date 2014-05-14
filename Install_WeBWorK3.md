@@ -1,4 +1,4 @@
-###  Instructions for installing WeBWorK3 (Peter Staab's new UI )
+##  Instructions for installing WeBWorK3
 
 *  Use git to pull the branch with new features from the openwebwork account
    *  cd ..../webwork/webwork2/
@@ -21,8 +21,34 @@
          * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
   * 
  
-* There are two ways to get the perl dancer integrated with webwork2: 1) Using a fast-cgi script (default) 
-* Configure proxy on apache so that it communicates with Dancer
+* There are two ways to get the perl dancer integrated with webwork2: 1) Using a fast-cgi script (default) 2) Use Proxy on apache and run dancer via a service
+
+###Configure Fast CGI script
+
+* Install Fast CGI (this is probably best done for your OS, i.e. see how to do this on ubuntu)
+* Make sure that you have a current version of webwork.apache2-config (get from the webwork.apache2-config.dist file) 
+* Make sure the webwork3 Fast CGI lines are uncommented:
+
+```
+my $webwork3_htdocs_dir = $webwork_dir."/webwork3/public";
+# Set up /webwork3 to point to the dispatch cgi
+push @Alias, [ "/webwork3/js" => "$webwork3_htdocs_dir/js"];
+push @Alias, [ "/webwork3/css" => "$webwork3_htdocs_dir/css"];
+push @Alias, [ "/webwork3/images" => "$webwork3_htdocs_dir/images"];
+push @PerlConfig, "ScriptAlias /webwork3 $webwork3_htdocs_dir/dispatch.fcgi";
+
+# Allow cgi to run in the webwork3 dir
+$Directory{"$webwork3_htdocs_dir"} = {
+    AllowOverride => "None",
+    Options => "+ExecCGI -MultiViews +SymLinksIfOwnerMatch",
+    Order => "allow,deny",
+    Allow => "from all",
+    AddHandler => "fastcgi-script .fcgi",
+};
+```
+* Restart the webserver
+
+### Configure proxy on apache so that it communicates with Dancer
     * Make sure the mod_proxy and mod_proxy_http are installed and enabled for apache (not commented out).
         * In the httpd.conf file -- the locations of the .so files may vary.
             * `LoadModule proxy_module ( modules/mod_proxy.so)`
@@ -45,10 +71,8 @@
    * if this is a brand new installation there are other permissions that need to be set on webwork2 directories
 * Restart apache and webwork
 * Start Dancer from command line and run it in background
-   * cd .../webwork2/webwork3/bin
-   * `perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl`  -- pass library locations
-   * (or run  the .../webwork2/bin/startDancer script if the library locations are correct in that script)
-   * (or run as a background script `(perl -I/opt/webwork/webwork2/lib  -I/opt/webwork/pg/lib app.pl &)`
+   * edit the script /opt/webwork/webwork2/bin/startDancer to ensure that the webwork2 and pg perl libraries are set correctly.  (Note: we should have this detected automatically.)
+   * `startDancer`  (or can run in background with & at the end)
    * Sample Output : 
 ```
 [23094]  core @0.000015> 
@@ -63,20 +87,43 @@ loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/pe
 ```
 Keep this window open to see error messages from Dancer.  Use control-C to end the job and close
 Dancer, unless you have set Dancer up as a background job.
-* Tests:
-   * (assuming running on local host)
+### Testing Webwork 3
+
+Note: this is assuming it is running on localhost.  If not, below replace localhost with your server name.
+
+
    * localhost:3000   
-       * should return error page 
+       * should return 404 error page with "Powered by Dancer" at the bottom.  
        * messages should appear in the window running dancer
        * means Dancer is running
    * localhost/webwork3 
        * should give the same error page signed by Dancer 
        * messages should appear in the window running dancer
        * Proxy redirect to Dancer works
+   * localhost/webwork3/app-info
+       * Should return a JSON object similar to:
+```
+{
+   "session_is_http_only" : null,
+   "template" : "template_toolkit",
+   "session_name" : null,
+   "appdir" : "/opt/webwork/webwork2/webwork3/bin/..",
+   "startup_info" : 1,
+   "port" : "3000",
+   "environment" : "development",
+   "content_type" : "text/html",
+   "session" : "YAML",
+   "session_secure" : null,
+   "server" : "0.0.0.0",
+   "session_expires" : null,
+   "logger" : "console"
+}
+```
+However the parameter could differ depending on your setup.  Dancer is running this is info about the webwork3 webapp. 
+
    * localhost/webwork2   -- choose your course -- everything will work perfectly!!!!
 
 
 * Report issues using "Bugs"  button in new-ui
 ## What could possibly go wrong?
 * I have a request to install CPAN module Path::Class
-
