@@ -30,7 +30,7 @@ The first step to installing WeBWorK3 is to get the ww3 branch from the reposito
   * Edit file: `webwork2/conf/localOverrides.conf`
     *  This should be copied from or updated from `localOverrides.conf.dist`.  The key line is `ww3 => 1` which has to be part of the `%showEditors` hash. 
   * Edit file: `webwork2/conf/webwork.apache2-config` or `webwork2/conf/webwork.apache2.4-config` as appropriate.  
-   *  This shoudl be copied from or updated from the coresponding .dist file.  The important lines are described below. 
+   *  This should be copied from or updated from the corresponding .dist file.  The important lines are described below. 
 
 Now that you have the ww3 code there are two was to integrate it with apache.  
 1.  Using a fast-cgi script (default) 
