@@ -21,8 +21,8 @@
 
 Install fcgid using your distros package manager. 
 
-CentOS, Fedora, etc...: `yum install mod_fcgid`
-Ubuntu, Debian, etc...: `apt-get install libapache2-mod-fcgid`
+*  CentOS, Fedora, etc...: `yum install mod_fcgid`
+*  Ubuntu, Debian, etc...: `apt-get install libapache2-mod-fcgid`
 * Configure Dancer
    * Edit file: `webwork2/conf/webwork3.conf` 
      *  Replacements
