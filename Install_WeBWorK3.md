@@ -15,6 +15,7 @@
    * `cpan File::Find::Rule `
    * `cpan Dancer` -- install Dancer
    * `cpan Plack::Runner`
+   * `cpan Plack::Handler::FCGI`
 * Configure Dancer
    * Edit file: `webwork2/conf/webwork3.conf` 
      *  Replacements
