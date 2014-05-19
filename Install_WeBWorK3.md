@@ -17,6 +17,9 @@
    * `cpan Plack::Runner`
    * `cpan Plack::Handler::FCGI`
    * `cpan Path::Class`
+   * `cpan FCGI`
+
+CentOS: `yum install mod_fcgid`
 
 * Configure Dancer
    * Edit file: `webwork2/conf/webwork3.conf` 
