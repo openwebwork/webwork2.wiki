@@ -92,7 +92,9 @@ If you have been following the advice of the previous section then creating the 
 5. Pick a title for your pull request and write a description.  Your description should describe the major changes included in the pull request as well as fairly detailed instructions on how to test to see if the changes are working.  The better your description is and the clearer your instructions are the more likely someone will be able to test and merge your pull request in a timely manner.  
 
 6. Double check that the pull request is for the correct branch and submit.  Now scroll down to the bottom of the pull request page and check that it can be merged.  (The merge button should be green, not grey.)  If it can't be merged, pull the target branch into the feature branch, fix any conflicts, and push the changes to your personal git repository.  
-Note:  It is likely you will need/want to change your pull request after it has been submitted.  If you push new commits to your personal git repository they will automatically be integrated into your pull request.  
+Note:  It is likely you will need/want to change your pull request after it has been submitted.  If you push new commits to your  personal git repository they will automatically be integrated into your pull request.  
+
+7. If your pull request is for a hotfix that is being submitted to master then there an extra step.  You also need to make a separate pull request from your feature branch to release/x.y.  After your hotfix has been accepted and merged into master someone will also merge your hotfix into the release branch.  You may be asked to pull release/x.y into your feature branch and fix any conflicts at this time.  
 
 After your pull request has been merged you can delete your feature branch.  Your changes are part of openwebwork now.  All that's left is to sit back and wait for someone to break something.  You can sign up for an account with the WeBWorK bug tracking service at http://bugs.webwork.maa.org.  Once you have an account you can get bug reports emailed to you by visiting preferences, going to the email preferences tab and clicking "Enable All Mail".  
 
@@ -125,9 +127,33 @@ The standard procedure follows:
 
 6.  Continue to try and break the pull request.  When the code is ready to be merged, write a short comment explaining what you have tested and merge the commit.  You should merge the pull request using the web interface, not via the command line.  
 
+7.  If the pull request is a hotfix for master you should also test and merge the associated pull request into release/x.y.  You may need to ask the developer to pull release/x.y into the feature branch and fix conflicts, but this should be done after you have merged into master.  
+
 Note:  If you do not have merge privileges for openwebwork you can still review pull requests.  Just follow steps 1 through 6 and when you are done write a comment explaining what you have tested and what the results were.  A maintainer can then merge the request later. 
 
 For cleanup feel free to delete the branch that you created to test the pull request: `git branch -D <git-username>-feature/<feature-branch-name>`
+
+## Maintainers Only 
+
+The current setup is to have the three branches listed at the top of the page: 
+* master
+* release/x.y
+* develop
+There may be other branches occasionally.  These are "feature" branches for things which are too big to be merged into develop all at once from a private repo.  
+
+If the protocol has been followed correctly master should always be behind release/x.y.  However, to keep things sane we allow release/x.y to get ahead of develop.  Periodically someone should make a pull request which merges release/x.y into develop.  This will get any hotfixes from master into develop, as well as fix any conflicts.  
+
+When it is time to release a new version you should do the following. 
+
+1.  Make a new tag for master called WeBWorK-x.(y-1)+.  (The previous version plus all of its hotfixes.)  
+
+2.  Create a pull request from release/x.y into master.  (This is basically the only time that something which is not based off master should be pul led into master.)  
+
+3.  Merge the pull request.  (We do this using the web interface to leave behind a clear trail of evidence.) 
+
+4.  Make a new tag for master called WeBWorK-x.y
+
+5.  At this point there won't be a release/x.y branch.  This is fine for a while.  However the next time that develop is in a reasonable state a new release/x.y branch should be created from develop.
 
 ## Frequently Asked Questions
 
