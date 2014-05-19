@@ -13,7 +13,7 @@
    * `cpan Dancer::Plugin::Database`
    * `cpan Array::Utils`
    * `cpan Plack::Runner`
-   * `cpan Find::File::Rule `
+   * `cpan File::Find::Rule `
    * `cpan Dancer` -- install Dancer
    * `cpan Plack::Runner`
 * Configure Dancer
