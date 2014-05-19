@@ -1,5 +1,7 @@
 ##  Instructions for installing WeBWorK3
 
+The first step to installing WeBWorK3 is to get the ww3 branch from the repository and to set up the config files.  
+
 *  Use git to pull the branch with new features from the openwebwork account
    *  cd ..../webwork/webwork2/
    *  `git remote add openwebwork   http://github.com/openwebwork/webwork2.git` -- add the openwebwork github as remote
@@ -19,26 +21,32 @@
    * `cpan Path::Class`
    * `cpan FCGI`
 
-Install fcgid using your distros package manager. 
-
-*  CentOS, Fedora, etc...: `yum install mod_fcgid`
-*  Ubuntu, Debian, etc...: `apt-get install libapache2-mod-fcgid`
 * Configure Dancer
    * Edit file: `webwork2/conf/webwork3.conf` 
      *  Replacements
          * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
          * `pg_dir: /opt/webwork/pg`                -- define pg directory
          * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
-  * 
- 
-* There are two ways to get the perl dancer integrated with webwork2: 1) Using a fast-cgi script (default) 2) Use Proxy on apache and run dancer via a service
+  * Edit file: `webwork2/conf/localOverrides.conf`
+    *  This should be copied from or updated from `localOverrides.conf.dist`.  The key line is `ww3 => 1` which has to be part of the `%showEditors` hash. 
+  * Edit file: `webwork2/conf/webwork.apache2-config` or `webwork2/conf/webwork.apache2.4-config` as appropriate.  
+   *  This shoudl be copied from or updated from the coresponding .dist file.  The important lines are described below. 
 
-###Configure Fast CGI script
+Now that you have the ww3 code there are two was to integrate it with apache.  
+1.  Using a fast-cgi script (default) 
+2.  Use Proxy on apache and run dancer via a service
 
-* Install Fast CGI (this is probably best done for your OS, i.e. see how to do this on ubuntu)
-* Make sure that you have a current version of webwork.apache2-config (get from the webwork.apache2-config.dist file) 
-* Make sure the webwork3 Fast CGI lines are uncommented:
+## Configure WeBWorK and Apache
 
+###Fast CGI script
+
+This option uses Fast CGI 
+
+First, install fcgid using your distros package manager. 
+*  CentOS, Fedora, etc...: `yum install mod_fcgid`
+*  Ubuntu, Debian, etc...: `apt-get install libapache2-mod-fcgid`
+
+Make sure the webwork3 Fast CGI lines are uncommented in the apache configuration file.  The important code is:
 ```
 my $webwork3_htdocs_dir = $webwork_dir."/webwork3/public";
 # Set up /webwork3 to point to the dispatch cgi
@@ -56,7 +64,10 @@ $Directory{"$webwork3_htdocs_dir"} = {
     AddHandler => "fcgid-script .fcgi",
 };
 ```
-* Restart the webserver
+Now restart the webserver.  If it doesnt work here are some things you can do to troubleshoot 
+*  From `webwork2` run `perl webwork3/bin/app.pl`.  This starts dancer manually and should run with no errors. 
+*  From `webwork2` run `perl webwork3/public/deploy.fcgi`.  If running properly this should produce a single error about STDIN.  
+*  Sometimes the handle `fcgid-script` above should be `fcgi-script`.  Its not clear when this happens and there aren't good errors. 
 
 ### Configure proxy on apache so that it communicates with Dancer
     * Make sure the mod_proxy and mod_proxy_http are installed and enabled for apache (not commented out).
