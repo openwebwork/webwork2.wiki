@@ -20,6 +20,7 @@ The first step to installing WeBWorK3 is to get the ww3 branch from the reposito
    * `cpan Plack::Handler::FCGI`
    * `cpan Path::Class`
    * `cpan FCGI`
+   * `cpan File::Slurp`
 
 * Configure Dancer
    * Edit file: `webwork2/conf/webwork3.conf` 
