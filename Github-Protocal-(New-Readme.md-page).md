@@ -114,7 +114,7 @@ The standard procedure follows:
     *  If a branch which is targeted for, say, develop, has had master or release/x.y merged into it, then it cannot be merged.  The developer will need to make a new feature branch tracking the appropriate branch and then use rebase or cherry-pick to move their code over. 
     *  Beware of spaghetti pull requests.  Its fine if two feature branches which both track the same branch in origin are merged together, but it creates confusion.  In particular, if a feature branch tracking master has been pulled into a feature branch tracking develop then the feature branch tracking develop cannot be merged into openwebwork.  
 
-3.  Get a local copy of the proposed changes.  The easiest way to do this is to go to the bottom of the "Conversation" tab on the pull request page, click the "command line" link, and run the commands under "Step 1".  You may need to add "origin/" in front of the target branch.  The result will look something like 
+3.  Get a local copy of the proposed changes.  The easiest way to do this is to go to the bottom of the "Conversation" tab on the pull request page, click the "command line" link, and run the commands under "Step 1".  You will need to add "origin/" in front of the target branch.  The result will look something like 
   ```
   git checkout -b <git-username>-feature/<feature-branch-name> origin/<target-branch>
   git pull https://github.com/<git-username>/webwork2.git <feature-branch-name>
