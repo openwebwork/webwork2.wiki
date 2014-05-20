@@ -14,7 +14,7 @@ The first step to installing WeBWorK3 is to get the ww3 branch from the reposito
         *  Fix:  create a link  in /usr/bin   gcc-4.2 ----> gcc 
    * `cpan Dancer::Plugin::Database`
    * `cpan Array::Utils`
-   * `cpan File::Find::Rule `
+   * `cpan File::Find::Rule ` (may already be installed if upgrading from ww2.8)
    * `cpan Dancer` -- install Dancer
    * `cpan Plack::Runner`
    * `cpan Plack::Handler::FCGI`
