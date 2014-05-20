@@ -144,7 +144,9 @@ Note: this is assuming it is running on localhost.  If not, below replace localh
 However the parameter could differ depending on your setup.  Dancer is running this is info about the webwork3 webapp. 
 
    * localhost/webwork2   -- choose your course -- everything will work perfectly!!!!
-
+* testing fcgi
+   * run   httpd -M   to see if mod_fcgid is there
+   * you can run  perl on webwork3/public/dispatch.fcgi
 
 * Report issues using "Bugs"  button in new-ui
 ## What could possibly go wrong?
