@@ -32,8 +32,18 @@ And perl dancer will create these routes for you in a simple manner.  For more s
 
 ##The WeBWorK 3 User Interface
 
+WeBWorK 3 uses javascript to provide a dynamic webpage experience and uses libraries to provide that rich experience with simpler code.  The following gives an overview of the javascript libraries used. 
+
 ###Backbone.js library
 
+[Backbone.js](http://backbonejs.org/) provides a structure for models, collections, views and synching to a server.  Although built-in javascript has the ability to store data in the form of objects and arrays of objects, the models and collections in Backbone give a common structure to these as well as a simple way of synching to the server. Both models and collections handle events associated with them including saving, synching, changes, additions, removals.  
+
+In addition, Backbone has a View object, which is useful for providing a way of rendering a model or collection as well as handling any HTML events that occur on the page.  
+
+There are further examples about the use of Backbone.js in WebWorK3 [here]().  
+
 ###Backbone.Stickit
+
+Although Backbone.js provides a convention to rendering models and collections, it doesn't have an automatic way of handling any binding between models and the HTML.  That is if a user makes changes in a form, the model isn't updated automatically, or if a model changes the HTML doesn't update automatically.  That does happen with [Backbone.Stickit](http://nytimes.github.io/backbone.stickit/).  [This]() provides further documentation specific to Backbone.Stickit in WeBWorK 3. 
 
 ###Backbone Validation 
