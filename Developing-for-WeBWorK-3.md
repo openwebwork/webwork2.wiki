@@ -19,7 +19,7 @@ When building a web application, it is important to communicate the client with 
 
 In addition, each routes has one or more verbs associated with the http requests. The verbs are write (POST), read (GET), update (PUT), and delete (DEL).  
 
-If you want to create, read, update or delete the user jdoe in the course math1, the routes are
+If you want to create, read, update or delete the user HW1 in the course math1, the routes are
 
 ```
 POST /courses/math1/sets/HW1
