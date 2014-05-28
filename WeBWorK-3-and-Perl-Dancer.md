@@ -59,11 +59,11 @@ post '/courses/:course_id/sets/:set_id' => sub {
     addGlobalProblems(params->{set_id},params->{problems});
     addUserProblems(params->{set_id},params->{problems},params->{assigned_users});
 
-    my @globalProblems = vars->{db}->getAllGlobalProblems(params->{set_id});
+    
 
     my $returnSet = convertObjectToHash($set);
 
-
+    my @globalProblems = vars->{db}->getAllGlobalProblems(params->{set_id});
     $returnSet->{assigned_users} = params->{assigned_users};
     $returnSet->{problems} = convertArrayOfObjectsToHash(\@globalProblems);
     $returnSet->{_id} = params->{set_id};
@@ -85,6 +85,45 @@ This method is in `Routes::Authentication` to check the permissions.  The number
 send_error("The set name must only contain A-Za-z0-9_-.",403) if (params->{set_id} !~ /^[\w\_.-]+$/);
 ```
 This checks if the set name has the right form.  If not, send a [403 error](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) indicating a forbidden error.  This can then be handled from the client in an appropriate manner.  
+
+```
+send_error("The set name: " . param('set_id'). " already exists.",404) if (vars->{db}->existsGlobalSet(param('set_id')));
+```
+This checks if the set name already exists.  If so, it sends a 404 error.  
+
+```
+my $set = vars->{db}->newGlobalSet();
+for my $key (@set_props) {
+    $set->{$key} = params->{$key} if defined(params->{$key});
+}
+```
+
+This creates a new global problem set and sets the fields that were sent via the POST.  The `@set_props` is defined at the top of this file to ensure that only known properties are attempted to be set.  
+
+Also, the `vars->{db}` is where the reference to the database is stored.  All methods on the database object are located in the [DB.pm file](https://github.com/openwebwork/webwork2/blob/master/lib/WeBWorK/DB.pm)
+
+```
+vars->{db}->addGlobalSet($set);
+```
+Adds the set created and defined above to the database.  
+
+```
+for my $user(@{params->{assigned_users}}){
+    addUserSet($user,params->{set_id});
+}
+```
+The users that are assigned to the set are contained in parameter `assigned_users` (an array of login names or user_id's).   This creates (adds) a UserSet for each user.  
+
+```
+addGlobalProblems(params->{set_id},params->{problems});
+addUserProblems(params->{set_id},params->{problems},params->{assigned_users});
+```
+These are defined in [Utils::ProblemSets](https://github.com/openwebwork/webwork2/blob/ww3/webwork3/lib/Utils/ProblemSets.pm) and adds both Global and User problems.  The problems are in the array `params->{problems}`. 
+
+```
+my $returnSet = convertObjectToHash($set);
+```
+This converts the object in the problem set `$set` to a hash.  This method is defined in [Utils::Convert](https://github.com/openwebwork/webwork2/blob/ww3/webwork3/lib/Utils/Convert.pm)
 
 
 ###Adding the Course Environment to a route
