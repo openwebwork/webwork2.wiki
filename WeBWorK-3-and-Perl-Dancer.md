@@ -64,8 +64,8 @@ post '/courses/:course_id/sets/:set_id' => sub {
     my $returnSet = convertObjectToHash($set);
 
     my @globalProblems = vars->{db}->getAllGlobalProblems(params->{set_id});
-    $returnSet->{assigned_users} = params->{assigned_users};
     $returnSet->{problems} = convertArrayOfObjectsToHash(\@globalProblems);
+    $returnSet->{assigned_users} = params->{assigned_users};
     $returnSet->{_id} = params->{set_id};
 
     return $returnSet;
@@ -123,7 +123,35 @@ These are defined in [Utils::ProblemSets](https://github.com/openwebwork/webwork
 ```
 my $returnSet = convertObjectToHash($set);
 ```
-This converts the object in the problem set `$set` to a hash.  This method is defined in [Utils::Convert](https://github.com/openwebwork/webwork2/blob/ww3/webwork3/lib/Utils/Convert.pm)
+The last few steps sets up a hash to return to the client so that the client and the server data is in sync.  This line converts the object in the problem set `$returnSet` to a hash.  This method is defined in [Utils::Convert](https://github.com/openwebwork/webwork2/blob/ww3/webwork3/lib/Utils/Convert.pm)
 
+```
+my @globalProblems = vars->{db}->getAllGlobalProblems(params->{set_id});
+$returnSet->{problems} = convertArrayOfObjectsToHash(\@globalProblems);
+```
+and this returns an array of the global problems for the set and converts it to an array of hashes.  This method is also defined in [Utils::Convert](https://github.com/openwebwork/webwork2/blob/ww3/webwork3/lib/Utils/Convert.pm).
+
+```
+$returnSet->{assigned_users} = params->{assigned_users};
+```
+and this adds the array of assigned_users to the set. 
+
+```
+$returnSet->{_id} = params->{set_id};
+```
+and lastly this gives a value for `_id`.  This is very helpful for Backbone models to understand if an object on the client side is new or old, mainly for the purpose of sending to the server a PUT or a POST request.  Now that a set has a _id field, Backbone will treat this as an old object. See [Backbone.js idAttribute](http://backbonejs.org/#Model-idAttribute) for more explanation.  
 
 ###Adding the Course Environment to a route
+
+Fundamental to the way that WeBWorK operates is the [CourseEnvironment](https://github.com/openwebwork/webwork2/blob/master/lib/WeBWorK/CourseEnvironment.pm).  This contains all information about a course including settings, the database object, etc.  In many of the routes for WW3, the course environment is needed.  You may notice, however, that from the example above, that it was not defined at all.  
+
+Perl Dancer has a wonderful feature in that if you would like common code to be in every route that as long as the route information is processed before another one that it will match first and thus be executed.  For example in [Routes::Authentication](https://github.com/openwebwork/webwork2/blob/ww3/webwork3/lib/Routes/Authentication.pm), the following line is toward the top.  
+
+```
+any ['get','put','post','delete'] => '/courses/*/**' => sub {
+	my ($courseID) = splat;
+	setCourseEnvironment($courseID);
+	pass;
+};
+```
+And this basically says. 
