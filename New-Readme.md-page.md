@@ -13,7 +13,7 @@ New users interested in getting started with their own WeBWorK server, or instru
 *  [Bugzilla](http://bugs.webwork.maa.org/) - The main WeBWorK bugtracker
 *  [Frequently Asked Questions](https://github.com/openwebwork/webwork2/wiki/Frequently-Asked-Questions) - A list of frequently asked questions.  
 
-Information For Developers
+##Information For Developers
 
 People interested in developing new features for WeBWorK should take a look at the following resources.  People interested in developing new problems for WeBWorK should visit [Problem Authors](http://webwork.maa.org/wiki/Authors).
 *  [First Time Setup](https://github.com/openwebwork/webwork2/wiki/First-Time-Setup) - Setting up your clone of this github repo for the first time.  
