@@ -23,6 +23,7 @@ Feature branches can be deleted after they are merged, which should keep the num
 You can use a local copy of develop.  If you do `git checkout origin/develop` it will create a temporary "headless" version of develop which you can use to experiment.  This headless version can be turned into a proper feature branch later if you decide your changes are worth saving. 
 
 *  I want to ask the developers something.  How can I do that? 
+
 You should consider joining the WeBWorK developers [mailing list](http://webwork.maa.org/mailman/listinfo/webwork-devel) and asking your question there. 
 
 *  I can't see my feature branch/merge/whatever on the network graph? 
