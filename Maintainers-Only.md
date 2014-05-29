@@ -30,7 +30,7 @@ When it is time to release version x.y you should do the following.
 
 ### Creating a Release Branch
 
-After a release branch has been merged into master the won't be a release/x.y branch.  This is fine for a while.  However the next time that develop is in a reasonable state a new release/x.y branch should be created from develop.  As long as people have been properly reviewing pull requests this should be relatively easy.  
+It is fine for the repository to operate without a release branch for a while.  However the next time that develop is in a reasonable state a new release/x.y branch should be created from develop.  As long as people have been properly reviewing pull requests this should be relatively easy.  
 *  Create a new branch called release/x.(y+1) tracking develop on your machine.  
 *  Change the version number from "develop" to "x.(y+1)".  
 *  Push release/x.(y+1) to the openwebwork repository.  
