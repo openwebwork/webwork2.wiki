@@ -26,7 +26,7 @@ When it is time to release version x.y you should do the following.
 
 6.  Merge release/x.y into develop to make sure that develop is completely up to date.  There may be conflicts that you need to fix for this pull.  (See above.) 
 
-6.  Wait a few days and then delete the release/x.y branch from the repository.  
+7.  Wait a few days and then delete the release/x.y branch from the repository.  
 
 ### Creating a Release Branch
 
