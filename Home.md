@@ -16,6 +16,7 @@ the Development section of the [WeBWorK wiki](http://webwork.maa.org/wiki) ---- 
 ## Information for Developers
 *  [[First Time Setup]] - Setting up your clone of this github repo for the first time.  
 *  [[Coding and Workflow]] -  Our suggested workflow processes.  Following this will make it much easier to get code accepted into the repo. 
+*  [[Branching and Release Model]] - Our philosophy for how WeBWorK branches and releases work.  
 *  [[Creating Pull Requests]] - Instructions on how to submit a pull request. 
 *  [[Merging Pull Requests]] -  Instructions on how to review and merge other people's pull requests. 
 *  [[Maintainers Only]]  -  Information for those with collaborator access to the repository.  
