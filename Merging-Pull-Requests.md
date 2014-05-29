@@ -17,7 +17,7 @@ The standard procedure follows:
   git checkout origin/<target-branch>
   git pull https://github.com/<git-username>/webwork2.git <feature-branch-name>
   ```
-  Note:  This code checks out `origin/<target-branch>` as a headless branch (no `-b branch-name`).  This works since you won't need to keep the pull request changes permanently.  However, you can checkout a permanent testing branch if you want.  Next, Restart the webserver, and update config files or upgrade databases as necessary.  
+  Note:  This code checks out `origin/<target-branch>` as a headless branch (i.e. no `-b branch-name`).  This works since you won't need to keep the pull request changes permanently.  However, you can checkout a permanent testing branch if you want.  Next, Restart the webserver, and update config files or upgrade databases as necessary.  
 
 4.  Test the code using the testing instructions provided in the pull request.  If they didn't provide instructions, figure out your own way to test the changes.  If/When something breaks, report it as a comment.  The submitter can fix the bugs and the pull request will update automatically.  
 
