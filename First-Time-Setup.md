@@ -7,7 +7,7 @@ Now answer all of the questions asked by the script, including where you want to
 
 Next you will need to set up your own repository and add it as a remote to your WeBWorK installation.  
 1.  Start by clicking the fork button on the upper right hand side of this page.  
-2.  Your WeBWorK installation currently has the openwebwork github repository set up as a remote named origin.  First go to the directory where you installed WeBWorK. Add your remote by using the command
+2.  Your WeBWorK installation currently has the openwebwork github repository set up as a remote named origin.  First go to the directory where you installed WeBWorK. Add your remote by using the commands
 ```
 cd /opt/webwork/webwork2
 git remote add personal https://github.com/<github username here>/webwork2.git
