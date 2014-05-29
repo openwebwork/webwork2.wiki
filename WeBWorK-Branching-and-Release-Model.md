@@ -1,22 +1,11 @@
-The branching and release model used by WeBWorK is based on the [git flow](http://nvie.com/posts/a-successful-git-branching-model/) model, and is designed to make it easier to understand the nature of pull requests from the various developers so that they can be reviewed and merged more quickly, while still providing the flexibility to test new features as they are developed.
+The branching and release model used by WeBWorK is based on the [git flow](http://nvie.com/posts/a-successful-git-branching-model/) model, and is designed to make it easier to understand the nature of pull requests from the various developers so that they can be reviewed and merged more quickly, while still providing the flexibility to test new features as they are developed.  This is especially important because developers need to make a choice about which branch they want their code to end up in *before* they start coding so that they can base their feature branch off of the right openwebwork branch.  
 
-In this model, the `master` branch always represents the current release, and any commit to this branch marks a new release (either as a hot-fix for the current release, or as a new numbered release).  There is a second, permanent branch, called `stable` [**I am proposing renaming `develop` to `stable` in order to help facilitate its proper use**], that is used to collect features and bug fixes as they are prepared for the next release, and should provide a reasonably stable version that could be turned into a release relatively easily.  Anything that is merged into `stable` represents something that will be included in the next release, so a decision to merge a feature into `stable` is a commitment to include it in the next version of WeBWorK, and an indication that the feature is ready, or nearly ready, for production use.
+In this model, the `master` branch always represents the current release, and any commit to this branch marks a new release (either as a hot-fix for the current release, or as a new numbered release).  In particular you should only base a working branch off of this branch if you are making a small fix for an important bug.  Release pull requests will always be created and handled by maintainers.  
 
-There also are a number of temporary branches in this model, and these include hot-fix branches (to fix a serious bug in the production release), release branches (that put the final touches on a release in preparation to become the production version), feature branches that add new functionality to webwork, and bug-fix branches that fix issues in the `stable` branch.
+There will often be a second branch called `releasex.y`.  This branch contains the beta version of the next WeBWorK release.  This branch is created by splitting off of the `develop` branch and is used for testing and bugfixing purposes.  In particular working branches should only be based off of this branch if they are fixing bugs for the upcoming release, or if they add a feature which is either superficial or has little chance of breaking anything.  If there is no `releasex.y` branch then it means that the next release has not yet been split off from `develop`.  
 
-[**Djun and I originally proposed permanent release branches so that someone who wanted to use version 2.8, for example, and wanted to get any hot fixes for 2.8 but not update to 2.9 until that was specifically desired could check out a 2.8 branch and do `git pull` commands to get updates without worrying about pulling a version change.  That can't be done with just the `master` branch.  It sounds like this idea is not going to be pursued, however.**]
+There will always be a branch called `develop` that is used to collect new features.  The `develop` branch should provide a reasonably stable version that could be turned into a release relatively easily.  Anything that is merged into `develop` represents something that will be included in the next release branch, so a decision to merge a feature into `develop` is a commitment to include it the next version of WeBWorK (or the "next next" one).  This means that the feature is ready, or nearly ready, for production use.  In development terms this means your feature has to be out of "alpha" and well into "beta".  Most developers should base their working branches off of `develop`.  
 
-All of these branches are described in more detail in the sections below.
+Occasionally there may be "feature" branches which contain very new code that has yet to be pulled into develop.  This is only done for large features which might destabilize the `develop` branch and need to be worked on collaboratively before being merged into `develop`.  You shouldn't base a working branch off of one of these feature branches unless you are writing code specifically for that feature.  
 
-[**This needs to break into sections for people *using* WeBWorK, and those *developing* webwork.  Not sure what the right breakdown is**]
-
-Things to include:
-* Which branch to check out
-* How to update to latest version (and how to know if there *are* updates)
-* For developers
-    * Forking the repo
-    * What branches to work on
-    * Making hot-fixes, but-fixes, adding features, etc.
-    * Submitting pull requests
-    * Using GitHub features
 
