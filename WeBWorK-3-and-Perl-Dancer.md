@@ -154,4 +154,16 @@ any ['get','put','post','delete'] => '/courses/*/**' => sub {
 	pass;
 };
 ```
-And this basically says. 
+This routes matches any route that starts with `/courses/`.  The line
+```
+my ($courseID) = splat;
+```
+pulls the courseID (course name) from the route.  The term `splat` is a dancer keyword to handle route matching.  See [the Dancer documentation](https://metacpan.org/pod/Dancer#splat) for more information. 
+
+The line
+```
+setCourseEnvironment($courseID);
+```
+is a method in [Routes::Authentication](https://github.com/openwebwork/webwork2/blob/ww3/webwork3/lib/Routes/Authentication.pm) that creates a CourseEnvironment object which gets stored in `vars->{ce}` and since the database object is very important that is stored in `vars->{db}`, which you saw in the example route above.  
+
+Lastly the line `pass` in the route then passes the route to the next matched route.  For example if a `POST /courses/math1/sets/HW1` is made, then first it will be matched to the route above, which sets the course environment, then will be passed to the next route, which is the one discussed above.  
