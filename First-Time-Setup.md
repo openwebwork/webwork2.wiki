@@ -1,0 +1,22 @@
+If you are interested in writing code for WeBWorK you need to first get WeBWorK installation running, either on your own server or on a virtual machine.  This can be done using the automated installation script at https://github.com/aubreyja/ww_install by running the commands:
+```
+wget --no-check-certificate https://raw.github.com/aubreyja/ww_install/master/install_webwork.sh
+bash install_webwork.sh
+```
+Report any issues you have to aubreyja's github repository.  Alternatively you can manually install WeBWorK using the (somewhat outdated) instructions at http://webwork.maa.org/wiki/Get_WeBWorK. 
+
+Next you will need to set up your own repository and add it as a remote to your WeBWorK installation.  
+1.  Start by clicking the fork button on the upper right hand side of this page.  
+2.  Your WeBWorK installation currently has the openwebwork github repository set up as a remote named origin.  Add your remote by using the command
+```
+cd /opt/webwork/webwork2
+git remote add personal https://github.com/<github username here>/webwork2.git
+cd /opt/webwork/pg
+git remote add personal https://github.com/<github username here>/pg.git
+```
+Note:  If you installed WeBWorK manually using clone from your personal repository, then your personal repository will be named origin.  You would then add the openwebwork repository using a similar command as above.  You can then rename your branches using `git branch rename <old branch name> <new branch name>`.  
+3.  Recommended:  This step is optional but recommended.  As described in the next section, all new code for WeBWorK should be written on feature branches.  We don't recommend keeping local copies of the develop and master branches around since you shouldn't be making commits to those.  If you want to work with a fresh copy of develop you should either make a feature branch or checkout a "headless"  version of develop to play around on.  The following commands will checkout a "headless" develop and delete the local master branch.
+```
+git checkout origin/develop
+git branch -D master
+```
