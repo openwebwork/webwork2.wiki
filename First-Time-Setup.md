@@ -15,7 +15,7 @@ cd /opt/webwork/pg
 git remote add personal https://github.com/<github username here>/pg.git
 ```
 Note:  If you installed WeBWorK manually using clone from your personal repository, then your personal repository will be named origin.  You would then add the openwebwork repository using a similar command as above.  You can then rename your branches using `git branch rename <old branch name> <new branch name>`.  
-3.  Recommended:  This step is optional but recommended.  As described in [[Coding and Workflow]], all new code for WeBWorK should be written on feature branches.  We don't recommend keeping local copies of the develop and master branches around since you shouldn't be making commits to those.  If you want to work with a fresh copy of develop you should either make a feature branch as follows
+3.  Recommended:  This step is optional but recommended.  As described in [[Coding and Workflow]], all new code for WeBWorK should be written on feature branches.  We don't recommend keeping local copies of the develop and master branches around since you shouldn't be making commits to those.  If you want to work with a fresh copy of develop you can make a feature branch as follows
 ```
 git checkout -b <feature branch name>
 ```
