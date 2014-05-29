@@ -11,6 +11,7 @@ the Development section of the [WeBWorK wiki](http://webwork.maa.org/wiki) ---- 
 *  [Forum](http://webwork.maa.org/moodle/mod/forum/index.php) - The WeBWorK Forum
 *  [Bugzilla](http://bugs.webwork.maa.org/) - The main WeBWorK bugtracker
   *  [Reporting Bugs](http://webwork.maa.org/wiki/Bugzilla) - Information for reporting bugs. 
+*  [[Frequently Asked Questions]] - A list of frequently asked questions.  
 
 ## Information for Developers
 
