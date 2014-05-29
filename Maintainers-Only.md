@@ -12,9 +12,9 @@ If the git protocol has been followed correctly, master should always be behind 
 
 ### Releasing a new WeBWorK version
 
-When it is time to release a new version you should do the following. 
+When it is time to release version x.y you should do the following. 
 
-1.  Make a new tag for master called WeBWorK-x.(y-1)+.  (The previous version plus all of its hotfixes.)  
+1.  Make a new tag for master called WeBWorK-x.(y-1)+.  (This is a tag for the previous version plus all of its hotfixes.)  
 
 2.  Create a pull request from release/x.y into master.  (This is basically the only time that something which is not based off master should be pulled into master.)  
 
@@ -22,5 +22,14 @@ When it is time to release a new version you should do the following.
 
 4.  Make a new tag for master called WeBWorK-x.y
 
-5.  Check everything out and make sure things still work.  In particular check that the version numbers got updated properly.  At this point there won't be a release/x.y branch.  This is fine for a while.  However the next time that develop is in a reasonable state a new release/x.y branch should be created from develop.
+5.  Check everything out and make sure things still work.  In particular check that the version numbers got updated properly.  
+
+6.  Wait a few days and then delete the release/x.y branch from the repository.  
+
+### Creating a Release Branch
+
+After a release branch has been merged into master the won't be a release/x.y branch.  This is fine for a while.  However the next time that develop is in a reasonable state a new release/x.y branch should be created from develop.  As long as people have been properly reviewing pull requests this should be relatively easy.  
+*  Create a new branch called release/x.(y+1) tracking develop on your machine.  
+*  Change the version number from "develop" to "x.(y+1)".  
+*  Push release/x.(y+1) to the openwebwork repository.  
 
