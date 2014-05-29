@@ -1,4 +1,4 @@
-So you are ready to start making changes to WeBWorK.  The first thing you have to decide before you write your first line of code is where do you want your code to end up.  There are (usually) three possibilities, as described on [[Branching and Release Model]]:
+So you are ready to start making changes to WeBWorK.  The first thing you have to decide before you write your first line of code is where do you want your code to end up.  There are (usually) three possibilities, as described at [[Branching and Release Model]]:
 *  master:  Only small important changes (i.e. hotfixes) should be submitted to master.  These are fixes to major bugs. 
 *  release/x.y:  This branch is the beta of the upcoming release.  Submissions to this branch should either be bugfixing or minor improvements with little risk. 
 *  develop:  This is the man development branch.  Most submissions should go here.  
