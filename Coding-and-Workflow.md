@@ -7,7 +7,7 @@ After you have decided where you want your changes to end up you should create a
 ``` 
 git checkout -b <my-feature-branch> origin/develop
 ```
-This feature branch is set up to track, and eventually be merged into upstream/develop.  (Of course change develop to whichever branch you are targeting.)  
+This feature branch is set up to track, and eventually be merged into origin/develop.  (Of course change develop to whichever branch you are targeting.)  
 
 Note: If you just want to check out a version of develop to test something use `git checkout origin/develop`.  This creates a "headless" branch of develop for testing purposes.  If you decide you want to keep those changes you can use `git checkout -b <my-feature-branch>` and it will save your changes to a new feature branch. 
 
