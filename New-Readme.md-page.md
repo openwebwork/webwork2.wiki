@@ -10,7 +10,6 @@ New users interested in getting started with their own WeBWorK server, or instru
   *  [Problem Authors](http://webwork.maa.org/wiki/Authors) - Information for Problem Authors
 *  [WW_Install](http://github.com/aubreyja/ww_install) - Information for using the WW_install script
 *  [Forum](http://webwork.maa.org/moodle/mod/forum/index.php) - The WeBWorK Forum
-*  [Bugzilla](http://bugs.webwork.maa.org/) - The main WeBWorK bugtracker
 *  [Frequently Asked Questions](https://github.com/openwebwork/webwork2/wiki/Frequently-Asked-Questions) - A list of frequently asked questions.  
 
 ##Information For Developers
