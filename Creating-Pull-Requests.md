@@ -3,7 +3,7 @@ If you have been following the advice at [[Coding and Workflow]] then creating a
 
 2.  Go to the webwork2 repository page in your personal account, select your feature branch from the branch dropdown and click the green button. 
 
-3.  Click "Edit" on the pull request bar and change the base of the openwebwork/webwork2 fork to the tracking branch of your feature.  I.E.  If your feature was created using `git checkout -b my-feature-branch origin/develop` then make sure you select "develop" as the base for openwebwork.  
+3.  Click "Edit" on the pull request bar and change the base of openwebwork/webwork2 to the tracking branch of your feature.  I.E.  If your feature was created using `git checkout -b my-feature-branch origin/develop` then make sure you select "develop" as the base for openwebwork.  
 
 4.  Review your pull request.  In particular take a close look at the file changes. 
     -  Are all of the changes relevant to your feature?  Did anything unexpected sneak in? 
