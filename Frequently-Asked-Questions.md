@@ -1,5 +1,3 @@
-## Frequently Asked Questions
-
 *  I don't want to develop, I just want to use webwork.
 
 Take a look at the install instructions on [[First Time Setup]].  A reasonable first step is to try the ww_install script.  
