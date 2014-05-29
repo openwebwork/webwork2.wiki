@@ -17,7 +17,7 @@ The standard procedure follows:
   git checkout origin/<target-branch>
   git pull https://github.com/<git-username>/webwork2.git <feature-branch-name>
   ```
-  Note:  This code checks out `origin/<target-branch>` as a headless branch (i.e. no `-b branch-name`).  This works since you won't need to keep the pull request changes permanently.  However, you can checkout a permanent testing branch if you want.  Next, Restart the webserver, and update config files or upgrade databases as necessary.  
+  Note:  This code checks out `origin/<target-branch>` as a headless branch (i.e. no `-b branch-name`).  This works since you won't need to keep the pull request changes permanently.  However, you can checkout a permanent testing branch if you want.  Next, restart the webserver, and update config files or upgrade databases as necessary.  
 
 4.  Test the code using the testing instructions provided in the pull request.  If they didn't provide instructions, figure out your own way to test the changes.  If/When something breaks, report it as a comment.  The submitter can fix the bugs and the pull request will update automatically.  
 
@@ -25,6 +25,6 @@ The standard procedure follows:
 
 6.  Continue to try and break the pull request.  When the code is ready to be merged, write a short comment explaining what you have tested and merge the commit.  You should merge the pull request using the web interface, not via the command line.  
 
-7.  If the pull request is a hotfix for master you should also test and merge the associated pull request into release/x.y.  You may need to ask the developer to pull release/x.y into the feature branch and fix conflicts, but this should be done after you have merged into master.  (Note this is one of the only times its OK to merge anything other than the tracking branch into a feature branch.)  
+7.  If the pull request is a hotfix for master you should also test and merge the associated pull request into release/x.y.  You may need to ask the developer to pull release/x.y into the feature branch and fix conflicts, but this should be done after you have merged into master.  (Note this is one of the only times its OK to a feature branch into something other than its tracking branch.)  
 
 Note:  If you do not have merge privileges for openwebwork you can still review pull requests.  Just follow steps 1 through 6 and when you are done write a comment explaining what you have tested and what the results were.  A maintainer can then merge the request later. 
