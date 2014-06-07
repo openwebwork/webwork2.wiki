@@ -28,7 +28,7 @@ PUT /courses/math1/sets/HW1
 DELETE /courses/math1/sets/HW1
 ```
 
-And perl dancer will create these routes for you in a simple manner.  For more specifics of Perl Dancer in WeBWorK 3, read further.  
+And it is quite easy to create these routes in perl dancer.  For more specifics of Perl Dancer in WeBWorK 3, read further.  
 
 ##The WeBWorK 3 User Interface
 
