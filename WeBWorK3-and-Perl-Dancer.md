@@ -26,7 +26,7 @@ put '/courses/:course_id/sets/:set_id' => sub {  };
 del '/courses/:course_id/sets/:set_id' => sub {  };
 ```
 
-Where the terms `:course_id` and `:set_id` are called tokens and anything will match theses (except a "/"). In the route, `/courses/math1/sets/HW1` will set the token :course_id to "math1" and :set_id to "HW1".  These can be accessed via the `params` variable.  For example:
+Where the terms `:course_id` and `:set_id` are called tokens and any string between /courses/ and /sets/ will match this (except a string containing "/"). In the route, `/courses/math1/sets/HW1` will set the token :course_id to "math1" and :set_id to "HW1".  These can be accessed via the `params` variable.  For example:
 ```
 params->{set_id} # returns "HW1"
 ```
