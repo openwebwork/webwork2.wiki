@@ -28,7 +28,7 @@ PUT /courses/math1/sets/HW1
 DELETE /courses/math1/sets/HW1
 ```
 
-And it is quite easy to create these routes in perl dancer.  For more specifics of Perl Dancer in WeBWorK 3, read further.  
+And it is quite easy to create these routes in perl dancer.  For more specifics of Perl Dancer in WeBWorK 3, read [this page](https://github.com/openwebwork/webwork2/wiki/WeBWorK3-and-Perl-Dancer).  
 
 ##The WeBWorK 3 User Interface
 
@@ -47,3 +47,5 @@ There are further examples about the use of Backbone.js in WebWorK3 [here]().
 Although Backbone.js provides a convention to rendering models and collections, it doesn't have an automatic way of handling any binding between models and the HTML.  That is if a user makes changes in a form, the model isn't updated automatically, or if a model changes the HTML doesn't update automatically.  That does happen with [Backbone.Stickit](http://nytimes.github.io/backbone.stickit/).  [This]() provides further documentation specific to Backbone.Stickit in WeBWorK 3. 
 
 ###Backbone Validation 
+
+Backbonejs has a number of helpful plugins as well.  [Backbone Validation]() is one that handles the validation of data in a nice manner in that the programming can think about the error handling and the UI. [Here]() is more information about Backbone Validation in WeBWorK 3.  
