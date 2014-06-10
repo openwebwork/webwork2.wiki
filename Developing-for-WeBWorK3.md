@@ -40,7 +40,7 @@ WeBWorK 3 uses javascript to provide a dynamic webpage experience and uses libra
 
 In addition, Backbone has a View object, which is useful for providing a way of rendering a model or collection as well as handling any HTML events that occur on the page.  
 
-There are further examples about the use of Backbone.js in WebWorK3 [here]().  
+There are further examples about the use of Backbone.js in WebWorK3 [here](https://github.com/openwebwork/webwork2/wiki/Backbonejs-in-WeBWorK-3).  
 
 ###Backbone.Stickit
 
