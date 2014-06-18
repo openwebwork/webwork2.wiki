@@ -11,6 +11,12 @@ This feature branch is set up to track, and eventually be merged into origin/dev
 
 Note: If you just want to check out a version of develop to test something use `git checkout origin/develop`.  This creates a "headless" branch of develop for testing purposes.  If you decide you want to keep those changes you can use `git checkout -b <my-feature-branch>` and it will save your changes to a new feature branch. 
 
+Double Note: If you decide that you are tracking the wrong branch with your feature you can try to rebase your feature branch onto a different tracking branch using
+```
+git rebase --onto <new-tracking-branch> <old-tracking-branch> <feature-branch>
+```
+This works by taking the changes you made in the feature branch commits and applying them to the new tracking branch.  Depending on your changes there may be conflicts you need to fix and sometimes the process can get quite messy. 
+
 Now you are ready to code.  The recommended workflow looks something like 
 
 1.  `git checkout -b <my-feature-branch> origin/develop`
