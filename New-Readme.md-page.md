@@ -18,3 +18,4 @@ People interested in developing new features for WeBWorK should take a look at t
 *  [First Time Setup](https://github.com/openwebwork/webwork2/wiki/First-Time-Setup) - Setting up your clone of this github repo for the first time.  
 *  [Coding and Workflow](https://github.com/openwebwork/webwork2/wiki/Coding-and-Workflow) -  Our suggested workflow processes.  Following this will make it much easier to get code accepted into the repo. 
 *  [Creating Pull Requests](https://github.com/openwebwork/webwork2/wiki/Creating-Pull-Requests) - Instructions on how to submit a pull request. 
+*  [More information for developers on the githubhttps://github.com/openwebwork/webwork2/wiki/New-Readme.md-page wiki page](https://github.com/openwebwork/webwork2/wiki/New-Readme.md-page)
