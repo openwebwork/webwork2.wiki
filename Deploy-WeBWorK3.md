@@ -1,3 +1,5 @@
+(This page is out of date.  Try Install WeBWorK3 instead).
+
 This page explains how to deploy WW3 in a more robust manner than as a standalone app. 
 
 1. Install Ubic, Plack and Starman a perl-based service, and perl webservers.
