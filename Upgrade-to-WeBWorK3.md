@@ -67,7 +67,7 @@ $Directory{"$webwork3_htdocs_dir"} = {
 ```
 Now restart the webserver.  If it doesnt work here are some things you can do to troubleshoot 
 *  From `webwork2` run `perl webwork3/bin/app.pl`.  This starts dancer manually and should run with no errors. 
-*  From `webwork2` run `perl webwork3/public/deploy.fcgi`.  If running properly this should produce a single error about STDIN.  
+*  From `webwork2` run `perl webwork3/public/dispatch.fcgi`.  If running properly this should produce a single error about STDIN.  
 *  Sometimes the handle `fcgid-script` above should be `fcgi-script`.  Its not clear when this happens and there aren't good errors. 
 
 ### Configure proxy on apache so that it communicates with Dancer
