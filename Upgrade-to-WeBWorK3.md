@@ -39,6 +39,8 @@ Now that you have the ww3 code there are two was to integrate it with apache.
 
 ## Configure WeBWorK and Apache
 
+You should pick either the Fast CGI script option below or the Proxy Passthrough options below, but not both. 
+
 ###Fast CGI script
 
 This option uses Fast CGI 
@@ -70,7 +72,7 @@ Now restart the webserver.  If it doesnt work here are some things you can do to
 *  From `webwork2` run `perl webwork3/public/dispatch.fcgi`.  If running properly this should produce a single error about STDIN.  
 *  Sometimes the handle `fcgid-script` above should be `fcgi-script`.  Its not clear when this happens and there aren't good errors. 
 
-### Configure proxy on apache so that it communicates with Dancer
+### Proxy Passthrough
     * Make sure the mod_proxy and mod_proxy_http are installed and enabled for apache (not commented out).
         * In the httpd.conf file -- the locations of the .so files may vary.
             * `LoadModule proxy_module ( modules/mod_proxy.so)`
