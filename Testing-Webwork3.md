@@ -21,40 +21,6 @@ This is a list of things to do to test webwork3.
 * give individual students a separate dates 
 
 
-##Homework Manager Tests
-* Create a new set
-* Delete a set
-* Update the open, due and answer dates from set details and manage problem sets
-* Change visibility and reduced credit. 
-* Change dates via the calendar
-* Add all users to a set
-* Add selected users to a set
-* Remove selected users from a set
-* Change the dates for selected users
-* View problems from a set
-* Change problem values 
-* Reorder problems in a set
-* Add a problem to a set from Library Browser (directory, subject, local, textbooks, setDefintions, search)
-* Search via all search terms
-* Import a set from a set definition
-* Change all settings
-
-##Problem Set Detail tests
-* change dates 
-* change visibility 
-* change reduced set
-* assign to all users
-* delete a problem
-* reorder problems
-* change the value of a problem
-* edit a problem
-* view the path of a problem
-* view the tags of a problem
-* randomize a problem
-* view a problem (as a user)
-* assign/unassign the problem set 
-* give individual students a separate dates 
-
 ##Library Browser tests
 * select every subject/chapter/section 
 * add problems via target set
@@ -67,10 +33,23 @@ This is a list of things to do to test webwork3.
 * test search. 
 
 ##Problem Set Manager 
-* search for sets
-* change properties. 
-* sort columns
-* create a problem set 
-* delete a problem set. 
+* edit visibility
+* edit open date, due date, answer date
+* filter sets. Try to find any field for any set. 
+* sort the table by clicking the header columns. 
+* select multiple sets and delete the sets
+* toggle the show time checkbox and check that either the time is shown or the clock icon. 
+* select multiple sets and set the properties. Wait for sync to server. 
+* toggle the enable reduced scoring setting in course settings. If reduced scoring is not enabled, reduced scoring date should not be shown anywhere in the table or in the change multiple set properties modal. 
+* make sure that the state is saved by going back to previous view then going forward. The state should save the number of rows shown, the sort column, sort direction, the filter string, whether or not the change multiple properties modal is shown. 
+* add a new set. 
+* add a new set with bad characters (spaces ! ? @) in it. See if there is an error. 
 
 
+##Classlist Manager
+* change all editable fields and wait for sync to server 
+* filter users. Try to find any field for any set. 
+* sort the table by clicking the header columns. Note: email doesn't sort. 
+* select users and delete them
+* add users manually. Try adding in bogus user IDS and emails and detect errors. 
+* add students from a CSV file. Try putting in a bad file. 
