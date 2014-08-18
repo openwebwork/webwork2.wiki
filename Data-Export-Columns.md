@@ -30,6 +30,7 @@ There are some questions which need to be addressed or at least dismissed.
 -  Library Chapter: Possibly Missing
 -  Library Section: Possibly Missing
 -  Library Keywords: Possibly Missing
+-  Raw Status of Attempt:  Post-Computed (ratio of 1's to number of answers). 
 -  Status of Attempt:  Post-Computed, Possibly Missing, Possibly Impure
 -  Final Set Grade:  Post-Computed, Possibly Missing, Possibly Impure
 -  Number Incorrect Previous Attempts: Post-Computed, Possibly Missing, Possibly Impure
