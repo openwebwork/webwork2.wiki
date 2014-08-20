@@ -36,3 +36,43 @@ There are some questions which need to be addressed or at least dismissed.
 -  Final Set Grade:  Post-Computed, Possibly Missing, Possibly Impure
 -  Number Incorrect Previous Attempts: Post-Computed, Possibly Missing, Possibly Impure
 -  Number Correct Previous Attempts: Post-Computed, Possibly Missing, Possibly Impure
+
+## First Pass
+# ID Info                                                                       
+# 0 - Answer ID hash                                                            
+# 1 - Course ID hash                                                            
+# 2 - Student ID hash                                                           
+# 3 - Set ID hash                                                               
+# 4 - Problem ID hash                                                           
+# User Info                                                                     
+# 5 - Permission Level                                                          
+# 6 - Final Status       
+# Set Info                                                                      
+# 7 - Set type                                                                  
+# 8 - Open Date (unix time)                                                     
+# 9 - Due Date (unix time)                                                      
+# 10 - Answer Date (unix time)                                                  
+# 11 - Final Set Grade (percentage)                                             
+# Problem Info                                                                  
+# 12 - Problem Path                                                             
+# 13 - Problem Value                                                            
+# 14 - Problem Max Attempts                                                     
+# 15 - Problem Seed         
+# 16 - Final Incorrect Attempts                                                 
+# 17 - Final Correct Attempts                                                   
+# 18 - Final Status                                                             
+# OPL Info                                                                      
+# 19 - Subject                                                                  
+# 20 - Chapter                                                                  
+# 21 - Section                                                                  
+# 22 - Keywords                                                                 
+# Answer Info                                                                   
+# 23 - Answer timestamp (unix time)                                             
+# 24 - Attempt Number                                                           
+# 25 - Raw status of attempt (percentage of correct blanks)        
+# 26 - Status of attempt (post computed may be blank)                                
+# 27 - Number of Answer Blanks                                                       
+# 28/29 etc... - The following columns will come in pairs.  The first will be        
+#                the text of the answer contained in the answer blank                
+#                and the second will be the binary 0/1 status of the answer          
+#                blank.  There will be as many pairs as answer blanks.            
