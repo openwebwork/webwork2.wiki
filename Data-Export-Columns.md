@@ -58,21 +58,22 @@ There are some questions which need to be addressed or at least dismissed.
 - 13 - Problem Value                                                            
 - 14 - Problem Max Attempts                                                     
 - 15 - Problem Seed         
-- 16 - Final Incorrect Attempts                                                 
-- 17 - Final Correct Attempts                                                   
-- 18 - Final Status                                                             
+- 16 - Attempted
+- 17 - Final Incorrect Attempts                                                 
+- 18 - Final Correct Attempts                                                   
+- 19 - Final Status                                                             
 - OPL Info                                                                      
-- 19 - Subject                                                                  
-- 20 - Chapter                                                                  
-- 21 - Section                                                                  
-- 22 - Keywords                                                                 
+- 20 - Subject                                                                  
+- 21 - Chapter                                                                  
+- 22 - Section                                                                  
+- 23 - Keywords                                                                 
 - Answer Info                                                                   
-- 23 - Answer timestamp (unix time)                                             
-- 24 - Attempt Number                                                           
-- 25 - Raw status of attempt (percentage of correct blanks)        
-- 26 - Status of attempt (post computed may be blank)                                
-- 27 - Number of Answer Blanks                                                       
-- 28/29 etc... - The following columns will come in pairs.  The first will be        
+- 24 - Answer timestamp (unix time)                                             
+- 25 - Attempt Number                                                           
+- 26 - Raw status of attempt (percentage of correct blanks)        
+- 27 - Status of attempt (post computed may be blank)                                
+- 28 - Number of Answer Blanks                                                       
+- 29/30 etc... - The following columns will come in pairs.  The first will be        
                 the text of the answer contained in the answer blank                
                 and the second will be the binary 0/1 status of the answer          
                 blank.  There will be as many pairs as answer blanks.            
