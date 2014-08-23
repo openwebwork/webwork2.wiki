@@ -33,15 +33,14 @@ This is a list of things to do to test webwork3.
 * test search. 
 
 ##Problem Set Manager 
-* edit visibility
-* edit open date, due date, answer date
+* edit visibility, open date, due date, answer date and make sure that there is a green bar indicating server sync.  (Select "All Messages" in the sidebar to see the specific data saved.)
 * filter sets. Try to find any field for any set. 
-* sort the table by clicking the header columns. 
+* sort the table by clicking the header columns. Clicking a second time should reverse the direction of the sort. 
 * select multiple sets and delete the sets
 * toggle the show time checkbox and check that either the time is shown or the clock icon. 
 * select multiple sets and set the properties. Wait for sync to server. 
 * toggle the enable reduced scoring setting in course settings. If reduced scoring is not enabled, reduced scoring date should not be shown anywhere in the table or in the change multiple set properties modal. 
-* make sure that the state is saved by going back to previous view then going forward. The state should save the number of rows shown, the sort column, sort direction, the filter string, whether or not the change multiple properties modal is shown. 
+* make sure that the state is saved by going back to previous view then going forward. The state should save the current page, number of rows shown, the sort column, sort direction, the filter string, whether or not the change multiple properties modal is shown. 
 * add a new set. 
 * add a new set with bad characters (spaces ! ? @) in it. See if there is an error. 
 
@@ -53,3 +52,4 @@ This is a list of things to do to test webwork3.
 * select users and delete them
 * add users manually. Try adding in bogus user IDS and emails and detect errors. 
 * add students from a CSV file. Try putting in a bad file. 
+* make sure that the state is saved by going back to previous view then going forward. The state should save the current page, number of rows shown, the sort column, sort direction, the filter string, whether or not the change multiple properties modal is shown. 
