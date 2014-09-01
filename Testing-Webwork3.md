@@ -7,18 +7,18 @@ This is a list of things to do to test webwork3.
 ## Problem Set Details
 * change dates 
 * change visibility 
-* change reduced set
+* change enable reduced scoring (check if this shows/hides for the global setting) and make sure the reduced scoring date shows/hides appropriately.
 * assign to all users
 * delete a problem
+* undo the deletion.
 * reorder problems
 * change the value of a problem
-* edit a problem
 * view the path of a problem
 * view the tags of a problem
 * randomize a problem
 * view a problem (as a user)
 * assign/unassign the problem set 
-* give individual students a separate dates 
+* give individual students separate dates 
 
 
 ##Library Browser tests
