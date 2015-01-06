@@ -1,11 +1,17 @@
 This is a list of things to do to test webwork3.  
 ## Calendar 
 
+* check previous week, next week, today and month/week view to determine if results as expected. 
 * change date (due, answer, open) by dragging
-* change dates by dragging problem set onto calendar 
+* check that if you put a date out of order (like the due date before the open date) that the other dates should shift in a way that the spacing stays the same.  That is if the open date is 5 days before the reduced credit date then afterwards, this spacing should be the same. 
+* Click on letters in the assignment bars (O, R, D, A) for additional information and check that "Visit Problem Set" takes you to the Problem Set Detail view.
+* change dates by dragging problem set onto calendar.  The due date should be the one dragged onto and the others should set themselves according to the defaults in the Settings.  
+* Under the "Date Types" pulldown (above right side of the calendar), select, deselect date types and determine if they open and close appropriately.  
+* check that the sort by in the Problem Sets sidebar works as expected.
 
 ## Problem Set Details
-* change dates 
+* select different problem sets with the pulldown in the upper left.
+* change dates (if a date is selected in a way that is out of order [see in the calendar section above], the other dates should adjust)
 * change visibility 
 * change enable reduced scoring (check if this shows/hides for the global setting) and make sure the reduced scoring date shows/hides appropriately.
 * assign to all users
@@ -16,7 +22,7 @@ This is a list of things to do to test webwork3.
 * view the path of a problem
 * view the tags of a problem
 * randomize a problem
-* view a problem (as a user)
+* view a problem (as a user)  [currently doesn't work]
 * assign/unassign the problem set 
 * give individual students separate dates 
 
