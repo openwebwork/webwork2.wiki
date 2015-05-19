@@ -8,6 +8,7 @@ This is a list of things to do to test webwork3.
 * change dates by dragging problem set onto calendar.  The due date should be the one dragged onto and the others should set themselves according to the defaults in the Settings.  
 * Under the "Date Types" pulldown (above right side of the calendar), select, deselect date types and determine if they open and close appropriately.  
 * check that the sort by in the Problem Sets sidebar works as expected.
+* check that reduced scoring dates are correctly visible.  Toggle the setting "enable reduced scoring" to on.  Make sure some of the dates have reduced scoring enabled and determine if they are correct on the calendar.  Toggle the "enable reduced scoring" setting to "off" and check that the reduced scoring dates are not visible. 
 
 ## Problem Set Details
 * select different problem sets with the pulldown in the upper left.
