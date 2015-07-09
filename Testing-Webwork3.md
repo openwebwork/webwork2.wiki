@@ -13,6 +13,7 @@ This is a list of things to do to test webwork3.
 ## Problem Set Details
 * select different problem sets with the pulldown in the upper left.
 * change dates (if a date is selected in a way that is out of order [see in the calendar section above], the other dates should adjust)
+* Click the "View Calendar" button and adjust dates via the calendar. 
 * change visibility (the problem sets sidebar should reflect the change switching italics on/off)
 * change enable reduced scoring (check if this shows/hides for the global setting) and make sure the reduced scoring date shows/hides appropriately.  (the problem sets sidebar should reflect the change changing orange when reduced scoring is on)
 * assign to all users
