@@ -19,7 +19,7 @@ This is a list of things to do to test webwork3.
 * assign to all users
 * delete a problem
 * undo the deletion.
-* reorder problems
+* reorder problems.  In addition,  if the set is open, it shouldn't allow the problems to be reordered. 
 * change the value of a problem  (check some invalid entries to make sure error checking is working)
 * change the max_attempts of a problem  (check some invalid entries to make sure error checking is working)
 * view the path of a problem
