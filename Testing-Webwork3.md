@@ -13,8 +13,8 @@ This is a list of things to do to test webwork3.
 ## Problem Set Details
 * select different problem sets with the pulldown in the upper left.
 * change dates (if a date is selected in a way that is out of order [see in the calendar section above], the other dates should adjust)
-* change visibility 
-* change enable reduced scoring (check if this shows/hides for the global setting) and make sure the reduced scoring date shows/hides appropriately.
+* change visibility (the problem sets sidebar should reflect the change switching italics on/off)
+* change enable reduced scoring (check if this shows/hides for the global setting) and make sure the reduced scoring date shows/hides appropriately.  (the problem sets sidebar should reflect the change changing orange when reduced scoring is on)
 * assign to all users
 * delete a problem
 * undo the deletion.
@@ -24,8 +24,12 @@ This is a list of things to do to test webwork3.
 * view the tags of a problem
 * randomize a problem
 * view a problem (as a user)  [currently doesn't work]
-* assign/unassign the problem set 
-* give individual students separate dates 
+* assign/unassign the problem set to users in "Assign Users" tab 
+* in "customize users" tab, change dates/times for individual users.
+* in "customize users" tab, select a subset of students and change dates/times at the top.  Their changes should be reflected immediately in the table. 
+* in "customize users" tab, select "show time", "show recitation", "show section" to make sure that columns are added/hidden as appropriate. 
+* in "set header" tab, make changes to the set headers, both via selecting different header files and by editing the header files.  The changes should be made quickly.
+* in "set header" tab, change the set description.  
 
 
 ##Library Browser tests
