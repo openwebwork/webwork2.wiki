@@ -19,7 +19,8 @@ This is a list of things to do to test webwork3.
 * delete a problem
 * undo the deletion.
 * reorder problems
-* change the value of a problem
+* change the value of a problem  (check some invalid entries to make sure error checking is working)
+* change the max_attempts of a problem  (check some invalid entries to make sure error checking is working)
 * view the path of a problem
 * view the tags of a problem
 * randomize a problem
