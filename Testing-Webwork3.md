@@ -11,27 +11,42 @@ This is a list of things to do to test webwork3.
 * check that reduced scoring dates are correctly visible.  Toggle the setting "enable reduced scoring" to on.  Make sure some of the dates have reduced scoring enabled and determine if they are correct on the calendar.  Toggle the "enable reduced scoring" setting to "off" and check that the reduced scoring dates are not visible. 
 
 ## Problem Set Details
-* select different problem sets with the pulldown in the upper left.
-* change dates (if a date is selected in a way that is out of order [see in the calendar section above], the other dates should adjust)
-* Click the "View Calendar" button and adjust dates via the calendar. 
-* change visibility (the problem sets sidebar should reflect the change switching italics on/off)
-* change enable reduced scoring (check if this shows/hides for the global setting) and make sure the reduced scoring date shows/hides appropriately.  (the problem sets sidebar should reflect the change changing orange when reduced scoring is on)
-* assign to all users
-* delete a problem
-* undo the deletion.
-* reorder problems.  In addition,  if the set is open, it shouldn't allow the problems to be reordered. 
-* change the value of a problem  (check some invalid entries to make sure error checking is working)
-* change the max_attempts of a problem  (check some invalid entries to make sure error checking is working)
-* view the path of a problem
-* view the tags of a problem
-* randomize a problem
-* view a problem (as a user)  [currently doesn't work]
-* assign/unassign the problem set to users in "Assign Users" tab 
-* in "customize users" tab, change dates/times for individual users.
-* in "customize users" tab, select a subset of students and change dates/times at the top.  Their changes should be reflected immediately in the table. 
-* in "customize users" tab, select "show time", "show recitation", "show section" to make sure that columns are added/hidden as appropriate. 
-* in "set header" tab, make changes to the set headers, both via selecting different header files and by editing the header files.  The changes should be made quickly.
-* in "set header" tab, change the set description.  
+
+#### Set Details View
+- [ ] select different problem sets with the pulldown in the upper left.
+- [ ] change dates (if a date is selected in a way that is out of order [see in the calendar section above], the other dates should adjust)
+- [ ] Click the "View Calendar" button and adjust dates via the calendar. 
+- [ ] change visibility (the problem sets sidebar should reflect the change switching italics on/off)
+- [ ] change enable reduced scoring (check if this shows/hides for the global setting) and make sure the reduced scoring date shows/hides appropriately.  (the problem sets sidebar should reflect the change changing orange when reduced scoring is on)
+- [ ] assign to all users
+
+#### Set Details View (for Gateway or Proctored Gateway)
+- [ ] Set the password (Proctored Gateway).  If a value is set, it should be hidden with ******.  If set to be blank, it should remain blank.
+- [ ] Set All other properties for gateway quizzes
+
+#### Problems Tab
+
+- [ ] delete a problem
+- [ ] undo the deletion (The Problem List Options sidebar must be open)
+- [ ] reorder problems.  In addition,  if the set is open, it shouldn't allow the problems to be reordered. 
+- [ ] change the value of a problem  (check some invalid entries to make sure error checking is working)
+- [ ] change the max_attempts of a problem  (check some invalid entries to make sure error checking is working)
+- [ ] view the path of a problem
+- [ ] view the tags of a problem
+- [ ] randomize a problem
+- [ ] view a problem (as a user)  [currently doesn't work]
+
+#### Assign Users Tab
+- [ ] assign/unassign the problem set to users in "Assign Users" tab 
+
+#### Customize Users Tab
+- [ ] change dates/times for individual users.
+- [ ] select a subset of students and change dates/times at the top.  Their changes should be reflected immediately in the table. 
+- [ ] select "show time", "show recitation", "show section" to make sure that columns are added/hidden as appropriate. 
+
+### Set Headers Tab
+- [ ] make changes to the set headers, both via selecting different header files and by editing the header files.  The changes should be made quickly.
+- [ ] change the set description.  
 
 
 ##Library Browser tests
