@@ -34,6 +34,7 @@ This is a list of things to do to test webwork3.
 - [ ] view the path of a problem
 - [ ] view the tags of a problem
 - [ ] randomize a problem
+- [ ] Add a problem from a problem group (The Problem List Options sidebar must be open)
 - [ ] view a problem (as a user)  [currently doesn't work]
 
 #### Assign Users Tab
