@@ -1,5 +1,7 @@
 ##  Instructions for installing WeBWorK3
 
+Make sure that you are successfully running the current version of WeBWork2.  Information on this can be found [on the main webwork webpage](http://webwork.maa.org)
+
 The first step to installing WeBWorK3 is to get the ww3 branch from the repository and to set up the config files.  
 
 *  Use git to pull the branch with new features from the openwebwork account
