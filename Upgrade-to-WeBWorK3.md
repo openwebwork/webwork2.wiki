@@ -3,19 +3,20 @@
 The first step to installing WeBWorK3 is to get the ww3 branch from the repository and to set up the config files.  
 
 *  Use git to pull the branch with new features from the openwebwork account
-   *  cd ..../webwork/webwork2/
+   *  `cd $WEBWORK_ROOT`
    *  `git remote add openwebwork   http://github.com/openwebwork/webwork2.git` -- add the openwebwork github as remote
-   *  `git fetch openwebwork`   -- update data from Peter's github
+   *  `git fetch openwebwork`   -- update data on the server
    *  `git branch -t ww3 openwebwork/ww3`  -- create a local branch which tracks the WW3 repo
    *  `git checkout ww3`   -- checkout this local branch
    *  `git pull`                       -- get recent updates (probably not needed this first time)
-*  Install Dancer and it's dependencies
+*  Install Dancer and it's dependencies (NOTE: other modules may be needed)
+   * `cpan Dancer2` -- install Dancer
    * (sudo) `cpan Template`  -- (uses gcc-4.2 to compile -- this caused problems on the Mac)
         *  Fix:  create a link  in /usr/bin   gcc-4.2 ----> gcc 
-   * `cpan Dancer::Plugin::Database`
+   * `cpan Dancer2::Plugin::Database`
+   * `cpan Dancer2::Plugin::Auth::Extensible::Role::Provider` -- installs a plugin to handle authorization
    * `cpan Array::Utils`
    * `cpan File::Find::Rule ` (may already be installed if upgrading from ww2.8)
-   * `cpan Dancer` -- install Dancer
    * `cpan Plack::Runner`
    * `cpan Plack::Handler::FCGI`
    * `cpan Path::Class`
@@ -23,9 +24,10 @@ The first step to installing WeBWorK3 is to get the ww3 branch from the reposito
    * `cpan File::Slurp`
 
 * Configure Dancer
-   * Edit file: `webwork2/conf/webwork3.conf` 
+   * `cp webwork3.conf.dist webwork3.conf` -- copy the distribution file to your version of webwork3.conf
      *  Replacements
          * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
+         * `top_dir: webwork3/`                     -- defines that URL route starts with webwork3
          * `pg_dir: /opt/webwork/pg`                -- define pg directory
          * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
   * Edit file: `webwork2/conf/localOverrides.conf`
