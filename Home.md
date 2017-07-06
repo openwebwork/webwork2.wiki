@@ -3,7 +3,7 @@
 This github wiki is intended to be to be an addendum to 
 the Development section of the [WeBWorK wiki](http://webwork.maa.org/wiki) ---- [Developers "category"](http://webwork.maa.org/wiki/Category:Developers).  In particular new users interested in getting started with their own WeBWorK server, or instructors looking to learn more about how to use WeBWorK in their classes, should take a look at one of the following resources: 
 *  [WeBWorK wiki](http://webwork.maa.org/wiki/Main_Page) - The main WeBWorK wiki
-  *  [Instructors](http://webwork.maa.org/wiki/Instructors) - Information for Instructors
+    *  [Instructors](http://webwork.maa.org/wiki/Instructors) - Information for Instructors
   *  [Students](http://webwork.maa.org/wiki/Student_Information) - Information for Students
   *  [Problem Authors](http://webwork.maa.org/wiki/Authors) - Information for Problem Authors
 *  [WW_Install](openwebwork/ww_install) - Information for using the WW_install script
