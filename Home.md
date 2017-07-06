@@ -6,7 +6,7 @@ the Development section of the [WeBWorK wiki](http://webwork.maa.org/wiki) ---- 
   *  [Instructors](http://webwork.maa.org/wiki/Instructors) - Information for Instructors
   *  [Students](http://webwork.maa.org/wiki/Student_Information) - Information for Students
   *  [Problem Authors](http://webwork.maa.org/wiki/Authors) - Information for Problem Authors
-*  [WW_Install](http://github.com/aubreyja/ww_install) - Information for using the WW_install script
+*  [WW_Install](openwebwork/ww_install) - Information for using the WW_install script
   *  [Installation](http://webwork.maa.org/wiki/Get_WeBWorK) - Older information on installing WeBWorK by hand.
 *  [Forum](http://webwork.maa.org/moodle/mod/forum/index.php) - The WeBWorK Forum
 *  [Bugzilla](http://bugs.webwork.maa.org/) - The main WeBWorK bugtracker
