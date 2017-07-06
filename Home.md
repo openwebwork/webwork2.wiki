@@ -4,11 +4,12 @@ This github wiki is intended to be to be an addendum to
 the Development section of the [WeBWorK wiki](http://webwork.maa.org/wiki) ---- [Developers "category"](http://webwork.maa.org/wiki/Category:Developers).  In particular new users interested in getting started with their own WeBWorK server, or instructors looking to learn more about how to use WeBWorK in their classes, should take a look at one of the following resources: 
 *  [WeBWorK wiki](http://webwork.maa.org/wiki/Main_Page) - The main WeBWorK wiki
     *  [Instructors](http://webwork.maa.org/wiki/Instructors) - Information for Instructors
-  *  [Students](http://webwork.maa.org/wiki/Student_Information) - Information for Students
-  *  [Problem Authors](http://webwork.maa.org/wiki/Authors) - Information for Problem Authors
+    *  [Students](http://webwork.maa.org/wiki/Student_Information) - Information for Students
+    *  [Problem Authors](http://webwork.maa.org/wiki/Authors) - Information for Problem Authors
 *  [WW_Install](openwebwork/ww_install) - Information for using the WW_install script
-  *  [Installation](http://webwork.maa.org/wiki/Get_WeBWorK) - Older information on installing WeBWorK by hand.
+    *  [Installation](http://webwork.maa.org/wiki/Get_WeBWorK) - Older information on installing WeBWorK by hand.
 *  [Forum](http://webwork.maa.org/moodle/mod/forum/index.php) - The WeBWorK Forum
+    * To post to the forum you need to sign up on the WeBWorK wiki (above) first and then use the WW wiki login name and password 
 *  [Bugzilla](http://bugs.webwork.maa.org/) - The main WeBWorK bugtracker
   *  [Reporting Bugs](http://webwork.maa.org/wiki/Bugzilla) - Information for reporting bugs. 
 *  [[Frequently Asked Questions]] - A list of frequently asked questions.  
