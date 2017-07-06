@@ -8,7 +8,7 @@ the Development section of the [WeBWorK wiki](http://webwork.maa.org/wiki) ---- 
     *  [Problem Authors](http://webwork.maa.org/wiki/Authors) - Information for Problem Authors
 *  [WW_Install](openwebwork/ww_install) - Information for using the WW_install script
     *  [Installation](http://webwork.maa.org/wiki/Get_WeBWorK) - Older information on installing WeBWorK by hand.
-*  [Forum](http://webwork.maa.org/moodle/mod/forum/index.php) - The WeBWorK Forum
+*  [Forum](http://webwork.maa.org/moodle/mod/forum/index.php?id=3) - The WeBWorK Forum
     * To post to the forum you need to sign up on the WeBWorK wiki (above) first and then use the WW wiki login name and password 
 *  [Bugzilla](http://bugs.webwork.maa.org/) - The main WeBWorK bugtracker
   *  [Reporting Bugs](http://webwork.maa.org/wiki/Bugzilla) - Information for reporting bugs. 
