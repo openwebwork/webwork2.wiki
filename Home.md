@@ -12,7 +12,7 @@ the Development section of the [WeBWorK wiki](http://webwork.maa.org/wiki) ---- 
     * To post to the forum you need to sign up on the WeBWorK wiki (above) first and then use the WW wiki login name and password 
 *  [Bugzilla](http://bugs.webwork.maa.org/) - The main WeBWorK bugtracker
   *  [Reporting Bugs](http://webwork.maa.org/wiki/Bugzilla) - Information for reporting bugs. 
-*  [[Frequently Asked Questions]] - A list of frequently asked questions.  
+*  [[Frequently Asked Questions]] - A list of questions frequently asked by developers new to WeBWorK.  
 
 ## Information for Developers
 
