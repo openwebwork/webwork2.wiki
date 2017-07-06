@@ -12,8 +12,7 @@ the Development section of the [WeBWorK wiki](http://webwork.maa.org/wiki) ---- 
     * To post to the forum you need to sign up on the WeBWorK wiki (above) first and then use the WW wiki login name and password 
 *  [Bugzilla](http://bugs.webwork.maa.org/) - The main WeBWorK bugtracker
   *  [Reporting Bugs](http://webwork.maa.org/wiki/Bugzilla) - Information for reporting bugs. 
-*  [[Frequently Asked Questions]] - A list of questions frequently asked by developers new to WeBWorK.  
-
+*  [[Frequently Asked Questions]] - A list of questions frequently asked by those new to WeBWorK and/or to WeBWorK development.
 ## Information for Developers
 
 The following pages contain information for developers interested in submitting code to WeBWorK.  In particular you can find information here on setting up your own github repository, and how to make a pull request and get it accepted into this repository. 
