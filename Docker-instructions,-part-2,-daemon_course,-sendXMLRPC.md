@@ -8,7 +8,7 @@ The easiest and most familiar part is setting up daemon_course in the docker con
 ## Setting up the daemon_course 
 
 ```
-cd webwork-docker
+cd webwork-docker/webwork2
 docker-compose up -d
 # in web browser type in `http://localhost:8080/webwork2
 # select "Course administration"
