@@ -60,6 +60,7 @@ but first let's actually set up a webwork installation using docker.
 
 #### Github and git activity
 
+```
 cd webwork_docker
 ls  # it should be empty -- running the demo above left no trace in this directory
 git clone https://github.com/openwebwork/webwork2  # grab the webwork2 repo
@@ -70,8 +71,10 @@ git pull https://github.com/ubc/webwork2 docker  # this will not be necessary af
 ##   you can use this same method to merge in another PR which you are testing
 
 cd ..                                     # move back up to the webwork_docker directory
+```
 
 #### Docker commands
+
 ```
 docker-compose up webwork_docker
 ```
