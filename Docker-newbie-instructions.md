@@ -225,7 +225,7 @@ ls          # should see /admin course
 ln -s ../webwork2/courses.dist/modelCourse/ modelCourse  # link to the modelCourse distributed in webwork2
 ```
 
-If now try to add a new course from the browser using Course Administration you should see that you can build it using modelCourse as a template. (see Docker for newbies part 2)
+Now try adding a new course from the browser using Course Administration you should see that you can build it using modelCourse as a template. (see Docker for newbies part 2 for adding daemon_course)
 
 
 When you are done type `docker-compose down` and docker will stop using CPU's on  your computer.
