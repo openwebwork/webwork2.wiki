@@ -175,6 +175,12 @@ and go get a cup of coffee while the database for the OPL tags are created.
 You will get some reassuring lines about how many problems have been processed 
 but there are 35K of them so this process takes a while.
 
+When it's finally done type 
+`exit` and you will close the terminal window "connection" to the container (the remote machine)
+
+*This takes about an hour from beginning the git downloads to this point. A good twenty minutes
+of that was waiting for the OPL-update script to populate the database with the problem tags.*
+
 Anything that you would do by logging in to your local webwork server on the command line
 you can do by "logging" in to the container using:
 
