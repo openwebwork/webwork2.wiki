@@ -36,7 +36,7 @@ $ docker-machine --version
 docker-machine version 0.10.0, build 76ed2a6
 
 ```
-Do the "explore the application and run examples" section
+### Do the "explore the application and run examples" section
 
 ```
 mkdir  webwork_docker # (create a directory anywhere on your disk) 
@@ -136,7 +136,8 @@ ls .data  # you'll see courses   and db   the directories for the database and f
           # it's wise not to touch the db directory but we can add (upload) archived courses to the courses directory and then unarchive them using the admin course in the browser
           # and then up
 ```
-*This section takes about 20 minutes. The download takes about 10 minutes and another 10 minutes of playing around *
+
+*This next section will take about 20 minutes. The download takes about 10 minutes and another 10 minutes of playing around *
 
 ### Running OPL-update
 
@@ -168,7 +169,7 @@ type
  
 ```
 docker container exec -it WeBWorK_id bash
-     root@xxxxxxx:/opt/webwork
+     root@WeBWorK_id:/opt/webwork#
 ```
 A terminal window has just been opened inside the "remote" machine at the directory `/opt/webwork`. 
 
