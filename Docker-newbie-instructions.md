@@ -1,7 +1,14 @@
-Under construction by Mike Gage. This explanation is by and for newbies and may well be simplified, 
-clarified, corrected in later editions. (Jan 5, 2018) I am running docker on the MacOS high sierra.
-You need at least El Capitan in order to run Docker. All commands are from the command line
+Under construction by Mike Gage. 
+
+This explanation is by and for newbies and may well be simplified, 
+clarified, corrected in later editions. (Jan 5, 2018) 
+
+I am running docker on the MacOS high sierra.
+You need at least El Capitan in order to run Docker. 
+
+All commands are from the command line
 so you will need a terminal window.
+### Install Docker
 
 Install Docker on your computer. (There are versions for Mac, Windows and Linux)
 
@@ -26,8 +33,8 @@ docker-machine version 0.10.0, build 76ed2a6
 Do the "explore the application and run examples" section
 
 ```
-mkdir  webwork-docker # (create a directory anywhere on your disk) 
-cd webwork-docker # all your work will be in this directory
+mkdir  webwork_docker # (create a directory anywhere on your disk) 
+cd webwork_docker # all your work will be in this directory
 docker run -d -p 80:80 --name webserver nginx # start a local webserver
 ```
 In a webbrowser type `http://localhost/` and return (see the [Instructions](https://docs.docker.com/docker-for-mac/) page above for expected response)
@@ -47,5 +54,38 @@ docker rmi nginx  # will remove the image completely
 At this point you can read/skim the rest of the [Instructions](https://docs.docker.com/docker-for-mac/) page at your leisure. There are no changes that need to be made, but skimming to see what is available on this page can be helpful.
 
 There is a second [getting started](https://docs.docker.com/get-started/) page that is useful to read in order to get oriented. For example it explains the difference between a container and an image
- but first let's actually set up a webwork installation using docker. 
+but first let's actually set up a webwork installation using docker. 
+
+### Download and start up WeBWorK
+
+#### Github and git activity
+
+cd webwork_docker
+ls  # it should be empty -- running the demo above left no trace in this directory
+git clone https://github.com/openwebwork/webwork2  # grab the webwork2 repo
+cd webwork2
+git checkout -b develop origin/develop    # grab the "develop" branch of the webwork2 repo 
+git branch                                # should show a "master" and "develop" branch with the develop branch highlighted.
+git pull https://github.com/ubc/webwork2 docker  # this will not be necessary after the docker pull request is merged
+##   you can use this same method to merge in another PR which you are testing
+
+cd ..                                     # move back up to the webwork_docker directory
+
+#### Docker commands
+```
+docker-compose up webwork_docker
+```
+You will now how to wait for a while.  The terminal window will scroll through lots of lines to 
+let you know that something is running.  
+
+Later you will probably prefer to run
+```
+docker-compose up -d webwork_docker  # detaches the terminal so you don't see all the output
+                                     # and so that you can quit the terminal without stopping the container.
+```
+
+Once the lines have stopped scrolling you can type
+`http://localhost:8080/webwork2`  and you have a webwork site running.
+
+
 
