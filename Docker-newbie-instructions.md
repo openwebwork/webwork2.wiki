@@ -178,9 +178,12 @@ but there are 35K of them so this process takes a while.
 When it's finally done type 
 `exit` and you will close the terminal window "connection" to the container (the remote machine)
 
+-----------------
+
 *This takes about an hour from beginning the git downloads to this point. A good twenty minutes
 of that was waiting for the OPL-update script to populate the database with the problem tags.*
 
+-------------------
 Anything that you would do by logging in to your local webwork server on the command line
 you can do by "logging" in to the container using:
 
@@ -209,6 +212,18 @@ You can now add problems to your existing course or add
 When you are done type `docker-compose down` and docker will stop using CPU's on  your computer.
 It will still take up some disk memory space.  It can be restarted with `docker-compose up -d `.
 
+That's enough for now.  Play with the webwork site you have created and go back to skimming
+the [getting started](https://docs.docker.com/get-started/) to try to figure out what you have just 
+done. We've only used the first two sections of that document -- there is more that you can do to 
+create a "production site" that can handle many students. 
+
+With what we have so far you DO NOT want to use this a production WeBWorK site -- this is a local installation
+on your machine for you only. None of the databases are using passwords for example, so there is not mcuh 
+security if you start letting people do homework on a network connected to your computer.  The purpose
+of using docker (so far) is to allow nearly everyone who has worked with webwork using the command line to 
+download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly
+with new WeBWorK features.
+ 
 
 
 
