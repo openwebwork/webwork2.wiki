@@ -1,4 +1,4 @@
-Under construction by Mike Gage. 
+Mike Gage -- January 6, 2018.  The docker files for webwork were constructed by Pan Luo (@xcompass) at UBC.  Thanks Pan!!
 
 This explanation is by and for newbies and may well be simplified, 
 clarified, corrected in later editions. (Jan 5, 2018) 
