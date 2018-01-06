@@ -3,11 +3,14 @@ Under construction by Mike Gage.
 This explanation is by and for newbies and may well be simplified, 
 clarified, corrected in later editions. (Jan 5, 2018) 
 
-I am running docker on the MacOS high sierra.
-You need at least El Capitan in order to run Docker. 
+The purpose of using docker is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  The initial setup takes a bit more than an hour. After that you can pull a new experimental version of WeBWorK in five minutes for review without interfering with any of the existing work on the computer. Faster testing will allow us to proceed more quickly with new WeBWorK features.
 
-All commands are from the command line
-so you will need a terminal window. You will need some experience typing unix commands.
+-----------------------------------------------
+
+I am running docker on the MacOS high sierra.
+You need at least El Capitan MacOS in order to run Docker. 
+
+All commands are issued from the command line so you will need a terminal window. You will need some experience typing unix commands in order to follow these instructions.
 
 ### Install Docker
 
@@ -218,11 +221,10 @@ done. We've only used the first two sections of that document -- there is more t
 create a "production site" that can handle many students. 
 
 With what we have so far you DO NOT want to use this a production WeBWorK site -- this is a local installation
-on your machine for you only. None of the databases are using passwords for example, so there is not mcuh 
-security if you start letting people do homework on a network connected to your computer.  The purpose
-of using docker (so far) is to allow nearly everyone who has worked with webwork using the command line to 
-download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly
-with new WeBWorK features.
+on your machine for you only. None of the databases are using passwords for example, so there is not muxh 
+security if you start letting people do homework on a network connected to your computer.  
+
+To repeat, the purpose of using docker (so far) is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features.
  
 
 
