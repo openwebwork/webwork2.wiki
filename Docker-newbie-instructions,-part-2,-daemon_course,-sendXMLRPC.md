@@ -1,4 +1,4 @@
-Under construction by Mike Gage
+Under construction by Mike Gage (January 6, 2018)
 
 These are instructions for installing a "daemon_course" in the WeBWorK container described in "Docker instructions for newbies" and using it to allow editing and rendering of PG problems from a standard command line editor. 
 The same daemon_course will also run exercises in PreTeXt documents.
@@ -56,7 +56,8 @@ cd webwork2/clients
 ./sendXMLRPC.pl -a input.pg     # this renders the file, unfortunately we don't have a GUI web browser inside this terminal to display the results graphically. 
 ./sendXMLRPC.pl --help  # will display the other things sendXMLRPC can do once it is set up
 ```
-Still digging.....
+Still digging......  Maybe this can be set up in a separate container that includes an ubuntu browser???  
+It will be a few weeks at least before I can get to this.
 
 
 
