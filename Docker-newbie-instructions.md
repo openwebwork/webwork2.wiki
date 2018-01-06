@@ -131,6 +131,83 @@ ls .data  # you'll see courses   and db   the directories for the database and f
           # it's wise not to touch the db directory but we can add (upload) archived courses to the courses directory and then unarchive them using the admin course in the browser
           # and then up
 ```
+*This section takes about 20 minutes. The download takes about 10 minutes and another 10 minutes of playing around *
+
+### Running OPL-update
+
+This won't be necessary in future versions -- it will get done automatically but for now.
+
+In your second terminal window (in directory webwork-docker/webwork2) type
+
+`docker-compose down`
+
+If you go back to your first window you will see that the build process has exited and your browser
+can no longer access the webwork site.
+
+In the first window type 
+
+`docker-compose up -d`
+
+Notice that things are much quicker this time. And the webserver has started up right where you left off.
+
+Close the first terminal window. And check that the website is still running. (This is what the -d accomplished.)
+
+In the second terminal (webwork-docker/webwork2 directory) type 
+```
+docker container ls  # and observer that there are two containers powering the website: webwork and mariadb(Mysql)
+
+```
+Observe the container id for webwork.  Some commands will require at least the first 4 or 5 characters of that WeBWorK_id to identify the container. Sometimes the name "webwork" alone will work.
+
+type
+ 
+```
+docker container exec -it WeBWorK_id bash
+     root@xxxxxxx:/opt/webwork
+```
+A terminal window has just been opened inside the "remote" machine at the directory `/opt/webwork`. 
+
+```
+cd webwork2/bin
+./OPL-update
+```
+and go get a cup of coffee while the database for the OPL tags are created. 
+You will get some reassuring lines about how many problems have been processed 
+but there are 35K of them so this process takes a while.
+
+Anything that you would do by logging in to your local webwork server on the command line
+you can do by "logging" in to the container using:
+
+`docker container exec -it WeBWorK_id bash`
+
+You can get the WeBWorK_id string using either `docker ps` or `docker container ls`. They both work.
+
+If you have a copy of an archived course that you've downloaded from your usual webwork site (a .gz file)
+we can place that in the container as follows.
+
+In webwork-docker/webwork2
+```
+docker-compose down
+cp ../path/to/course/archive .data/courses   
+ls .data/courses # just to make sure the course is there
+ls .data         # should have courses and db 
+docker-compose up
+```
+Check the webbrowser and the admin course. You should be able to "unarchive" your course using 
+the "unarchive" path.  If it is an old course you may have to "update courses" to fix the database
+on the course you have imported. 
+
+On the webbrowser open the library browser and make sure that it works. 
+You can now add problems to your existing course or add 
+
+When you are done type `docker-compose down` and docker will stop using CPU's on  your computer.
+It will still take up some disk memory space.  It can be restarted with `docker-compose up -d `.
+
+
+
+
+
+
 
 
 
