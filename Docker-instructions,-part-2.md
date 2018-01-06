@@ -28,6 +28,10 @@ docker-compose up -d
 
 
 
-```
+### Configuring `webwork-docker/webwork2/clients/sendXMLRPC.pl` to render .pg files
+
+
+
+### Downloading a pg pull request of unit test problems (PR#   ) and rendering them using `sendXMLRPC.pl`
 
   
