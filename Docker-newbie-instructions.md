@@ -84,6 +84,8 @@ The operation may leave in an editor (vim) with a request that you ok the merge.
 
 You can use this same method to merge in another PR which you are testing
 
+##### Depending on how fast and how accurately you type this will take 5 minutes or less.
+
 #### Docker commands
 
 We are still in the webwork2 directory:
