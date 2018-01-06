@@ -1,0 +1,33 @@
+Under construction by Mike Gage
+
+These are instructions for installing a "daemon_course" in the WeBWorK container described in "Docker instructions for newbies" and using it to allow editing and rendering of PG problems from a standard command line editor. 
+The same daemon_course will also run exercises in PreTeXt documents.
+
+The easiest and most familiar part is setting up daemon_course in the docker container.  The second part involves configuring the script /webwork2/clients/senderXMLRPC.pl so that it sends .pg file to the local host (running in the container) for rendering.  This second part hasn't been automated yet so there is some assembly required.
+
+## Setting up the daemon_course 
+
+```
+cd webwork-docker
+docker-compose up -d
+# in web browser type in `http://localhost:8080/webwork2
+# select "Course administration"
+# add the course daemon_course  using the modelCourse as a model.
+#    (the name and spelling are important for the conventional configuration)
+# add a "student" (user) to the daemon_course course setting the user login name to "daemon_course" 
+#    and the student ID to "daemon_course".  This (daemon_course) also becomes the password for the student. 
+#    Add the student.
+# Give the student "daemon_course" the privileges of ta_proctor
+# You don't need to assign any homework to the students
+
+# Check that everything is correct by logging out of the daemon_course and logging back using 
+#     the daemon_course login name and daemon_course password
+# That's it -- the daemon course is up and running on the localhost.
+```
+
+
+
+
+```
+
+  
