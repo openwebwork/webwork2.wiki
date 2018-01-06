@@ -34,7 +34,14 @@ The easiest and most familiar part is setting up daemon_course in the docker con
 
 ### Configuring `webwork-docker/webwork2/clients/sendXMLRPC.pl` to render .pg files
 
-There is a dependence on Crypt::SSLeay which I need to correct before we can go further with this.
+```
+cd webwork-docker/webwork2/clients
+perl sendXMLRPC.pl -a input.pg
+```
+
+There is a dependence on Crypt::SSLeay which I need to correct before we can go further with this unless
+you already have Crypt/SSLeay installed. (It's complicated to install -- there must be an alternative.) It
+is used for reaching https  sites -- which is nearly everywhere these days.
 
 
 ### Downloading a pg pull request of unit test problems (PR#   ) and rendering them using `sendXMLRPC.pl`
