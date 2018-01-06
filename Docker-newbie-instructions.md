@@ -41,14 +41,21 @@ In a webbrowser type `http://localhost/` and return (see the [Instructions](http
 
 ```
 docker ps    # see what containers/images you have pulled from the cloud
+
 docker stop webserver # stop the server
+
 docker ps    # the container is stopped and therefore "hidden"
+
 docker ps -a # includes all of the containers including ones that are stopped.
+
 docker start webserver # restart the server
+
 docker rm -f webserver # remove the webserver (the -f stands for "force" )
 
 # the image which you downloaded from the cloud and from which the container was created is still on your machine
+
 docker images
+
 docker rmi nginx  # will remove the image completely
 ```
 At this point you can read/skim the rest of the [Instructions](https://docs.docker.com/docker-for-mac/) page at your leisure. There are no changes that need to be made, but skimming to see what is available on this page can be helpful.
@@ -64,24 +71,38 @@ but first let's actually set up a webwork installation using docker.
 cd webwork_docker
 ls  # it should be empty -- running the demo above left no trace in this directory
 git clone https://github.com/openwebwork/webwork2  # grab the webwork2 repo
+
 cd webwork2
 git checkout -b develop origin/develop    # grab the "develop" branch of the webwork2 repo 
 git branch                                # should show a "master" and "develop" branch with the develop branch highlighted.
-git pull https://github.com/ubc/webwork2 docker  # this will not be necessary after the docker pull request is merged
-##   you can use this same method to merge in another PR which you are testing
 
-cd ..                                     # move back up to the webwork_docker directory
+git pull https://github.com/ubc/webwork2 docker  
 ```
+This "pull" command will not be necessary after the docker pull request is merged. This pulls  the modifications from the "docker" PR (pull request) and merges them into the code you had already downloaded.
+ 
+The operation may leave in an editor (vim) with a request that you ok the merge. Pressing the Escape key and then the two keys wq (write and quit) will approve the merge and put you out of the editor and back on the command line
+
+You can use this same method to merge in another PR which you are testing
+
+Now move back up from the webwork2 directory to the webwork_docker directory
 
 #### Docker commands
 
+We are still in the webwork2 directory:
+``` 
+ls
+```
+If everything is successful this will show the usual webwork files but also the files   
+`Dockerfile`, `docker-compose.yml` and `docker-entrypoint.sh`
+
+Now while still in the `webwork2` directory type
 ```
 docker-compose up webwork_docker
 ```
 You will now how to wait for a while.  The terminal window will scroll through lots of lines to 
 let you know that something is running.  
 
-Later you will probably prefer to run
+Next time you will probably prefer to run
 ```
 docker-compose up -d webwork_docker  # detaches the terminal so you don't see all the output
                                      # and so that you can quit the terminal without stopping the container.
