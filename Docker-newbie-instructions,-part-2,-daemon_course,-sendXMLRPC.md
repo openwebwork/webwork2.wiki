@@ -14,14 +14,17 @@ docker-compose up -d
 # select "Course administration"
 # add the course daemon_course  using the modelCourse as a model.
 #    (the name and spelling are important for the conventional configuration)
-# add a "student" (user) to the daemon_course course setting the user login name to "daemon_course" 
-#    and the student ID to "daemon_course".  This (daemon_course) also becomes the password for the student. 
-#    Add the student.
-# Give the student "daemon_course" the privileges of ta_proctor
-# You don't need to assign any homework to the students
+# add a "student" (user) to the daemon_course course using the 
+#    Classlist Editor. Set the user login name to "daemon" 
+#    and the student ID to "daemon".  This (daemon) also becomes the password for the student. 
+#    Click the "Add students" button to add the student.
+# Return to the Classlist Editor and give the student "daemon" the privileges of login_proctor by 
+# clicking on the pencil icon next to "daemon" and then choosing login_proctor from the pop-down menu 
+# at the right hand side of the editing window. Remember to click "take action". 
+# You don't need to assign any homework to the student "daemon". 
 
 # Check that everything is correct by logging out of the daemon_course and logging back using 
-#     the daemon_course login name and daemon_course password
+#     the daemon login name and daemon password
 # That's it -- the daemon course is up and running on the localhost.
 ```
 
