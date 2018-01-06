@@ -7,7 +7,8 @@ I am running docker on the MacOS high sierra.
 You need at least El Capitan in order to run Docker. 
 
 All commands are from the command line
-so you will need a terminal window.
+so you will need a terminal window. You will need some experience typing unix commands.
+
 ### Install Docker
 
 Install Docker on your computer. (There are versions for Mac, Windows and Linux)
@@ -97,19 +98,40 @@ If everything is successful this will show the usual webwork files but also the 
 
 Now while still in the `webwork2` directory type
 ```
-docker-compose up webwork_docker
+docker-compose up 
 ```
 You will now how to wait for a while.  The terminal window will scroll through lots of lines to 
 let you know that something is running.  
 
 Next time you will probably prefer to run
 ```
-docker-compose up -d webwork_docker  # detaches the terminal so you don't see all the output
+docker-compose up -d   # detaches the terminal so you don't see all the output
                                      # and so that you can quit the terminal without stopping the container.
 ```
+You can see that it is installing a lot of things for the ubuntu version of the linux operating system.
+Eventually it installs TeX and Apache, various CPAN modules (you'll see a lot of 
+`Building and testing` lines) and then MathJax.  Then there are lines about creating the
+mysql (dabase) application db_1 and finally the webwork application app_1.  Then the admin
+course is created and finally the lines will pause with "WebworkWEbservice: webwork_directory is set to ..."
+
+Don't close the terminal window since that will stop the container running the website.
 
 Once the lines have stopped scrolling you can type
-`http://localhost:8080/webwork2`  and you have a webwork site running.
+`http://localhost:8080/webwork2`  into your browser and you have a webwork site running.
+The only course is "course administration" and it has login "admin" with password "admin".
+You can login and add yourself as another admin in the admin course. (First add yourself as a student,
+then promote yourself to admin.)  The library browser won't work -- it will give an error message about
+missing fields.
+
+In a **new** terminal window go to webwork-docker/webwork2. Don't close the first terminal window.
+
+```
+cd webwork-docker/webwork2
+ls .data  # you'll see courses   and db   the directories for the database and for the courses for the website
+          # it's wise not to touch the db directory but we can add (upload) archived courses to the courses directory and then unarchive them using the admin course in the browser
+          # and then up
+```
+
 
 
 
