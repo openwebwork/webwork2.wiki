@@ -84,8 +84,6 @@ The operation may leave in an editor (vim) with a request that you ok the merge.
 
 You can use this same method to merge in another PR which you are testing
 
-Now move back up from the webwork2 directory to the webwork_docker directory
-
 #### Docker commands
 
 We are still in the webwork2 directory:
