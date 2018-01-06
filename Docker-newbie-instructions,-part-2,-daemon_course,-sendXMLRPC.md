@@ -8,19 +8,19 @@ The easiest and most familiar part is setting up daemon_course in the docker con
 ## Setting up the daemon_course 
 
 ```
-cd webwork-docker/webwork2
-docker-compose up -d
-# in web browser type in `http://localhost:8080/webwork2
-# select "Course administration"
-# add the course daemon_course  using the modelCourse as a model.
+1. cd webwork-docker/webwork2
+2. docker-compose up -d
+# 3. in web browser type in `http://localhost:8080/webwork2
+# 4. select "Course administration"
+# 5. add the course daemon_course  using the modelCourse as a model.
 #    (the name and spelling are important for the conventional configuration)
-# add a "student" (user) to the daemon_course course using the 
+# 6. add a "student" (user) to the daemon_course course using the 
 #    Classlist Editor. Set the user login name to "daemon" 
 #    and the student ID to "daemon".  This (daemon) also becomes the password for the student. 
 #    Click the "Add students" button to add the student.
-# Return to the Classlist Editor and give the student "daemon" the privileges of login_proctor by 
-# clicking on the pencil icon next to "daemon" and then choosing login_proctor from the pop-down menu 
-# at the right hand side of the editing window. Remember to click "take action". 
+# 7. Return to the Classlist Editor and give the student "daemon" the privileges of login_proctor by 
+#        clicking on the pencil icon next to "daemon" and then choosing login_proctor from the pop-down menu 
+#       at the right hand side of the editing window. Remember to click "take action". 
 # You don't need to assign any homework to the student "daemon". 
 
 # Check that everything is correct by logging out of the daemon_course and logging back using 
