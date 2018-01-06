@@ -32,16 +32,32 @@ The easiest and most familiar part is setting up daemon_course in the docker con
 
 
 
-### Configuring `webwork-docker/webwork2/clients/sendXMLRPC.pl` to render .pg files
+### Configuring `webwork-docker/webwork2/clients/sendXMLRPC.pl` to render .pg files running from outside the container.
 
 ```
 cd webwork-docker/webwork2/clients
 perl sendXMLRPC.pl -a input.pg
 ```
 
-There is a dependence on Crypt::SSLeay which I need to correct before we can go further with this unless
-you already have Crypt/SSLeay installed. (It's complicated to install -- there must be an alternative.) It
+There is a dependence on Crypt::SSLeay which I need to correct before we can go further with this.
+Unless you already have Crypt/SSLeay installed. (It's complicated to install -- there must be an alternative.) It
 is used for reaching https  sites -- which is nearly everywhere these days.
+
+### Configuring how to run sendXMLRPC.pl from inside the container.
+
+This is easier since all the dependencies have been filled in the container. It's less convenient however
+since probably the .pg files you want to test are on the desktop and not in the container.  Anyway
+let's try it.
+
+```
+cd webwork-docker/webwork2/clients
+docker container exec -it webwork_app_1 bash   # open a bash terminal window on the container
+cd webwork2/clients
+./sendXMLRPC.pl -a input.pg     # this renders the file, unfortunately we don't have a GUI web browser inside this terminal to display the results graphically. 
+./sendXMLRPC.pl --help  # will display the other things sendXMLRPC can do once it is set up
+```
+Still digging.....
+
 
 
 ### Downloading a pg pull request of unit test problems (PR#   ) and rendering them using `sendXMLRPC.pl`
