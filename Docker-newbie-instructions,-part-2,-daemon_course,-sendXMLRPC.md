@@ -21,10 +21,11 @@ The easiest and most familiar part is setting up daemon_course in the docker con
 # 7. Return to the Classlist Editor and give the student "daemon" the privileges of login_proctor by 
 #        clicking on the pencil icon next to "daemon" and then choosing login_proctor from the pop-down menu 
 #       at the right hand side of the editing window. Remember to click "take action". 
-# You don't need to assign any homework to the student "daemon". 
+#     You don't need to assign any homework to the student "daemon". 
 
-# Check that everything is correct by logging out of the daemon_course and logging back using 
+# 8. Check that everything is correct by logging out of the daemon_course and logging back using 
 #     the daemon login name and daemon password
+#
 # That's it -- the daemon course is up and running on the localhost.
 ```
 
@@ -33,6 +34,7 @@ The easiest and most familiar part is setting up daemon_course in the docker con
 
 ### Configuring `webwork-docker/webwork2/clients/sendXMLRPC.pl` to render .pg files
 
+There is a dependence on Crypt::SSLeay which I need to correct before we can go further with this.
 
 
 ### Downloading a pg pull request of unit test problems (PR#   ) and rendering them using `sendXMLRPC.pl`
