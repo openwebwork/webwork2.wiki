@@ -1,7 +1,9 @@
-Mike Gage -- January 6, 2018.  The docker files for webwork were constructed by Pan Luo (@xcompass) at UBC.  Thanks Pan!!
+-- by Mike Gage   
+
+The docker files for webwork were constructed by Pan Luo (@xcompass) at UBC.  Thanks Pan!!
 
 This explanation is by and for newbies and may well be simplified, 
-clarified, corrected in later editions. (Jan 5, 2018) 
+clarified, corrected in later editions. (Jan 6, 2018) 
 
 The purpose of using docker is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  The initial setup takes a bit more than an hour. After that you can pull a new experimental version of WeBWorK in five minutes for review without interfering with any of the existing work on the computer. Faster testing will allow us to proceed more quickly with new WeBWorK features.
 
