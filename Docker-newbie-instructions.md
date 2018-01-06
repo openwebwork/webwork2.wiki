@@ -212,8 +212,26 @@ on the course you have imported.
 On the webbrowser open the library browser and make sure that it works. 
 You can now add problems to your existing course or add 
 
+Let's do one more thing so that it is easier to create new courses in your local website. 
+There is currently no modelCourse in the local website. (This may be fixed in later updates
+to the Dockerfile.)  One way we can fix that is this:
+
+```
+docker container exec -it webwork2_app_1 bash    # open a terminal into the container
+# into the terminal prompt (root@..... #  type
+ls          # should see toplevel files of webwork
+cd courses
+ls          # should see /admin course
+ln -s ../webwork2/courses.dist/modelCourse/ modelCourse  # link to the modelCourse distributed in webwork2
+```
+
+If now try to add a new course from the browser using Course Administration you should see that you can build it using modelCourse as a template. (see Docker for newbies part 2)
+
+
 When you are done type `docker-compose down` and docker will stop using CPU's on  your computer.
 It will still take up some disk memory space.  It can be restarted with `docker-compose up -d `.
+
+
 
 That's enough for now.  Play with the webwork site you have created and go back to skimming
 the [getting started](https://docs.docker.com/get-started/) to try to figure out what you have just 
@@ -225,6 +243,8 @@ on your machine for you only. None of the databases are using passwords for exam
 security if you start letting people do homework on a network connected to your computer.  
 
 To repeat, the purpose of using docker (so far) is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features.
+
+Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. If you remove the container however (a command with a "rm" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) 
  
 
 
