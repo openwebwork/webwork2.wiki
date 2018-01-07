@@ -77,6 +77,7 @@ but first let's actually set up a webwork installation using docker.
 cd webwork_docker
 ls  # it should be empty -- running the demo above left no trace in this directory
 git clone https://github.com/openwebwork/webwork2  # grab the webwork2 repo
+git clone https://github.com/openwebwork/pg        # grab the pg repo
 
 cd webwork2
 git checkout -b develop origin/develop    # grab the "develop" branch of the webwork2 repo 
