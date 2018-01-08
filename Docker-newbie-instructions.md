@@ -46,11 +46,13 @@ docker run -d -p 80:80 --name webserver nginx # start a local webserver
 In a webbrowser type `http://localhost/` and return (see the [Instructions](https://docs.docker.com/docker-for-mac/) page above for expected response)
 
 ```
-docker ps    # see what containers/images you have pulled from the cloud
+docker ps    # see what containers are running, the first column is container ID
+
+docker logs CONTAINER_ID # print log/stdout of the container with CONTAINER_ID
 
 docker stop webserver # stop the server
 
-docker ps    # the container is stopped and therefore "hidden"
+docker ps    # no container is running (stopped) and therefore "hidden"
 
 docker ps -a # includes all of the containers including ones that are stopped.
 
@@ -82,15 +84,7 @@ git clone https://github.com/openwebwork/pg        # grab the pg repo
 cd webwork2
 git checkout -b develop origin/develop    # grab the "develop" branch of the webwork2 repo 
 git branch                                # should show a "master" and "develop" branch with the develop branch highlighted.
-
-git pull https://github.com/ubc/webwork2 docker  
-```
-This "pull" command will not be necessary after the docker pull request is merged. This pulls  the modifications from the "docker" PR (pull request) and merges them into the code you had already downloaded.
- 
-The operation may leave in an editor (vim) with a request that you ok the merge. Pressing the Escape key and then the two keys wq (write and quit) will approve the merge and put you out of the editor and back on the command line
-
-You can use this same method to merge in another PR which you are testing
-
+``` 
 *Depending on how fast and how accurately you type these git commands will take 5 minutes or less.*
 
 #### Docker commands
@@ -155,13 +149,13 @@ In the first window type
 
 `docker-compose up -d`
 
-Notice that things are much quicker this time. And the webserver has started up right where you left off.
+Notice that things are much quicker this time as the images are already built. And the webserver has started up right where you left off.
 
 Close the first terminal window. And check that the website is still running. (This is what the -d accomplished.)
 
 In the second terminal (webwork-docker/webwork2 directory) type 
 ```
-docker container ls  # and observer that there are two containers powering the website: webwork and mariadb(Mysql)
+docker container ls  # (or docker ps) and observer that there are two containers powering the website: webwork and mariadb(Mysql)
 
 ```
 Observe the container id for webwork.  Some commands will require at least the first 4 or 5 characters of that WeBWorK_id to identify the container. Sometimes the name "webwork" alone will work.
@@ -248,7 +242,9 @@ security if you start letting people do homework on a network connected to your 
 
 To repeat, the purpose of using docker (so far) is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features.
 
-Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. If you remove the container however (a command with a "rm" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) 
+<!--Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. If you remove the container however (a command with a "rm" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) -->
+
+All the persistent files (database and course files) are stored in `webwork-docker/webwork2/.data` directory. In order to do a completely clean, remove the `.data` directory or `webwork-docker` directory.  
  
 
 
