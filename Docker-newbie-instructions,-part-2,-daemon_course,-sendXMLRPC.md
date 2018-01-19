@@ -51,7 +51,7 @@ let's try it.
 
 ```
 cd webwork-docker/webwork2/clients
-docker container exec -it webwork_app_1 bash   # open a bash terminal window on the container
+docker container exec -it webwork2_app_1 bash   # open a bash terminal window on the container
 cd webwork2/clients
 ./sendXMLRPC.pl -a input.pg     # this renders the file, unfortunately we don't have a GUI web browser inside this terminal to display the results graphically. 
 ./sendXMLRPC.pl --help  # will display the other things sendXMLRPC can do once it is set up
