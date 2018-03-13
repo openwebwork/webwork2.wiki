@@ -6,6 +6,9 @@ There will often be a second branch called `release/x.y`.  This branch contains 
 
 There will always be a branch called `develop` that is used to collect new features.  The `develop` branch should provide a reasonably stable version that could be turned into a release relatively easily.  Anything that is merged into `develop` represents something that will be included in the next release branch, so a decision to merge a feature into `develop` is a commitment to include it the next version of WeBWorK (or the "next next" one).  This means that the feature is ready, or nearly ready, for production use.  In development terms this means your feature has to be out of "alpha" and well into "beta".  Most developers should base their working branches off of `develop`.  
 
-Occasionally there may be "feature" branches which contain very new code that has yet to be pulled into develop.  This is only done for large features which might destabilize the `develop` branch and need to be worked on collaboratively before being merged into `develop`.  You shouldn't base a working branch off of one of these feature branches unless you are writing code specifically for that feature.  
+Occasionally there may be "feature" branches on github.com/openwebwork which contain very new code that has yet to be pulled into develop but most of the time a "feature" branch will live on the github account of the main developer. The developer might advertise has work to the rest of the WeBWorK community by issuing a pull-request to openwebwork/develop even though the feature still needs work (and perhaps help from the community) before it is completely ready to be merged with develop.
+
+The pull request page is a good place to find out what is being worked on and what future features you can expect for WeBWorK. 
+
 
 
