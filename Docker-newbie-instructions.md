@@ -18,7 +18,7 @@ All commands are issued from the command line so you will need a terminal window
 
 Install Docker on your computer. (There are versions for Mac, Windows and Linux)
 
-[Docker download home](https://www.docker.com/get-docker) Get the community edition. (CE)
+[Docker download home](https://www.docker.com/community-edition) Get the community edition. (CE)
 
 [Docker download versions](https://store.docker.com/search?type=edition&offering=community)
 
