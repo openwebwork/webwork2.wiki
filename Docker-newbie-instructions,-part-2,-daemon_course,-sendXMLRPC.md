@@ -34,6 +34,12 @@ The easiest and most familiar part is setting up daemon_course in the docker con
 
 ### Configuring `webwork-docker/webwork2/clients/sendXMLRPC.pl` to render .pg files running from outside the container.
 
+ * Set up a local `ww_credentials` file in a suitable location.
+   * The best place is probably as `.ww_credentials` or `ww_session_credentials` in your home directory.
+ * Edit it to refer to the server you want to use, and to use the correct display/edit commands.
+
+Once everything is ready, you just need to do (fix the path to get into the correct place):
+
 ```
 cd webwork-docker/webwork2/clients
 perl sendXMLRPC.pl -a input.pg
@@ -42,6 +48,21 @@ perl sendXMLRPC.pl -a input.pg
 There is a dependence on Crypt::SSLeay which I need to correct before we can go further with this.
 Unless you already have Crypt/SSLeay installed. (It's complicated to install -- there must be an alternative.) It
 is used for reaching https  sites -- which is nearly everywhere these days.
+
+Note: You may be able to get this to work from outside the container by installing relevant Perl modules (first using your OS tools, and as necessary using local modules for your user) and setting certain environment variables.
+ * Try to install package versions of Perl modules when they are available for your system using OS tools (or those of your Perl distribution). 
+ * Install `cpanm` aka `cpanminus` on your system.
+ * Use `cpanm` to install missing modules into private locations for use in your account (only). Examples:
+  * `cpanm UUID/Tiny.pm`
+  * `cpanm Locale/Maketext/Lexicon.pm`
+ * `export PERL5LIB=/home/username/perl5/lib/perl5/`   (fix to use your proper home directory, etc.)
+ * `export WEBWORK_ROOT=/your_path_to_ww/webwork2`     (fix path)
+ * `export WEBWORK_URL=https://demo.webwork.rochester.edu`   (fix URL)
+ * And try 
+```
+cd webwork2/clients
+./sendXMLRPC.pl -b t/input.pg
+```
 
 ### Configuring how to run sendXMLRPC.pl from inside the container.
 
@@ -58,7 +79,6 @@ cd webwork2/clients
 ```
 Still digging......  Maybe this can be set up in a separate container that includes an ubuntu browser???  
 It will be a few weeks at least before I can get to this.
-
 
 
 ### Downloading a pg pull request of unit test problems (PR#   ) and rendering them using `sendXMLRPC.pl`
