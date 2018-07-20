@@ -1,3 +1,8 @@
+### Who/what this page is for
+
+If you need to make a new pull request you should read: https://github.com/openwebwork/webwork2/wiki/Creating-Pull-Requests and not this page.
+
+This page is to guide you through the process of submitting proposed changes to someone else's pull request, when you do not have maintainer (push) access to the main repository.
 
 ## How to contribute code changes to a pull request
 
@@ -47,12 +52,14 @@ git push personal BranchName
 ```
 
 2. **Stage 2:** You create a pull request on GitHub from the branch you just created into the PR author's branch.
+ * **These instructions are to make a PR to some else's existing PR, which is why you will me making a PR to the relevant branch of *their* repository** and not to the main openwebwork repository.
  * Navigate to `https://github.com/taniwallach/webwork2/tree/BranchName` to the branch you just pushed to your personal GitHub repo.
  * Click the `New Pull Request` button.
  * Change the **base fork** (on the left) to the repo of the author of the PR, and then the **base** to the `BranchName` (the *name* of the branch related to this PR).
  * If all is well, you should see **Able to merge** in green. (If not, more careful work may be needed, but you should still be able to create the Pull request to the main PR author.)
  * Write a comment in the box.
  * Click the **Create Pull Request** button.
+
 
 3. Wait for the PR author to review your request. If it is approved it will get merged into the main PR.
 
