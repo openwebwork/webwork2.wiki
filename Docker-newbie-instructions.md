@@ -3,14 +3,16 @@
 The docker files for webwork were constructed by Pan Luo (@xcompass) at UBC.  Thanks Pan!!
 
 This explanation is by and for newbies and may well be simplified, 
-clarified, corrected in later editions. (Jan 6, 2018) 
+clarified, corrected in later editions. (Jan 6, 2018, July 21, 2018) 
 
 The purpose of using docker is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  The initial setup takes a bit more than an hour. After that you can pull a new experimental version of WeBWorK in five minutes for review without interfering with any of the existing work on the computer. Faster testing will allow us to proceed more quickly with new WeBWorK features.
 
 -----------------------------------------------
 
-I am running docker on the MacOS high sierra.
-You need at least El Capitan MacOS in order to run Docker. 
+I am running docker on the MacOS high sierra. You need at least El Capitan MacOS in order to run Docker. 
+Docker has been successfully installed on linux machines. Docker is available for Windows machines as well although I have reports that if the Windows machine is already running a VM (to run linux for example) there 
+may be conflicts with installing Docker. Please report on your experiences. (This wiki is versioned so 
+don't worry about making mistakes -- we can always restore an older version.)
 
 All commands are issued from the command line so you will need a terminal window. You will need some experience typing unix commands in order to follow these instructions.
 
@@ -82,8 +84,12 @@ git clone https://github.com/openwebwork/webwork2  # grab the webwork2 repo
 git clone https://github.com/openwebwork/pg        # grab the pg repo
 
 cd webwork2
-git checkout -b develop origin/develop    # grab the "develop" branch of the webwork2 repo 
-git branch                                # should show a "master" and "develop" branch with the develop branch highlighted.
+git checkout -b rel-2.14 origin/rel-ww2.14    # grab the "2.14" branch of the webwork2 repo 
+                                     (the master version -2.13 will also work but will be missing R)
+                                     (you can test out the develop version also, but we're adding capabilities 
+                                      using extended characters (Chinese, Hebrew, etc.) so sometimes things    
+                                      might be weird until we get it all sorted out.)
+git branch                            # should show a "master" and "rel-2.14" branch with the rel-2.14 branch highlighted.
 ``` 
 *Depending on how fast and how accurately you type these git commands will take 5 minutes or less.*
 
@@ -100,7 +106,7 @@ Now while still in the `webwork2` directory type
 ```
 docker-compose up 
 ```
-You will now how to wait for a while.  The terminal window will scroll through lots of lines to 
+You will now have to wait for a while.  The terminal window will scroll through lots of lines to 
 let you know that something is running.  
 
 Next time you will probably prefer to run
@@ -204,7 +210,7 @@ ls .data         # should have courses and db
 docker-compose up
 ```
 Check the webbrowser and the admin course. You should be able to "unarchive" your course using 
-the "unarchive" path.  If it is an old course you may have to "update courses" to fix the database
+the "unarchive" tab.  If it is an old course you may have to "update courses" to fix the database
 on the course you have imported. 
 
 On the webbrowser open the library browser and make sure that it works. 
@@ -222,8 +228,19 @@ cd courses
 ls          # should see /admin course
 ln -s ../webwork2/courses.dist/modelCourse/ modelCourse  # link to the modelCourse distributed in webwork2
 ```
+Double check that you are running the versions of webwork and pg that you want. At the bash prompt 
+(which you opened inside the Docker container) type:
+```
+cd pg
+git branch -a          # if you are not seeing rel-2.14 and you want to use it
+git branch -t rel-2.14 origin/rel-PG-2.14
+git branch
+git checkout rel-2.14
+apachectl graceful # restarts the web server.
+```
 
-Now try adding a new course from the browser using Course Administration you should see that you can build it using modelCourse as a template. (see Docker for newbies part 2 for adding daemon_course)
+
+Now try adding a new course from the browser using the Course Administration webpage. You should see that you can build it using modelCourse as a template. (see Docker for newbies part 2 for adding daemon_course)
 
 
 When you are done type `docker-compose down` and docker will stop using CPU's on  your computer.
@@ -240,11 +257,12 @@ With what we have so far you DO NOT want to use this a production WeBWorK site -
 on your machine for you only. None of the databases are using passwords for example, so there is not muxh 
 security if you start letting people do homework on a network connected to your computer.  
 
-To repeat, the purpose of using docker (so far) is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features.
+To repeat, the purpose of using docker (so far) is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features. The UBC people are eventually planning to use docker on their production machines so that it is super simple to install WeBWorK.
 
-<!--Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. If you remove the container however (a command with a "rm" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) -->
+<!--Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. It will also stay around if you
+quit the Docker app. If you remove the container however (a command with a "rm" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) -->
 
-All the persistent files (database and course files) are stored in `webwork-docker/webwork2/.data` directory. In order to do a completely clean, remove the `.data` directory or `webwork-docker` directory.  
+All the persistent files (database and course files) are stored in `webwork-docker/webwork2/.data` directory. In order to do a completely clean uninstall of this "webwork in a box", remove the `.data` directory or `webwork-docker` directory.  
  
 
 
