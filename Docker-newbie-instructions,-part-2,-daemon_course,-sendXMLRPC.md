@@ -38,7 +38,7 @@ The easiest and most familiar part is setting up daemon_course in the docker con
    * The best place is probably as `.ww_credentials` or `ww_session_credentials` in your home directory.
  * Edit it to refer to the server you want to use, and to use the correct display/edit commands.
 
-Once everything is ready, you just need to do (fix the path to get into the correct place):
+Once everything is ready, you just need to  (fix the path to get into the correct place):
 
 ```
 cd webwork-docker/webwork2/clients
