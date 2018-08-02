@@ -28,8 +28,8 @@ Install Docker on your computer. (There are versions for Mac, Windows and Linux)
 
 [Docker download versions](https://store.docker.com/search?type=edition&offering=community)
 
-The setup of docker on the Mac is standard and quick. [Instructions](https://docs.docker.com/docker-for-mac/).
-For Windows [see](https://docs.docker.com/docker-for-windows/).
+The setup of docker on the Mac is standard and quick. [Mac Instructions](https://docs.docker.com/docker-for-mac/).
+For Windows see [Windows Instructions] (https://docs.docker.com/docker-for-windows/).
 
 Test that it is installed with 
 ```
