@@ -12,7 +12,7 @@ The purpose of using docker is to allow nearly everyone who has worked with webw
 I am running docker on the MacOS high sierra. You need at least El Capitan MacOS in order to run Docker. 
 Docker has been successfully installed on linux machines. 
 
-Docker is available for Windows machines as well.  However Docker for Windows activates Hyper-V during its installation which disables VirtualBox and other VM's.  In order to run VirtualBox again you have to disable Hyper-V. to do so: uncheck Hyper-V in 
+Docker is available for Windows machines as well.  However Docker for Windows activates Hyper-V during its installation which disables VirtualBox and other VM's.  In order to run VirtualBox again you have to disable Hyper-V. To do so: uncheck Hyper-V in 
  Control Panel -> Programs -> Programs and Features -> Turn Windows features on or off.  Then reboot. 
 
 Please report on your experiences. This wiki is versioned so 
@@ -28,7 +28,8 @@ Install Docker on your computer. (There are versions for Mac, Windows and Linux)
 
 [Docker download versions](https://store.docker.com/search?type=edition&offering=community)
 
-The setup of docker on the Mac is standard and quick. [Instructions](https://docs.docker.com/docker-for-mac/)
+The setup of docker on the Mac is standard and quick. [Instructions](https://docs.docker.com/docker-for-mac/).
+For Windows [see](https://docs.docker.com/docker-for-windows/).
 
 Test that it is installed with 
 ```
