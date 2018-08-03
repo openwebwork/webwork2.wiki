@@ -29,7 +29,7 @@ Install Docker on your computer. (There are versions for Mac, Windows and Linux)
 [Docker download versions](https://store.docker.com/search?type=edition&offering=community)
 
 The setup of docker on the Mac is standard and quick, see the [Mac Instructions](https://docs.docker.com/docker-for-mac/).
-For Windows see the [Windows Instructions](https://docs.docker.com/docker-for-windows/).
+For Windows see the [Windows Instructions](https://docs.docker.com/docker-for-windows/). 
 
 Test that it is installed with 
 ```
@@ -50,7 +50,7 @@ mkdir  webwork_docker # (create a directory anywhere on your disk)
 cd webwork_docker # all your work will be in this directory
 docker run -d -p 80:80 --name webserver nginx # start a local webserver
 ```
-In a webbrowser type `http://localhost/` and return (see the [Instructions](https://docs.docker.com/docker-for-mac/) page above for expected response)
+In a web browser type `http://localhost/` and return (see the [Mac Instructions](https://docs.docker.com/docker-for-mac/), [Windows Instructions](https://docs.docker.com/docker-for-windows/), etc pages above for expected response)
 
 ```
 docker ps    # see what containers are running, the first column is container ID
