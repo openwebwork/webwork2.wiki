@@ -50,7 +50,7 @@ mkdir  webwork_docker # (create a directory anywhere on your disk)
 cd webwork_docker # all your work will be in this directory
 docker run -d -p 80:80 --name webserver nginx # start a local webserver
 ```
-In a web browser type `http://localhost/` and return (see the [Mac Instructions](https://docs.docker.com/docker-for-mac/), [Windows Instructions](https://docs.docker.com/docker-for-windows/), etc pages above for expected response)
+In a web browser type `http://localhost/` and return (see the [Mac Instructions](https://docs.docker.com/docker-for-mac/), [Windows Instructions](https://docs.docker.com/docker-for-windows/), pages above for expected response). 
 
 ```
 docker ps    # see what containers are running, the first column is container ID
@@ -73,7 +73,7 @@ docker images
 
 docker rmi nginx  # will remove the image completely
 ```
-At this point you can read/skim the rest of the [Instructions](https://docs.docker.com/docker-for-mac/) page at your leisure. There are no changes that need to be made, but skimming to see what is available on this page can be helpful.
+At this point you can read/skim the rest of the [Mac Instructions](https://docs.docker.com/docker-for-mac/), [Windows Instructions](https://docs.docker.com/docker-for-windows/), etc pages at your leisure. There are no changes that need to be made, but skimming to see what is available on this page can be helpful.
 
 There is a second [getting started](https://docs.docker.com/get-started/) page that is useful to read in order to get oriented. For example it explains the difference between a container and an image
 but first let's actually set up a webwork installation using docker. 
