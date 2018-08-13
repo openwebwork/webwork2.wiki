@@ -22,7 +22,7 @@ Now you are ready to code.  The recommended workflow looks something like
 1.  `git checkout -b <my-feature-branch> origin/develop`
 2.  *code*
 3.  `git commit -a`
-4.  `git pull origin/develop`
+4.  `git pull origin develop`
 5.  *fix merge conflicts, if any, and commit changes*
 6.  `git push personal <my-feature-branch>`
 7.  *repeat*
