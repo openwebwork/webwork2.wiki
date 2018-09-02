@@ -23,7 +23,8 @@ The following pages contain information for developers interested in submitting 
 *  [[Creating Pull Requests]] - Instructions on how to submit a pull request. 
 *  [[Merging Pull Requests]] -  Instructions on how to review and merge other people's pull requests. 
 *  [[Maintainers Only]]  -  Information for those with collaborator access to the repository.  
-
+## High level WeBWorK code descriptions
+*  [[WeBWorK request execution path]]
 ## WeBWorK3
 
 The following pages contain information about the development version of the new WeBWorK3 interface.  This is useful information for people wanting to install the interface on their own machines, people wanting to write new features, or port old features, for the new interface. 
