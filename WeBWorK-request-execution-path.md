@@ -95,7 +95,7 @@ called with the following arguments:
 	* fetch data from $db and the problem file text from the course/templates directory
 	* collect (and check permissions) for the options selected by the user
 	* fill in "sticky answers" -- if this is the resubmission of a problem populate the answer blanks with the previous entries.
-	* translate (render the problem) by creating a **`WeBWorK::PG`** object (found in `pg/lib/WeBWorK/PG` -- this is in the pg directory NOT in the webwork2 directory 
+	* translate (render the problem) by creating a **`WeBWorK::PG`** object (found in `webwork2/lib/WeBWorK/PG.pm`  
 	* record results, errors and warnings
 
 Now we are ready to start printing using callbacks
