@@ -1,5 +1,7 @@
 -- by Mike Gage   
 
+## Background
+
 The docker files for webwork were constructed by Pan Luo (@xcompass) at UBC.  Thanks Pan!!
 
 This explanation is by and for newbies and may well be simplified, 
@@ -7,16 +9,28 @@ clarified, corrected in later editions. (Jan 6, 2018, July 21, 2018)
 
 The purpose of using docker is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  The initial setup takes a bit more than an hour. After that you can pull a new experimental version of WeBWorK in five minutes for review without interfering with any of the existing work on the computer. Faster testing will allow us to proceed more quickly with new WeBWorK features.
 
+## Installing Docker
+
 -----------------------------------------------
 
 I am running docker on the MacOS high sierra. You need at least El Capitan MacOS in order to run Docker. 
-Docker has been successfully installed on linux machines. 
 
-Docker is available for Windows machines as well.  However Docker for Windows activates Hyper-V during its installation which disables VirtualBox and other VM's.  In order to run VirtualBox again you have to disable Hyper-V. To do so: uncheck Hyper-V in 
+Docker CE has been successfully installed on Linux machines. 
+
+Docker CE is available for Windows machines as well, but getting WeBWorK running under Docker CE for Windows is a bit more complicated than doing so on MacOS X or Linux. 
+ * Docker CE for Windows depends on Hyper-V, so only works on Windows Professional, Education, or Enterprise, but **not** on Windows Home.
+ * There is an older Docker Toolbox for Windows which works differently, and which may work on on machines whose version of Windows does not support Docker CE for Windows.
+ * When Hyper-V is activated during the installation of Docker, it disables VirtualBox and other VM hypervisiors. (The cannot operate in parallel.) 
+ * In order to run VirtualBox again you have to disable Hyper-V. To do so: uncheck Hyper-V in 
  Control Panel -> Programs -> Programs and Features -> Turn Windows features on or off.  Then reboot. 
+ * Getting WeBWorK to work in Docker for Windows also requires:
+   * getting **symbolic links** to work properly in Windows (possible on recent versions of Windows when Developer Mode is enabled) 
+   * and sharing the Windows drive on which you have your `webwork2` folder.
+ * See: 
+   * <https://servingmath.org/wp/2018/08/installing-webwork-on-docker-on-windows/>
+   * <https://servingmath.org/wp/2018/08/getting-symbolic-links-working-on-windows-10/>
 
-Please report on your experiences. This wiki is versioned so 
-don't worry about making mistakes -- we can always restore an older version.
+Please report on your experiences. This wiki is versioned so don't worry about making mistakes -- we can always restore an older version.
 
 All commands are issued from the command line so you will need a terminal window. You will need some experience typing unix commands in order to follow these instructions.
 
@@ -29,7 +43,9 @@ Install Docker on your computer. (There are versions for Mac, Windows and Linux)
 [Docker download versions](https://store.docker.com/search?type=edition&offering=community)
 
 The setup of docker on the Mac is standard and quick, see the [Mac Instructions](https://docs.docker.com/docker-for-mac/).
-For Windows see the [Windows Instructions](https://docs.docker.com/docker-for-windows/). 
+For Windows see the [Windows Instructions](https://docs.docker.com/docker-for-windows/) and <https://servingmath.org/wp/2018/08/installing-webwork-on-docker-on-windows/>
+
+### Testing the Docker installation
 
 Test that it is installed with 
 ```
@@ -73,22 +89,28 @@ docker images
 
 docker rmi nginx  # will remove the image completely
 ```
+
 At this point you can read/skim the rest of the [Mac Instructions](https://docs.docker.com/docker-for-mac/), [Windows Instructions](https://docs.docker.com/docker-for-windows/), etc pages at your leisure. There are no changes that need to be made, but skimming to see what is available on this page can be helpful.
 
 There is a second [getting started](https://docs.docker.com/get-started/) page that is useful to read in order to get oriented. For example it explains the difference between a container and an image
 but first let's actually set up a webwork installation using docker. 
 
-### Download and start up WeBWorK
+## Download and install a WeBWorK container:
 
-#### Github and git activity
+### Github and git activity
+
+* The two Git config settings included below `-c core.autocrlf=false -c core.symlinks=true` should really only be needed on Windows (as these are the default values on Linux and MacOS X), however forcing them should not interfere with anything on Linux and MacOS X.
+* It should not really be necessary to install the `pg` repository below. You can skip that `git clone` unless you plan to make changes to the core `pg` code, in which case you will also need to edit `webwork2/docker-compose.yml` to include your local `pg` tree at run-time.
 
 ```
 cd webwork_docker
 ls  # it should be empty -- running the demo above left no trace in this directory
-git clone https://github.com/openwebwork/webwork2  # grab the webwork2 repo
-git clone https://github.com/openwebwork/pg        # grab the pg repo
+git clone https://github.com/openwebwork/webwork2 -c core.autocrlf=false -c core.symlinks=true # grab the webwork2 repo
+git clone https://github.com/openwebwork/pg       -c core.autocrlf=false -c core.symlinks=true # grab the pg repo
 
 cd webwork2
+# Change to the branch needed. As the Docker files are first included in the 2.14 branch
+# the next step is currently necessary.
 git checkout -b rel-2.14 origin/rel-ww2.14    # grab the "2.14" branch of the webwork2 repo 
                                      (the master version -2.13 will also work but will be missing R)
                                      (you can test out the develop version also, but we're adding capabilities 
@@ -97,8 +119,11 @@ git checkout -b rel-2.14 origin/rel-ww2.14    # grab the "2.14" branch of the we
 git branch                            # should show a "master" and "rel-2.14" branch with the rel-2.14 branch highlighted.
 ``` 
 *Depending on how fast and how accurately you type these git commands will take 5 minutes or less.*
+* You may want to use updated Docker files from <https://github.com/taniwallach/ww_docker_config_sets/tree/master/WW-2.14-ubuntu_16.04> instead of those currently included in the main WebWorK repository.
+  * The revised files (or the relevant changes they contain) are necessary on Windows.
+  * The revised files will run `OPL-update` automatically when the container is first run.
 
-#### Docker commands
+### Docker commands
 
 We are still in the webwork2 directory:
 ``` 
@@ -127,27 +152,41 @@ course is created and finally the lines will pause with "WebworkWEbservice: webw
 
 Don't close the terminal window since that will stop the container running the website.
 
+### Testing out the locally running WeBWorK container
+
 Once the lines have stopped scrolling you can type
 `http://localhost:8080/webwork2`  into your browser and you have a webwork site running.
+
 The only course is "course administration" and it has login "admin" with password "admin".
+
 You can login and add yourself as another admin in the admin course. (First add yourself as a student,
-then promote yourself to admin.)  The library browser won't work -- it will give an error message about
-missing fields.
+then promote yourself to admin.)  
+
+OLD: The library browser won't work -- it will give an error message about missing fields.
+
+### Persistent storage you can access from your host PC.
 
 In a **new** terminal window go to webwork-docker/webwork2. Don't close the first terminal window.
 
 ```
 cd webwork-docker/webwork2
-ls .data  # you'll see courses   and db   the directories for the database and for the courses for the website
-          # it's wise not to touch the db directory but we can add (upload) archived courses to the courses directory and then unarchive them using the admin course in the browser
-          # and then up
+ls .data
 ```
 
-*This next section will take about 20 minutes. The download takes about 10 minutes and another 10 minutes of playing around *
+You'll see courses, which is where persistent data for courses run in the Docker container will be saved.
+You can add (upload) archived courses to the courses directory and then unarchive them using the admin course in the browser.
+
+With older versions of the Docker config files, there will also be a `db` directory which is the location for the persistent storage for the database. More recent versions of the Docker config files put the databases into a named Docker volume. It's wise not to touch the db directory unless you are a MariaDB expert.
+
+Read more about the persistent and transient storage at <https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises)>.
 
 ### Running OPL-update
 
-This won't be necessary in future versions -- it will get done automatically but for now.
+* Recent versions of the Docker config files (those at <https://github.com/taniwallach/ww_docker_config_sets/tree/master/WW-2.14-ubuntu_16.04>) will run `OPL-update` automatically the first time the container is started. 
+  * If you used those files, skip this section.
+* In the older versions of the Docker config files (those currently in the main repository), you need to manually run `OPL-update`.
+  * This will take about 20 minutes. The download takes about 10 minutes and another 10 minutes of playing around.
+  * This won't be necessary in future versions -- it will get done automatically but for now.
 
 In your second terminal window (in directory webwork-docker/webwork2) type
 
@@ -196,17 +235,34 @@ When it's finally done type
 of that was waiting for the OPL-update script to populate the database with the problem tags.*
 
 -------------------
-Anything that you would do by logging in to your local webwork server on the command line
-you can do by "logging" in to the container using:
 
-`docker container exec -it WeBWorK_id bash`
+### Getting to the command line in the Docker container
 
-You can get the WeBWorK_id string using either `docker ps` or `docker container ls`. They both work.
+In a second terminal (webwork-docker/webwork2 directory) type 
+```
+docker container ls  # (or docker ps) and observer that there are three containers powering the website: webwork and mariadb(Mysql) and r
+```
+Observe the container id for webwork.  Some commands will require at least the first 4 or 5 characters of that WeBWorK_id to identify the container. Sometimes the name `webwork` alone will work.
+
+type
+ 
+```
+docker container exec -it WeBWorK_id bash
+     root@WeBWorK_id:/opt/webwork#
+```
+A terminal window has just been opened inside the Docker container (as if it were a "remote" machine) with the current directory set to `/opt/webwork`. 
+
+Anything that you would do by logging in to your local WeBWorK server on the command line
+you can do by "logging" in to the container using the approach above.
+
+**Warning:** Recall that changes made in the command line of the Docker container will only be persistent if they are making changes to files on the persistent storage. See <https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises)>
+
+### Installing an archived course:
 
 If you have a copy of an archived course that you've downloaded from your usual webwork site (a .gz file)
 we can place that in the container as follows.
 
-In webwork-docker/webwork2
+1. In webwork-docker/webwork2
 ```
 docker-compose down
 cp ../path/to/course/archive .data/courses   
@@ -214,16 +270,19 @@ ls .data/courses # just to make sure the course is there
 ls .data         # should have courses and db 
 docker-compose up
 ```
-Check the webbrowser and the admin course. You should be able to "unarchive" your course using 
-the "unarchive" tab.  If it is an old course you may have to "update courses" to fix the database
+2. Check the web browser and the admin course. You should be able to "unarchive" your course using 
+the "unarchive" tab.  
+3. If it is an old course you may have to "update courses" to fix the database
 on the course you have imported. 
+4. In the web browser open the library browser and make sure that it works. 
+5. You can now add problems to your existing course or add 
 
-On the webbrowser open the library browser and make sure that it works. 
-You can now add problems to your existing course or add 
+### modelCourse
 
-Let's do one more thing so that it is easier to create new courses in your local website. 
-There is currently no modelCourse in the local website. (This may be fixed in later updates
-to the Dockerfile.)  One way we can fix that is this:
+* The recent Docker control files set up the modelCourse so if you used them you can **ignore this section**.
+* The older Docker control files  **do not**... so in that case:
+  * Let's do one more thing so that it is easier to create new courses in your local website. 
+  * One way we can fix that is this:
 
 ```
 docker container exec -it webwork2_app_1 bash    # open a terminal into the container
@@ -233,6 +292,9 @@ cd courses
 ls          # should see /admin course
 ln -s ../webwork2/courses.dist/modelCourse/ modelCourse  # link to the modelCourse distributed in webwork2
 ```
+
+### Misc:
+
 Double check that you are running the versions of webwork and pg that you want. At the bash prompt 
 (which you opened inside the Docker container) type:
 ```
@@ -244,37 +306,34 @@ git checkout rel-2.14
 apachectl graceful # restarts the web server.
 ```
 
+### Adding a new course
 
-Now try adding a new course from the browser using the Course Administration webpage. You should see that you can build it using modelCourse as a template. (see Docker for newbies part 2 for adding daemon_course)
-
-
-When you are done type `docker-compose down` and docker will stop using CPU's on  your computer.
-It will still take up some disk memory space.  It can be restarted with `docker-compose up -d `.
+* Now try adding a new course from the browser using the Course Administration web page. 
+* You should see that you can build it using modelCourse as a template. 
 
 
+### Shutting down (and restarting) the Docker container:
+* When you are done using your Docker container type `docker-compose down` and docker will stop using CPU's on  your computer.
+* It will still take up some disk memory space.  
+* It can be restarted with `docker-compose up -d `.
 
-That's enough for now.  Play with the webwork site you have created and go back to skimming
+### Final comments:
+* see Docker for newbies part 2 for adding daemon_course
+
+
+That's enough for now.  Play with the WeBWorK site you have created and go back to skimming
 the [getting started](https://docs.docker.com/get-started/) to try to figure out what you have just 
 done. We've only used the first two sections of that document -- there is more that you can do to 
 create a "production site" that can handle many students. 
 
-With what we have so far you DO NOT want to use this a production WeBWorK site -- this is a local installation
-on your machine for you only. None of the databases are using passwords for example, so there is not muxh 
-security if you start letting people do homework on a network connected to your computer.  
+**Warning** With what we have so far you **DO NOT** want to use this a production WeBWorK site -- this is a local installation on your machine for you only. None of the databases are using passwords for example, so there is not much security if you start letting people do homework on a network connected to your computer.  
 
-To repeat, the purpose of using docker (so far) is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features. The UBC people are eventually planning to use docker on their production machines so that it is super simple to install WeBWorK.
+To repeat, the purpose of using Docker (so far) is to allow nearly everyone who has worked with WeBWorK using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features. 
 
-<!--Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. It will also stay around if you
-quit the Docker app. If you remove the container however (a command with a "rm" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) -->
+The UBC people are eventually planning to use docker on their production machines so that it is super simple to install WeBWorK.
 
-All the persistent files (database and course files) are stored in `webwork-docker/webwork2/.data` directory. In order to do a completely clean uninstall of this "webwork in a box", remove the `.data` directory or `webwork-docker` directory.  
- 
+<!--Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. It will also stay around if you quit the Docker app. If you remove the container however (a command with a "rm" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) -->
 
+## Cleaning up
 
-
-
-
-
-
-
-
+All the persistent files (database and course files) are stored in `webwork-docker/webwork2/.data` directory (or a named volume for database storage in more recent configurations). In order to do a completely clean uninstall of this "webwork in a box", remove the `.data` directory or `webwork-docker` directory (and the named `mysql` storage volume).
