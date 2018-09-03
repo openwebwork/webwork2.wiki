@@ -25,6 +25,8 @@ The following pages contain information for developers interested in submitting 
 *  [[Maintainers Only]]  -  Information for those with collaborator access to the repository.  
 ## High level WeBWorK code descriptions
 *  [[WeBWorK request execution path]]
+*  [[PG problem rendering execution path]]
+
 ## WeBWorK3
 
 The following pages contain information about the development version of the new WeBWorK3 interface.  This is useful information for people wanting to install the interface on their own machines, people wanting to write new features, or port old features, for the new interface. 
