@@ -166,10 +166,10 @@ OLD: The library browser won't work -- it will give an error message about missi
 
 ### Persistent storage you can access from your host PC.
 
-In a **new** terminal window go to webwork-docker/webwork2. Don't close the first terminal window.
+In a **new** terminal window go to webwork_docker/webwork2. Don't close the first terminal window.
 
 ```
-cd webwork-docker/webwork2
+cd webwork_docker/webwork2
 ls .data
 ```
 
@@ -188,7 +188,7 @@ Read more about the persistent and transient storage at <https://github.com/open
   * This will take about 20 minutes. The download takes about 10 minutes and another 10 minutes of playing around.
   * This won't be necessary in future versions -- it will get done automatically but for now.
 
-In your second terminal window (in directory webwork-docker/webwork2) type
+In your second terminal window (in directory webwork_docker/webwork2) type
 
 `docker-compose down`
 
@@ -203,7 +203,7 @@ Notice that things are much quicker this time as the images are already built. A
 
 Close the first terminal window. And check that the website is still running. (This is what the -d accomplished.)
 
-In the second terminal (webwork-docker/webwork2 directory) type 
+In the second terminal (webwork_docker/webwork2 directory) type 
 ```
 docker container ls  # (or docker ps) and observer that there are two containers powering the website: webwork and mariadb(Mysql)
 
@@ -238,7 +238,7 @@ of that was waiting for the OPL-update script to populate the database with the 
 
 ### Getting to the command line in the Docker container
 
-In a second terminal (webwork-docker/webwork2 directory) type 
+In a second terminal (webwork_docker/webwork2 directory) type 
 ```
 docker container ls  # (or docker ps) and observer that there are three containers powering the website: webwork and mariadb(Mysql) and r
 ```
@@ -262,7 +262,7 @@ you can do by "logging" in to the container using the approach above.
 If you have a copy of an archived course that you've downloaded from your usual webwork site (a .gz file)
 we can place that in the container as follows.
 
-1. In webwork-docker/webwork2
+1. In webwork_docker/webwork2
 ```
 docker-compose down
 cp ../path/to/course/archive .data/courses   
@@ -336,4 +336,4 @@ The UBC people are eventually planning to use docker on their production machine
 
 ## Cleaning up
 
-All the persistent files (database and course files) are stored in `webwork-docker/webwork2/.data` directory (or a named volume for database storage in more recent configurations). In order to do a completely clean uninstall of this "webwork in a box", remove the `.data` directory or `webwork-docker` directory (and the named `mysql` storage volume).
+All the persistent files (database and course files) are stored in `webwork_docker/webwork2/.data` directory (or a named volume for database storage in more recent configurations). In order to do a completely clean uninstall of this "webwork in a box", remove the `.data` directory or `webwork_docker` directory (and the named `mysql` storage volume).
