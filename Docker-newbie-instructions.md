@@ -125,6 +125,8 @@ git branch                            # should show a "master" and "rel-2.14" br
 
 ### Docker commands
 
+Before proceeding, shut everything down in Docker and clear images. `docker ps` should be clear.
+
 We are still in the webwork2 directory:
 ``` 
 ls
