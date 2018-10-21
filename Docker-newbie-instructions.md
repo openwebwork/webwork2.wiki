@@ -170,9 +170,15 @@ OLD: The library browser won't work -- it will give an error message about missi
 
 In a **new** terminal window go to webwork_docker/webwork2. Don't close the first terminal window.
 
+OLD:
 ```
 cd webwork_docker/webwork2
 ls .data
+```
+A new directory has been created to hold persistent webwork2 data
+```
+cd webwork_docker
+ls ww-webwork-data
 ```
 
 You'll see courses, which is where persistent data for courses run in the Docker container will be saved.
