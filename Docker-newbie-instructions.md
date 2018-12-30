@@ -54,13 +54,13 @@ For Windows see the [Windows Instructions](https://docs.docker.com/docker-for-wi
 Test that it is installed with 
 ```
 $ docker --version
-Docker version 17.03.0-ce, build 60ccb22
+Docker version 18.06.0-ce, build 0ffa825
 
 $ docker-compose --version
-docker-compose version 1.11.2, build dfed245
+docker-compose version 1.22.0, build f46880f
 
 $ docker-machine --version
-docker-machine version 0.10.0, build 76ed2a6
+docker-machine version 0.15.0, build b48dc28d
 
 ```
 ### Do the "explore the application and run examples" section
@@ -70,13 +70,19 @@ mkdir  webwork_docker # (create a directory anywhere on your disk)
 cd webwork_docker # all your work will be in this directory
 docker run -d -p 80:80 --name webserver nginx # start a local webserver
 ```
-In a web browser type `http://localhost/` and return (see the [Mac Instructions](https://docs.docker.com/docker-for-mac/), [Windows Instructions](https://docs.docker.com/docker-for-windows/), pages above for expected response). 
+after a few minutes an image of the nginx image will have been pulled from the cloud and a container running the webserver will have been created from the  image.
+
+In a web browser type `http://localhost/` and return (see the [Mac Instructions](https://docs.docker.com/docker-for-mac/), [Windows Instructions](https://docs.docker.com/docker-for-windows/), pages above for expected response). Something along the lines of "welcome to nginx". 
 
 ```
 docker ps    # see what containers are running, the first column is container ID
+   gage-imac-461:webwork_docker mgage$ docker ps
+   CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS               PORTS                NAMES
+   017118b37fef        nginx               "nginx -g 'daemon ofâ¦"   2 minutes ago       Up 2 minutes        0.0.0.0:80->80/tcp   webserver
 
 docker logs CONTAINER_ID # print log/stdout of the container with CONTAINER_ID
-
+   gage-imac-461:webwork_docker mgage$ docker stop webserver
+   webserver
 docker stop webserver # stop the server
 
 docker ps    # no container is running (stopped) and therefore "hidden"
