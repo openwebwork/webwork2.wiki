@@ -34,7 +34,7 @@ Docker CE is available for Windows machines as well, but getting WeBWorK running
    * <https://servingmath.org/wp/2018/08/installing-webwork-on-docker-on-windows/>
    * <https://servingmath.org/wp/2018/08/getting-symbolic-links-working-on-windows-10/>
 
-Please report on your experiences. This wiki is versioned so don't worry about making mistakes -- we can always restore an older version.
+Please report on your experiences. This wiki is versioned so don't worry about making mistakes when editing this document -- we can always restore an older version.
 
 All commands are issued from the command line so you will need a terminal window. You will need some experience typing unix commands in order to follow these instructions.
 
