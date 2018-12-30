@@ -19,7 +19,7 @@ At present, the default configuration for using WeBWorK inside Docker makes the 
 
 It is possible to uncomment lines in `docker-compose.yml` so that 
   * the `pg` code will also be bind mounted
-  * a PC hosed version of the OPL will be used instead of the one inside the static Docker image.
+  * a PC hosted version of the OPL will be used instead of the one inside the static Docker image.
 
 ## Host PC access to the courses data
 * Change into your `webwork2` subdirectory of you `webwork_docker` directory (wherever you put it).
