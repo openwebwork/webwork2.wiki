@@ -9,7 +9,9 @@ clarified, corrected in later editions. (Jan 6, 2018, July 21, 2018)
 
 The purpose of using docker is to allow nearly everyone who has worked with webwork using the command line to  download and test new patches or pull requests to WeBWorK.  The initial setup takes a bit more than an hour. After that you can pull a new experimental version of WeBWorK in five minutes for review without interfering with any of the existing work on the computer. Faster testing will allow us to proceed more quickly with new WeBWorK features.
 
-The ways of setting up Docker are evolving. What follows is a relatively simple (if slightly time consuming way) of  installing WeBWorK inside docker.  We are experimenting with installing webwork2, pg, the mysql database and OPL separately as docker components and then connecting them.  This will make it easier to modify and save files in each of these components and to rebuild without having to rebuild everything. (Rebuilding the library database in particular takes some time.) Those with some experience using Docker and webwork may want to review and contribute to experiments described in the develop branch and on the forum
+The ways of setting up Docker are evolving. What follows is a relatively simple (if slightly time consuming way) of  installing WeBWorK inside docker.  We are experimenting with installing webwork2, pg, the mysql database and OPL separately as docker components and then connecting them.  This will make it easier to modify and save files in each of these components and to rebuild without having to rebuild everything. (Rebuilding the library database in particular takes some time.) Those with some experience using Docker and webwork may want to
+look at https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises)
+and review and contribute to experiments described in the develop branch and on the forum
 
 ## Installing Docker
 
