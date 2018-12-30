@@ -17,7 +17,7 @@ and review and contribute to experiments described in the develop branch and on 
 
 -----------------------------------------------
 
-I am running docker on the MacOS high sierra. You need at least El Capitan MacOS in order to run Docker. 
+I have run docker on the MacOS high sierra and am now running it on Mojave. You need at least El Capitan MacOS in order to run Docker. 
 
 Docker CE has been successfully installed on Linux machines. 
 
