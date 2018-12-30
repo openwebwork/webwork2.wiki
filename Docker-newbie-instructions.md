@@ -85,10 +85,13 @@ docker logs CONTAINER_ID # print log/stdout of the container with CONTAINER_ID
    webserver
 docker stop webserver # stop the server
 
-docker ps    # no container is running (stopped) and therefore "hidden"
+docker ps    # no container is running (they are all stopped  and therefore "hidden").
 
 docker ps -a # includes all of the containers including ones that are stopped.
-
+   gage-imac-461:webwork_docker mgage$ docker ps -a
+   CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
+   017118b37fef        nginx               "nginx -g 'daemon ofâ¦"   5 minutes ago       Exited (0) About a minute ago                 
+   webserver
 docker start webserver # restart the server
 
 docker rm -f webserver # remove the webserver (the -f stands for "force" )
