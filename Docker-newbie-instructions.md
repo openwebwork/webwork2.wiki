@@ -138,8 +138,8 @@ git branch
 # should show  "* master"  highlighted.
 ``` 
 * Depending on how fast and how accurately you type these git commands will take 5 minutes or less.
-** The revised files will run `OPL-update` automatically when the container is first run.
-** this takes 20 minutes to complete.
+  * The revised files will run `OPL-update` automatically when the container is first run.
+    * this takes 20 minutes to complete.
 
 ### Docker commands
 
