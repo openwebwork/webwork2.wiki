@@ -99,6 +99,9 @@ docker rm -f webserver # remove the webserver (the -f stands for "force" )
 # the image which you downloaded from the cloud and from which the container was created is still on your machine
 
 docker images
+   gage-imac-461:webwork_docker mgage$ docker images
+   REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+   nginx               latest              7042885a156a        44 hours ago        109MB
 
 docker rmi nginx  # will remove the image completely
 ```
@@ -113,27 +116,23 @@ but first let's actually set up a webwork installation using docker.
 ### Github and git activity
 
 * The two Git config settings included below `-c core.autocrlf=false -c core.symlinks=true` should really only be needed on Windows (as these are the default values on Linux and MacOS X), however forcing them should not interfere with anything on Linux and MacOS X.
-* It should not really be necessary to install the `pg` repository below. You can skip that `git clone` unless you plan to make changes to the core `pg` code, in which case you will also need to edit `webwork2/docker-compose.yml` to include your local `pg` tree at run-time.
+* It is not necessary to install the `pg` repository below. You can skip that `git clone` instruction unless you plan to make changes to the core `pg` code, in which case you will also need to edit `webwork2/docker-compose.yml` to include your local `pg` tree at run-time. ( See https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises))
 
 ```
 cd webwork_docker
 ls  # it should be empty -- running the demo above left no trace in this directory
 git clone https://github.com/openwebwork/webwork2 -c core.autocrlf=false -c core.symlinks=true # grab the webwork2 repo
-git clone https://github.com/openwebwork/pg       -c core.autocrlf=false -c core.symlinks=true # grab the pg repo
+#optional
+# git clone https://github.com/openwebwork/pg       -c core.autocrlf=false -c core.symlinks=true # grab the pg repo
 
 cd webwork2
-# Change to the branch needed. As the Docker files are first included in the 2.14 branch
-# the next step is currently necessary.
-git checkout -b rel-2.14 origin/rel-ww2.14    # grab the "2.14" branch of the webwork2 repo 
-                                     (the master version -2.13 will also work but will be missing R)
-                                     (you can test out the develop version also, but we're adding capabilities 
-                                      using extended characters (Chinese, Hebrew, etc.) so sometimes things    
-                                      might be weird until we get it all sorted out.)
-git branch                            # should show a "master" and "rel-2.14" branch with the rel-2.14 branch highlighted.
+# Change to the branch needed. (Docker is now part of the master branch so no change is needed. If you are doing
+# advanced work you may want to switch to the develop branch.
+
+git branch                
+# should show  "* master"  highlighted.
 ``` 
 *Depending on how fast and how accurately you type these git commands will take 5 minutes or less.*
-* You may want to use updated Docker files from <https://github.com/taniwallach/ww_docker_config_sets/tree/master/WW-2.14-ubuntu_16.04> instead of those currently included in the main WebWorK repository.
-  * The revised files (or the relevant changes they contain) are necessary on Windows.
   * The revised files will run `OPL-update` automatically when the container is first run.
 
 ### Docker commands
@@ -144,7 +143,7 @@ We are still in the webwork2 directory:
 ``` 
 ls
 ```
-If everything is successful this will show the usual webwork files but also the files   
+If everything is successful the `ls` listing will show the usual webwork files but also the files   
 `Dockerfile`, `docker-compose.yml` and `docker-entrypoint.sh`
 
 Now while still in the `webwork2` directory type
