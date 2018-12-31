@@ -164,7 +164,56 @@ Eventually it installs TeX and Apache, various CPAN modules (you'll see a lot of
 mysql (dabase) application db_1 and finally the webwork application app_1.  Then the admin
 course is created and finally the lines will pause with "WebworkWebservice: webwork_directory is set to ..."
 
-Don't close the terminal window since that will stop the container running the website.
+IMPORTANT: Don't close the terminal window since that will stop the container running the website.
+
+Towards the end you should see
+```
+........
+app_1  | Admin course is created.
+app_1  | create modelCourse subdirectory
+app_1  | defaultClasslist.lst is being created
+app_1  | Library version is 2.5; using OPLtables!
+app_1  | Mysql database reinitialized.
+app_1  | Reading in textbook data from Textbooks in the library /opt/webwork/libraries/webwork-open-problem-library/OpenProblemLibrary.
+app_1  | Reading in OPL taxonomy from Taxonomy2 in the library /opt/webwork/libraries/webwork-open-problem-library/OpenProblemLibrary.
+app_1  | Saved taxonomy to /opt/webwork/webwork2/htdocs/DATA/tagging-taxonomy.json.
+app_1  | Converting data from tagged pgfiles into mysql.
+app_1  | Number of files processed:
+app_1  |    100   200   300   400   500   600   700   800   900  1000
+.....
+```
+as completes the installation of webwork (app_1), the database (db_1) and R (r_1) and it starts to build the OPL database.  This takes the most time.   There are about 35K files that have
+to be processed. Go get some coffee.   After the files are processed there are 126 textbooks that need to be processed to line up problems relevant to those text books. 
+
+On my iMac the process took      minutes from typing docker-compose up to the final  result
+
+```
+app_1  | Updating Library Statistics.
+app_1  | Importing statistics for 2 courses.
+app_1  |    1   2
+app_1  |
+app_1  | mysql: [Warning] Using a password on the command line interface can be insecure.
+app_1  |
+app_1  | Done.
+app_1  | Fixing ownership and permissions (just in case it is needed)
+app_1  | AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.4. Set the 'ServerName' directive globally to suppress this message
+app_1  | webwork.apache2-config:  WeBWorK server is starting
+app_1  | webwork.apache2-config:  WeBWorK root directory set to /opt/webwork/webwork2 in webwork2/conf/webwork.apache2-config
+app_1  | webwork.apache2-config:  The following locations and urls are set in webwork2/conf/site.conf
+app_1  | webwork.apache2-config:  PG root directory set to /opt/webwork/pg
+app_1  | webwork.apache2-config:  WeBWorK server userID is www-data
+app_1  | webwork.apache2-config:  WeBWorK server groupID is root
+app_1  | webwork.apache2-config:  The webwork url on this site is http://localhost/webwork2
+app_1  | webwork.apache2-config:  The webwork smtp server address is localhost
+app_1  | webwork.apache2-config:     The webwork smtp server port is
+app_1  | webwork.apache2-config:     The webwork smtp server protocol is 'not ssl'
+app_1  | WebworkSOAP::WSDL: webwork_directory set to /opt/webwork/webwork2 via $WeBWorK::Constants::WEBWORK_DIRECTORY set in webwork.apache2-config
+app_1  | WebworkSOAP::WSDL: rpc_url set to http://localhost/webwork2_rpc
+app_1  | WebworkWebservice: webwork_directory set to /opt/webwork/webwork2 via $WeBWorK::Constants::WEBWORK_DIRECTORY set in webwork.apache2-config
+
+```
+DO NOT CLOSE THIS WINDOW!!!!  The window must be kept open while running the webserver. If you close the window it will shut down
+the webwork server. 
 
 ### Testing out the locally running WeBWorK container
 
