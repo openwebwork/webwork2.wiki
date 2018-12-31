@@ -24,7 +24,7 @@ Docker CE has been successfully installed on Linux machines.
 Docker CE is available for Windows machines as well, but getting WeBWorK running under Docker CE for Windows is a bit more complicated than doing so on MacOS X or Linux. 
  * Docker CE for Windows depends on Hyper-V, so only works on Windows Professional, Education, or Enterprise, but **not** on Windows Home.
  * There is an older Docker Toolbox for Windows which works differently, and which may work on on machines whose version of Windows does not support Docker CE for Windows.
- * When Hyper-V is activated during the installation of Docker, it disables VirtualBox and other VM hypervisiors. (The cannot operate in parallel.) 
+ * When Hyper-V is activated during the installation of Docker, it disables VirtualBox and other VM hypervisiors. (They cannot operate in parallel.) 
  * In order to run VirtualBox again you have to disable Hyper-V. To do so: uncheck Hyper-V in 
  Control Panel -> Programs -> Programs and Features -> Turn Windows features on or off.  Then reboot. 
  * Getting WeBWorK to work in Docker for Windows also requires:
