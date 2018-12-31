@@ -10,12 +10,14 @@ Changes which are **not** saved to persistent storage will disappear after a `do
 At present, the default configuration for using WeBWorK inside Docker makes the following persistent:
 * The data of the MariaDB mysql databases
   * originally in `webwork2/.data/db/` via bind mount, 
-  * being moved to a named Docker volume so it will also work on Docker CE for Windows.
+  * was moved to a named Docker volume so it will also work on Docker CE for Windows.
+  * the named volume is usually `webwork2_mysql` and can be found by running `docker volume ls`
 * The courses directory 
-  * bind mounted from the host machine `webwork2/.data/courses`
+  * originally was bind mounted from the host machine `webwork2/.data/courses`
+  * now bind mounted from the host machine `ww-docker-data/courses` where `ww-docker-data` is a subdirectory of `webwork2`'s parent directory. 
+  * That keeps the courses data totally outside of the webwork2 tree.
 * The `webwork2` code tree
   * bind mounted from the host machine `webwork2/` directory
-
 
 It is possible to uncomment lines in `docker-compose.yml` so that 
   * the `pg` code will also be bind mounted
@@ -23,10 +25,8 @@ It is possible to uncomment lines in `docker-compose.yml` so that
 
 ## Host PC access to the courses data
 * Change into your `webwork2` subdirectory of you `webwork_docker` directory (wherever you put it).
-* Change into the `.data/courses` subdirectory.
-  * The  `.data`  directory name starts with a period, so will be hidden on Linux/Mac.
+* Change into the parallel `../ww-docker-data/courses` subdirectory.
 * **Warning:** some symbolic links may be to locations which exist **only** inside the Docker container.
-Inside that is the courses subdirectory.
 
 ## Host PC access to the OPL
 * By default the OPL is installed only internally inside the Docker image, so you need to use a command shell running inside the Docker container to access it. (That only works when the container is running.)
@@ -39,3 +39,15 @@ docker container ls      # find the name
 docker container exec -it webwork_app_1 bash
 ```
   * and then you should probably see the correct subdirectory of `/opt/webwork` which should be `/opt/webwork/libraries/`
+
+## Access to the SQL databases
+mysql is available from in both docker containers (when they are running), but the startup command is a bit different in the app container, as it needs to give the "-h" option. The following works for me:
+
+* DB container:
+  * `docker container exec -it webwork2_db_1 bash`
+  * `mysql -u webworkWrite -p webwork`
+  * The database password is given in the `Dockerfile` and by default is `passwordRW`.
+* APP container:
+  * `docker container exec -it webwork2_app_1 bash`
+  * `mysql -u webworkWrite -p webwork -h db`
+  * The database password is given in the `Dockerfile` and by default is `passwordRW`.
