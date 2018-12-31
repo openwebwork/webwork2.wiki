@@ -156,13 +156,13 @@ let you know that something is running.
 Next time you will probably prefer to run
 ```
 docker-compose up -d   # detaches the terminal so you don't see all the output
-                                     # and so that you can quit the terminal without stopping the container.
+                     # and so that you can quit the terminal without stopping the container.
 ```
 You can see that it is installing a lot of things for the ubuntu version of the linux operating system.
 Eventually it installs TeX and Apache, various CPAN modules (you'll see a lot of 
 `Building and testing` lines) and then MathJax.  Then there are lines about creating the
 mysql (dabase) application db_1 and finally the webwork application app_1.  Then the admin
-course is created and finally the lines will pause with "WebworkWEbservice: webwork_directory is set to ..."
+course is created and finally the lines will pause with "WebworkWebservice: webwork_directory is set to ..."
 
 Don't close the terminal window since that will stop the container running the website.
 
