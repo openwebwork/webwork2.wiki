@@ -230,46 +230,66 @@ properly.
 
 Create a new course 'test_course', add some guest "students" by importing from demoCourse.lst and add a few homework problems to the course using the LibraryBrowser.  
 
-### Persistent storage you can access from your host PC.
+### What could possibly go wrong?
+I forgot to select a target set from the course in the library browser. Usually the blank for the target set would read "Select a Set from this Course" but because no homework sets had been set up at all this field was
+completely blank.  This lead to an "instructorXMLRPC: 403 Forbidden" error. Usually this error is triggered by some glitch in setting up the site URL so that it works properly with AJAX, but not in this case.  Making sure that I had created a new set in the course and then choosing that set as a target was enough to clear the error. 
+I found a message in the error log at /var/log/apache2/error.log indicating that no homework set had been created for the course (see more information below on reading this log) but that message was not transmitted to the screen.  It's likely that this particular error can only occur with a brand new, empty course.
+
 
 In a **new** terminal window go to webwork_docker/webwork2. Don't close the first terminal window.
 
-OLD:
-```
-cd webwork_docker/webwork2
-ls .data
-```
+Where is the data being stored?  You won't be able to see much of the data that you usually expect to 
+see stored in webwork on the disk, at least not from "outside" the docker environment.  One thing you can
+see is the courses directory.  
+
 A new directory has been created to hold persistent webwork2 data
 ```
 cd webwork_docker
 ls ww-webwork-data
+   courses
+ls ww-docker-data/courses
+  admin/			adminClasslist.lst	defaultClasslist.lst	modelCourse/		test_course/
 ```
+
 
 You'll see courses, which is where persistent data for courses run in the Docker container will be saved.
 You can add (upload) archived courses to the courses directory and then unarchive them using the admin course in the browser.
 
 With older versions of the Docker config files, there will also be a `db` directory which is the location for the persistent storage for the database. More recent versions of the Docker config files put the databases into a named Docker volume. It's wise not to touch the db directory unless you are a MariaDB expert.
 
-Read more about the persistent and transient storage at <https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises)>.
+Read more about the persistent and transient storage at <https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises)>.  It's one of the things that takes a while to get used to.  The exact balance of which data is persistent and which is transient will continue to be tweaked as we work on 
+creating the best experience of using docker with WeBWorK. 
 
-### Running OPL-update
 
-* Recent versions of the Docker config files (those at <https://github.com/taniwallach/ww_docker_config_sets/tree/master/WW-2.14-ubuntu_16.04>) will run `OPL-update` automatically the first time the container is started. 
-  * If you used those files, skip this section.
-* In the older versions of the Docker config files (those currently in the main repository), you need to manually run `OPL-update`.
-  * This will take about 20 minutes. The download takes about 10 minutes and another 10 minutes of playing around.
-  * This won't be necessary in future versions -- it will get done automatically but for now.
+In your second terminal window (in directory webwork_docker/webwork2) -- you may have to cd to that 
+directory -- type
 
-In your second terminal window (in directory webwork_docker/webwork2) type
-
-`docker-compose down`
+```
+docker-compose down
+   Stopping webwork2_app_1 ... done
+   Stopping webwork2_db_1  ... done
+   Stopping webwork2_r_1   ... done
+   Removing webwork2_app_1 ... done
+   Removing webwork2_db_1  ... done
+  Removing webwork2_r_1   ... done
 
 If you go back to your first window you will see that the build process has exited and your browser
 can no longer access the webwork site.
 
+## congratulations you've completed your first use of webwork on your laptop using docker.
+
+## Next try -- things will be quicker now:
+
 In the first window type 
 
-`docker-compose up -d`
+```
+docker-compose up -d
+   gage-imac-461:webwork2 mgage$ docker-compose up -d
+   Creating network "webwork2_default" with the default driver
+   Creating webwork2_db_1 ... done
+   Creating webwork2_r_1  ... done
+   Creating webwork2_app_1 ... done
+```
 
 Notice that things are much quicker this time as the images are already built. And the webserver has started up right where you left off.
 
