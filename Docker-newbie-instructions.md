@@ -121,23 +121,29 @@ but first let's actually set up a webwork installation using docker.
 ```
 cd webwork_docker
 ls  # it should be empty -- running the demo above left no trace in this directory
-git clone https://github.com/openwebwork/webwork2 -c core.autocrlf=false -c core.symlinks=true # grab the webwork2 repo
-#optional
-# git clone https://github.com/openwebwork/pg       -c core.autocrlf=false -c core.symlinks=true # grab the pg repo
+
+git clone https://github.com/openwebwork/webwork2 -c core.autocrlf=false -c core.symlinks=true 
+  # grab the webwork2 repo
+
+#optional -- not needed until you start modifying pg
+# git clone https://github.com/openwebwork/pg       -c core.autocrlf=false -c core.symlinks=true 
+# grab and install the pg repo
 
 cd webwork2
-# Change to the branch needed. (Docker is now part of the master branch so no change is needed. If you are doing
-# advanced work you may want to switch to the develop branch.
+# Change to the branch needed. (Docker is now part of the master branch so no change is needed. 
+# If you are doing advanced work you may want to switch to the develop branch.
 
-git branch                
+git branch 
+ * master               
 # should show  "* master"  highlighted.
 ``` 
-*Depending on how fast and how accurately you type these git commands will take 5 minutes or less.*
-  * The revised files will run `OPL-update` automatically when the container is first run.
+* Depending on how fast and how accurately you type these git commands will take 5 minutes or less.
+** The revised files will run `OPL-update` automatically when the container is first run.
+** this takes 20 minutes to complete.
 
 ### Docker commands
 
-Before proceeding, shut everything down in Docker and clear images. `docker ps` should be clear.
+Before proceeding, shut everything down in Docker and clear images. `docker ps -a` should be clear.
 
 We are still in the webwork2 directory:
 ``` 
@@ -148,6 +154,7 @@ If everything is successful the `ls` listing will show the usual webwork files b
 
 Now while still in the `webwork2` directory type
 ```
+docker build .
 docker-compose up 
 ```
 You will now have to wait for a while.  The terminal window will scroll through lots of lines to 
