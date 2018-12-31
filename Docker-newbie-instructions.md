@@ -169,7 +169,7 @@ You can see that it is installing a lot of things for the ubuntu version of the 
 Eventually it installs TeX and Apache, various CPAN modules (you'll see a lot of 
 `Building and testing` lines) and then MathJax.  Then there are lines about creating the
 mysql (dabase) application db_1 and finally the webwork application app_1.  Then the admin
-course is created and finally the lines will pause with "WebworkWebservice: webwork_directory is set to ..."
+course is created and then it starts creating the OPL database.
 
 IMPORTANT: Don't close the terminal window since that will stop the container running the website.
 
@@ -189,10 +189,9 @@ app_1  | Number of files processed:
 app_1  |    100   200   300   400   500   600   700   800   900  1000
 .....
 ```
-as completes the installation of webwork (app_1), the database (db_1) and R (r_1) and it starts to build the OPL database.  This takes the most time.   There are about 35K files that have
-to be processed. Go get some coffee.   After the files are processed there are 126 textbooks that need to be processed to line up problems relevant to those text books. 
+as docker-compose completes the installation of webwork (app_1), the database (db_1) and R (r_1) and it starts to build the OPL database.  Creating the OPL database takes the most time.   There are about 35K files that have to be processed. Go get some coffee.   After the files are processed there are 126 textbooks that need to be processed to line up problems relevant to those text books. 
 
-On my iMac the process took      minutes from typing docker-compose up to the final  result
+On my iMac the whole process took about 35 minutes from typing `docker build . ; docker-compose up;` to the final  result
 
 ```
 app_1  | Updating Library Statistics.
@@ -219,6 +218,8 @@ app_1  | WebworkSOAP::WSDL: rpc_url set to http://localhost/webwork2_rpc
 app_1  | WebworkWebservice: webwork_directory set to /opt/webwork/webwork2 via $WeBWorK::Constants::WEBWORK_DIRECTORY set in webwork.apache2-config
 
 ```
+
+
 DO NOT CLOSE THIS WINDOW!!!!  The window must be kept open while running the webserver. If you close the window it will shut down
 the webwork server. 
 
@@ -238,16 +239,24 @@ properly.
 Create a new course 'test_course', add some guest "students" by importing from demoCourse.lst and add a few homework problems to the course using the LibraryBrowser.  
 
 ### What could possibly go wrong?
-I forgot to select a target set from the course in the library browser. Usually the blank for the target set would read "Select a Set from this Course" but because no homework sets had been set up at all this field was
-completely blank.  This lead to an "instructorXMLRPC: 403 Forbidden" error. Usually this error is triggered by some glitch in setting up the site URL so that it works properly with AJAX, but not in this case.  Making sure that I had created a new set in the course and then choosing that set as a target was enough to clear the error. 
-I found a message in the error log at /var/log/apache2/error.log indicating that no homework set had been created for the course (see more information below on reading this log) but that message was not transmitted to the screen.  It's likely that this particular error can only occur with a brand new, empty course.
+* I forgot to select a target set from the course in the library browser. Usually the blank for the target set would read "Select a Set from this Course" but because no homework sets had been set up at all this field was set to "no sets in this course yet".  This lead to an "instructorXMLRPC: 403 Forbidden" error. 
 
+  * Usually "instructorXMLRPC: 403 Forbidden" error is triggered by some glitch in setting up the site URL in the site.conf file so that it works properly with AJAX, but not in this case.  Making sure that I had created a new set in the course and then choosing that set as a target was enough to clear the error.
+ 
+  * I found a message in the error log at /var/log/apache2/error.log indicating that no homework set had been created for the course (see more information below on reading this log) but that message was not transmitted to the screen.  It's likely that this particular error can only occur with a brand new, empty course.
 
-In a **new** terminal window go to webwork_docker/webwork2. Don't close the first terminal window.
+* On some builds I got an "app_1 exited with error 1" at the end of the "docker build ." command or 
+the "docker-compose up".  This is obviously not good.  In some cases I had to go back to the beginning and start the reinstall from the beginning.  This involved removing all prebuilt docker packages so
+`docker container ps -a` and `docker images` should all be empty.  If they are not use 
+`docker container rm <id>` and `docker rmi <id>` to remove them.  You only need to type the first couple of numbers/letters of the SHA identifier -- not the whole thing. 
+  * The docker set up is still fragile.  We hope to break it into pieces so that webwork2, pg, mysql and OPL are all handled separately.  This way if one download fails you don't have to start the entire process over.  In particular you can update changes to webwork2 and pg without necessarily rebuilding the OPL database. 
+
+## Next step
+
+In a **new** terminal window go to webwork_docker/webwork2. **Don't close the first terminal window.**
 
 Where is the data being stored?  You won't be able to see much of the data that you usually expect to 
-see stored in webwork on the disk, at least not from "outside" the docker environment.  One thing you can
-see is the courses directory.  
+see stored in webwork on the disk, at least not from "outside" the docker environment.  One thing you can see is the courses directory.  
 
 A new directory has been created to hold persistent webwork2 data
 ```
@@ -260,7 +269,8 @@ ls ww-docker-data/courses
 
 
 You'll see courses, which is where persistent data for courses run in the Docker container will be saved.
-You can add (upload) archived courses to the courses directory and then unarchive them using the admin course in the browser.
+
+IMPORTANT: You can add (upload) archived courses to the courses directory and then unarchive them using the admin course in the browser.  This is the quickest way to populate your docker webwork with courses you have been using on your production site.  Even if you don't have command line access to your production site you can archive and download your own courses using the commands on the FileManager page of your course.
 
 With older versions of the Docker config files, there will also be a `db` directory which is the location for the persistent storage for the database. More recent versions of the Docker config files put the databases into a named Docker volume. It's wise not to touch the db directory unless you are a MariaDB expert.
 
@@ -268,8 +278,7 @@ Read more about the persistent and transient storage at <https://github.com/open
 creating the best experience of using docker with WeBWorK. 
 
 
-In your second terminal window (in directory webwork_docker/webwork2) -- you may have to cd to that 
-directory -- type
+In your second terminal window (in directory `webwork_docker/webwork2`) -- you may have to cd to `webwork_docker/webwork2` -- type
 
 ```
 docker-compose down
@@ -304,10 +313,11 @@ Close the first terminal window. And check that the website is still running. (T
 
 In the second terminal (webwork_docker/webwork2 directory) type 
 ```
-docker container ls  # (or docker ps) and observer that there are two containers powering the website: webwork and mariadb(Mysql)
+docker container ls  # (or docker ps) and observer that there are three containers powering the website: webwork, the rserver,  and mariadb(Mysql)
 
 ```
-Observe the container id for webwork.  Some commands will require at least the first 4 or 5 characters of that WeBWorK_id to identify the container. Sometimes the name "webwork" alone will work.
+Observe the container id for webwork.  Some commands will require at least the first 4 or 5 characters of that WeBWorK_id to identify the container. Sometimes the name "webwork2_app_1" alone will work.
+You will need this in the command below.
 
 type
  
@@ -318,43 +328,24 @@ docker container exec -it WeBWorK_id bash
 A terminal window has just been opened inside the "remote" machine at the directory `/opt/webwork`. 
 
 ```
-cd webwork2/bin
-./OPL-update
-```
-and go get a cup of coffee while the database for the OPL tags are created. 
-You will get some reassuring lines about how many problems have been processed 
-but there are 35K of them so this process takes a while.
 
-When it's finally done type 
-`exit` and you will close the terminal window "connection" to the container (the remote machine)
+This command is worth creating an alias for.  In my `.bashrc` account I have added
 
------------------
+`alias dockerbash="docker container exec -it webwork2_app_1 bash" `
 
-*This takes about an hour from beginning the git downloads to this point. A good twenty minutes
-of that was waiting for the OPL-update script to populate the database with the problem tags.*
+so that I don't have to remember the whole string.  This command lets you "login via a terminal window" to the webwork2 site running in the docker container.  What you see should be similar to what 
+you see when you login via a command line to your production server or a development server. 
 
--------------------
 
-### Getting to the command line in the Docker container
-
-In a second terminal (webwork_docker/webwork2 directory) type 
-```
-docker container ls  # (or docker ps) and observer that there are three containers powering the website: webwork and mariadb(Mysql) and r
-```
-Observe the container id for webwork.  Some commands will require at least the first 4 or 5 characters of that WeBWorK_id to identify the container. Sometimes the name `webwork` alone will work.
-
-type
- 
-```
-docker container exec -it WeBWorK_id bash
-     root@WeBWorK_id:/opt/webwork#
-```
-A terminal window has just been opened inside the Docker container (as if it were a "remote" machine) with the current directory set to `/opt/webwork`. 
 
 Anything that you would do by logging in to your local WeBWorK server on the command line
 you can do by "logging" in to the container using the approach above.
 
 **Warning:** Recall that changes made in the command line of the Docker container will only be persistent if they are making changes to files on the persistent storage. See <https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises)>
+
+When you are done exploring type 
+`exit` and you will close the terminal window "connection" to the container (the remote machine)
+
 
 ### Installing an archived course:
 
@@ -364,9 +355,7 @@ we can place that in the container as follows.
 1. In webwork_docker/webwork2
 ```
 docker-compose down
-cp ../path/to/course/archive .data/courses   
-ls .data/courses # just to make sure the course is there
-ls .data         # should have courses and db 
+cp ../path/to/course/archive ww-docker-data/courses   
 docker-compose up
 ```
 2. Check the web browser and the admin course. You should be able to "unarchive" your course using 
@@ -376,21 +365,6 @@ on the course you have imported.
 4. In the web browser open the library browser and make sure that it works. 
 5. You can now add problems to your existing course or add 
 
-### modelCourse
-
-* The recent Docker control files set up the modelCourse so if you used them you can **ignore this section**.
-* The older Docker control files  **do not**... so in that case:
-  * Let's do one more thing so that it is easier to create new courses in your local website. 
-  * One way we can fix that is this:
-
-```
-docker container exec -it webwork2_app_1 bash    # open a terminal into the container
-# into the terminal prompt (root@..... #  type
-ls          # should see toplevel files of webwork
-cd courses
-ls          # should see /admin course
-ln -s ../webwork2/courses.dist/modelCourse/ modelCourse  # link to the modelCourse distributed in webwork2
-```
 
 ### Misc:
 
@@ -398,12 +372,12 @@ Double check that you are running the versions of webwork and pg that you want. 
 (which you opened inside the Docker container) type:
 ```
 cd pg
-git branch -a          # if you are not seeing rel-2.14 and you want to use it
-git branch -t rel-2.14 origin/rel-PG-2.14
-git branch
-git checkout rel-2.14
+git branch -a          
+git checkout -b develop origin/develop  # if you want to test the develop branch
 apachectl graceful # restarts the web server.
 ```
+You do not need to rebuild the entire docker container to change from one branch of 
+of webwork to another. (whew!)
 
 ### Adding a new course
 
@@ -417,7 +391,7 @@ apachectl graceful # restarts the web server.
 * It can be restarted with `docker-compose up -d `.
 
 ### Final comments:
-* see Docker for newbies part 2 for adding daemon_course
+* see Docker for newbies part 2 for adding daemon_course (still under development)
 
 
 That's enough for now.  Play with the WeBWorK site you have created and go back to skimming
@@ -431,8 +405,8 @@ To repeat, the purpose of using Docker (so far) is to allow nearly everyone who 
 
 The UBC people are eventually planning to use docker on their production machines so that it is super simple to install WeBWorK.
 
-<!--Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. It will also stay around if you quit the Docker app. If you remove the container however (a command with a "rm" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) -->
+Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. It will also stay around if you quit the Docker app. If you remove the container however (a command with a "rm" or "rmi" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) 
 
 ## Cleaning up
 
-All the persistent files (database and course files) are stored in `webwork_docker/webwork2/.data` directory (or a named volume for database storage in more recent configurations). In order to do a completely clean uninstall of this "webwork in a box", remove the `.data` directory or `webwork_docker` directory (and the named `mysql` storage volume).
+All the persistent files (database and course files) are stored in `webwork_docker/ww-docker-data` directory. In order to do a completely clean uninstall of this "webwork in a box", remove the `ww-docker-data` directory or `webwork_docker` directory (and the named `mysql` storage volume).
