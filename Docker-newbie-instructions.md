@@ -225,7 +225,10 @@ The only course is "course administration" and it has login "admin" with passwor
 You can login and add yourself as another admin in the admin course. (First add yourself as a student,
 then promote yourself to admin.)  
 
-OLD: The library browser won't work -- it will give an error message about missing fields.
+You can check the library browser to make sure that it works and that the OPL database has been updated 
+properly.
+
+Create a new course 'test_course', add some guest "students" by importing from demoCourse.lst and add a few homework problems to the course using the LibraryBrowser.  
 
 ### Persistent storage you can access from your host PC.
 
