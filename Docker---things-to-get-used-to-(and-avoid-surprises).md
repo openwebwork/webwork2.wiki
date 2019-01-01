@@ -13,6 +13,12 @@
 * docker volume ls
 * docker volume rm ....
 
+##### a useful alias
+* Type `dockerbash` in the directory containing the docker file and you will be "logged in" via a terminal window to the running docker container. The webworkID may need to be adjusted -- but `webwork2_app_1` is the default. Place this alias in your `.bashrc` file, or where ever you keep your command line aliases.
+
+`alias dockerbash="docker container exec -it webwork2_app_1 bash"`
+
+Once logged in your experience should be the same as if you had logged in to your local webwork development or production machine on the command line.
 
 
 
