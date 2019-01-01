@@ -1,3 +1,24 @@
+## Docker cheat sheet
+##### containers
+* docker container ps     # ls can be used as a synonym for ps
+* docker container ps -a  # need -a to list stopped containers
+* docker container rm ....
+
+##### images
+* docker images
+* docker rmi ......
+* docker rmi -f ....
+
+##### images
+* docker volume ls
+* docker volume rm ....
+
+
+
+
+
+
+
 ## Docker containers and file persistence
 
 Docker stores the code and data included when the "image" is created at a different (read-only) level from changes to data/code which occur in a running "container" unless those files are on **persistent storage**.
