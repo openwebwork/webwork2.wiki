@@ -288,7 +288,7 @@ docker-compose down
    Removing webwork2_app_1 ... done
    Removing webwork2_db_1  ... done
   Removing webwork2_r_1   ... done
-
+```
 If you go back to your first window you will see that the build process has exited and your browser
 can no longer access the webwork site.
 
@@ -300,13 +300,11 @@ In the first window type
 
 ```
 docker-compose up -d
-   gage-imac-461:webwork2 mgage$ docker-compose up -d
-   Creating network "webwork2_default" with the default driver
-   Creating webwork2_db_1 ... done
-   Creating webwork2_r_1  ... done
-   Creating webwork2_app_1 ... done
+    Creating network webwork2_default with the default driver
+    Creating webwork2_db_1 ... done
+    Creating webwork2_r_1  ... done
+    Creating webwork2_app_1 ... done
 ```
-
 Notice that things are much quicker this time as the images are already built. And the webserver has started up right where you left off.
 
 Close the first terminal window. And check that the website is still running. (This is what the -d accomplished.)
