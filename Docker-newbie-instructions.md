@@ -311,10 +311,10 @@ Close the first terminal window. And check that the website is still running. (T
 
 In the second terminal (webwork_docker/webwork2 directory) type 
 ```
-docker container ls  # (or docker ps) and observer that there are three containers powering the website: webwork, the rserver,  and mariadb(Mysql)
-
+docker container ls  
+# (or docker ps will also work) 
 ```
-Observe the container id for webwork.  Some commands will require at least the first 4 or 5 characters of that WeBWorK_id to identify the container. Sometimes the name "webwork2_app_1" alone will work.
+Observe the container id for the `webwork` container.  Some commands will require at least the first 4 or 5 characters of that `WeBWorK_id` to identify the container. Sometimes the name `webwork2_app_1` alone will work.
 You will need this in the command below.
 
 type
@@ -323,23 +323,21 @@ type
 docker container exec -it WeBWorK_id bash
      root@WeBWorK_id:/opt/webwork#
 ```
-A terminal window has just been opened inside the "remote" machine at the directory `/opt/webwork`. 
-
-```
+A terminal window has just been opened to the inside of the "remote" machine at the directory `/opt/webwork/webwork2`. 
 
 This command is worth creating an alias for.  In my `.bashrc` account I have added
 
 `alias dockerbash="docker container exec -it webwork2_app_1 bash" `
 
 so that I don't have to remember the whole string.  This command lets you "login via a terminal window" to the webwork2 site running in the docker container.  What you see should be similar to what 
-you see when you login via a command line to your production server or a development server. 
+you see when you login via a command line to your production server or a development server. One difference is that you also have an "outside" view via the desktop of the permanent files. Changes made on the outside, e.g. copying a course from your desktop into the `ww-docker-data/courses` folder can be seen (after a brief pause) via the terminal at `/opt/webwork/courses`
 
 
 
 Anything that you would do by logging in to your local WeBWorK server on the command line
 you can do by "logging" in to the container using the approach above.
 
-**Warning:** Recall that changes made in the command line of the Docker container will only be persistent if they are making changes to files on the persistent storage. See <https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises)>
+**Warning:** Recall that changes made in the command line of the Docker container will only be persistent if they are making changes to files on the persistent storage. See <https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises)>. Courses are on permanent storage, changes to macro files in pg or in the OPL are not.  Changes to a macro file in a course template/macros file will be preserved.
 
 When you are done exploring type 
 `exit` and you will close the terminal window "connection" to the container (the remote machine)
