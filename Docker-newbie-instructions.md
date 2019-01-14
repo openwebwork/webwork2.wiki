@@ -351,7 +351,7 @@ we can place that in the container as follows.
 1. In webwork_docker/webwork2
 ```
 docker-compose down
-cp ../path/to/course/archive ww-docker-data/courses   
+cp ../path/to/course/archiveFile.tgz ww-docker-data/courses   
 docker-compose up
 ```
 2. Check the web browser and the admin course. You should be able to "unarchive" your course using 
@@ -359,7 +359,7 @@ the "unarchive" tab.
 3. If it is an old course you may have to "update courses" to fix the database
 on the course you have imported. 
 4. In the web browser open the library browser and make sure that it works. 
-5. You can now add problems to your existing course or add 
+5. You can now add more problems to that  course.  Changes will be preserved.
 
 
 ### Misc:
@@ -368,6 +368,8 @@ Double check that you are running the versions of webwork and pg that you want. 
 (which you opened inside the Docker container) type:
 ```
 cd pg
+git fetch origin   # will refresh you copy of the index 
+                   # of the branches available at origin (aka github.com/openwebwork)
 git branch -a          
 git checkout -b develop origin/develop  # if you want to test the develop branch
 apachectl graceful # restarts the web server.
@@ -391,17 +393,17 @@ of webwork to another. (whew!)
 
 
 That's enough for now.  Play with the WeBWorK site you have created and go back to skimming
-the [getting started](https://docs.docker.com/get-started/) to try to figure out what you have just 
+Docker's [getting started](https://docs.docker.com/get-started/) docs to try to figure out what you have just 
 done. We've only used the first two sections of that document -- there is more that you can do to 
 create a "production site" that can handle many students. 
 
-**Warning** With what we have so far you **DO NOT** want to use this a production WeBWorK site -- this is a local installation on your machine for you only. None of the databases are using passwords for example, so there is not much security if you start letting people do homework on a network connected to your computer.  
+**Warning** With what we have so far you **DO NOT** want to use this as a production WeBWorK site -- this is a local installation on your machine for your use only. None of the databases are using passwords for example, so there would not be much security if you start letting people do homework on a network connected to your computer.  
 
-To repeat, the purpose of using Docker (so far) is to allow nearly everyone who has worked with WeBWorK using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features. 
+To repeat, the purpose of using Docker (so far) is to allow nearly everyone who has worked with WeBWorK using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features. You can for example create homework questions that use the latest features in the develop branch without endangering the behavior of your school's production WeBWorK site.
 
 The UBC people are eventually planning to use docker on their production machines so that it is super simple to install WeBWorK.
 
-Also watch out, this installation temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. It will also stay around if you quit the Docker app. If you remove the container however (a command with a "rm" or "rmi" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) 
+Also watch out, this installation is temporary.  If you create a WeBWorK course in your local site it will stay around if you do docker-compose down, which just makes the container dormant. It will also stay around if you quit the Docker app. If you remove the container however (a command with a "rm" or "rmi" in it) the site will disappear.  You could first save the course using the "archive" button in the FileManager in WeBWorK and download the archived file. (You could also do this for multiple courses from Course Administration course.) 
 
 ## Cleaning up
 
