@@ -22,7 +22,7 @@ object, it performs authentication and determines which subclass of
 **`WeBWorK/ContentGenerator`** to call. It also takes the Apache request object (which contains all kinds of information about the original request) and adapts it to WeBWorK. Adding a few fields and reorganizing them.  This request object is stored in `$r` and is passed to the content generating modules. 
 
 * Create request object `$r` (via **`WeBWorK::Request`**)
-* Create URL path object from original path (which can't be completely trusted). (via **`WeBWorK::URLPath`**). Stored in `$r->urlpath`
+* Create URL path object from original path (which can't be completely trusted). (This is done by **`WeBWorK::URLPath`**). Stored in `$r->urlpath`
 * Create course environment object (via **`WeBWorK::CourseEnvironment`**) and store in `$r->ce`
 * Create a database object (via **`WeBWorK::DB`**) and store in `$r->ce`
 * Create localization object (via **`WeBWorK::Localize`**) create and store language infrastructure in `$r->language_handle`
