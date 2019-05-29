@@ -1,3 +1,6 @@
+This is the path traversed by a request to a WeBWorK server.
+
+
 # WeBWorK request execution path
 
 ##### conf/webwork.apache2-config
