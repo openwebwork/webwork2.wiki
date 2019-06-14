@@ -6,13 +6,17 @@
  
 * Create a **`WeBWorK::PG::Translator`** object.
 	`my $translator = WeBWorK::PG::Translator->new;`
+   This also creates a Safe compartment (WWSafe.pm) which will enclose the evaluation of the .pg problem.
+   This prevents an instructor from issuing commands that might modify the disk or steal passwords, etc. etc.
+   It is why "print" is disabled and "TEXT" which is a restricted form of print takes its place. 
+
 * Set the translator's directory hash (courseScripts, macros, templates, and temp directories) from the course environment.
 
 * Using the module list from the course environment (pg->modules), perform a
 "use"-like operation to evaluate the PG modules at runtime.
 
 * Use data from the user, set, and problem, as well as the course
-environemnt and translation options, to set the problem environment hash `$envir`. The default subroutine, `WeBWorK::PG::defineProblemEnvir`, is used.
+environment and translation options, to set the problem environment hash `$envir`. The default subroutine, `WeBWorK::PG::defineProblemEnvir`, is used.
 	`$translator->environment($envir)`
 
 * Call `$translator->initialize()`. 
@@ -156,7 +160,7 @@ Third each incidence of
 ###### WeBWorK::PG::Translator::grade_problem()
 * 	`$obj->rh_problem_state(%problem_state);`  # sets the current problem state
 * `$obj->grade_problem(%form_options);` and returns `(rh_problem_result, rh_problem_state)`
-* This is just a framework for problem graders which can be defined by the instructor and chosen individually for each problem (although usually default graders are used). The action is "within the safe compartment apply the grader object which takes the hash of evaluated answers, the hash representing the current problem state and possible optional inputs and creates a hash representing the problem grade (reported back to the student) and a new problem state which is saved to the database. 
+* This is just a framework for problem graders which can be defined by the instructor and chosen individually for each problem (although usually default graders are used). The action is "within the safe compartment apply the grader object which takes the hash of evaluated answers, the hash representing the current problem state and possible optional inputs and creates a hash representing the problem grade (reported back to the student) and a new problem state which is saved to the database". 
 * Look to the default graders for examples and to understand the input and output format requirements: 
 	* `std_problem_grader` -- must get all answer correct, 
 	* `avg_problem_grader` -- gives partial credit
