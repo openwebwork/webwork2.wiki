@@ -51,7 +51,7 @@ For Windows see the [Windows Instructions](https://docs.docker.com/docker-for-wi
 
 ### Testing the Docker installation
 
-Test that it is installed with 
+Test that it is installed by opening up a terminal and entering
 ```
 $ docker --version
 Docker version 18.06.0-ce, build 0ffa825
