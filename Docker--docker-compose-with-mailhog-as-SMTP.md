@@ -4,7 +4,7 @@ to the web server service add
 
 ```
 depends_on:
-  - mailer`
+  - mailer
  ...
 environment:
   - WEBWORK_SMTP_SERVER=mailer
