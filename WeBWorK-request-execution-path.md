@@ -24,7 +24,7 @@ object, it performs authentication and determines which subclass of
 * Create request object `$r` (via **`WeBWorK::Request`**)
 * Create URL path object from original path (which can't be completely trusted). (This is done by **`WeBWorK::URLPath`**). Stored in `$r->urlpath`
 * Create course environment object (via **`WeBWorK::CourseEnvironment`**) and store in `$r->ce`
-* Create a database object (via **`WeBWorK::DB`**) and store in `$r->ce`
+* Create a database object (via **`WeBWorK::DB`**) and store in `$r->db`
 * Create localization object (via **`WeBWorK::Localize`**) create and store language infrastructure in `$r->language_handle`
 * Set the `effective user` or `target user` -- the person for whom the problem is being created. (The actual `user` might be a professor "acting" as the `effective user`).
 * Send request `$r` to  modules go function. The module is initially determined by **`WeBWorK::URLPath`**. Most often it is **`WeBWorK/ContentGenerator.pm`**.
