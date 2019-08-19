@@ -56,11 +56,12 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
         - The sample files assume it/thet will be mounted to `/etc/ssl/local`
         - `/etc/apache2/mods-available/ssl.conf`
         - `/etc/apache2/sites-available/default-ssl.conf`
-            - Adjust the in container location of the SSLCertificateFile/KeyFile/ChainFail files in **both** `VirtualHost` blocks.
+            - Adjust the in-container location of the SSLCertificateFile/KeyFile/ChainFail files in **both** `VirtualHost` blocks.
             - Set `ServerName`, `ServerAdmin`, and `ServerAlias` in the second `VirtualHost` block.
 7. Set the `hostname:`
 8. Adjust the `ports:` for production vs. personal PC use
 9. Set/adjust the environment variables section `environment:`
+    - **very important** `WEBWORK_DB_PASSWORD:` the **same password** as set in the MariaDB section (not the mysql  root password).
     - `SSL: 1` to turn on SSL
     - `PAPERSIZE: size` to change the default system paper-size (defaults to `letter` and `a4` or something else may be desired)
     - `ADD_LOCALES:` can be used to set which locales which will be generated and available in the running container.
