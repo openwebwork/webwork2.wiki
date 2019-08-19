@@ -40,6 +40,7 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
         - Set your server URL for the `Redirect` to https line.
     - `/etc/apache2/sites-available/000-default.conf`
         - Set `ServerName`, `ServerAdmin`, and `ServerAlias` in the last `VirtualHost` block.
+        - Set the `Redirect permanent` if redirecting all traffic to SSL.
     - `/etc/apache2/apache2.conf`
         - Set `ServerName`, `ServerAdmin`
     - `/etc/apache2/mods-enabled/mpm_prefork.conf`
