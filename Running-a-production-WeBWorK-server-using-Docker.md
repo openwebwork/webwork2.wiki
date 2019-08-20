@@ -111,6 +111,7 @@ docker container exec -i webwork2_app_1 /root/ww-mysqldump
 ```
 30 1 * * * /usr/bin/docker container exec -i webwork2_app_1 /root/ww-mysqldump
 ```
+6. Set up some backup of the dump files on a different server.
 
 ---
 
