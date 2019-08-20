@@ -2,6 +2,8 @@
 
 ---
 
+## Introduction
+
 It is possible to run a reasonable production WeBWorK server using Docker. It was already possible to do this using WeBWorK 2.14, but the 2.15 release will include a `docker-compose.yml` file and several sample configuration files to make setting up a production system much easier.
 
 At present, this includes an R server, a MariaDB server (MariaDB 10.4 for WW 2.15), and a WeBWorK server running Apache. (In principle, it would also be possible to run a Docker system connecting to an external `mysql`-derived database server.)
@@ -9,6 +11,8 @@ At present, this includes an R server, a MariaDB server (MariaDB 10.4 for WW 2.1
 In the future, the Docker system may be extended to also allow using lighthttpd to reduce the workload on Apache.
 
 ---
+
+## Main confuguration
 
 Configuration in the `docker-compose.yml` file and files it **may** mount to a running container:
 
@@ -70,3 +74,80 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
     - `WEBWORK_ROOT_URL:` can set the URL, and should be used in particular if you are using SSL.
     - `WEBWORK_SMTP_SERVER:`, `WEBWORK_SMTP_SENDER:` sets these environment variables used by the running container.
     - `WEBWORK_TIMEZONE:` sets the timezone WeBWorK uses by default.
+
+---
+
+## Backing up the SQL database outside the docker storage volume
+
+It is recommended to backup the `courses` data and the SQL database data.
+
+See: http://webwork.maa.org/wiki/Backup_and_Disaster_Recovery
+
+Since the `courses` data is mounted from outside the Docker container, regular procedures can be used to back that data up.
+
+However, the SQL database data is stored in a named storage volume. 
+
+Here is one possible approach using a modified method:
+
+1. Create an external "database backup" directory and the local file to be mounted to the container.
+2. Edit `docker-compose.yml` to mount the directory and files.
+    - the external "database backup" directory
+    - `/root/.my.cnf` from the relevant file with the correct password.
+        - Make sure to fix the value of the password in the file.
+    - `/root/ww-mysqldump` from a file containing the file below, modified as necessary, and made executable.
+3. Restart the container:
+```
+docker-compose down
+docker-compose up -d
+```
+4. Test it once from the command line using something like the line below. 
+The line below assumes that you are running under "webwork2/" 
+so that precedes the `app_1` in the container name,
+and mounted the script to the location given.
+```
+docker container exec -i webwork2_app_1 /root/ww-mysqldump
+```
+5. Set up a cron job (for a user in the `docker` group) by editing your crontab using `crontab -e` and adding a line like
+```
+30 1 * * * /usr/bin/docker container exec -i webwork2_app_1 /root/ww-mysqldump
+```
+
+---
+
+**Sample** for `/root/.my.cnf`:
+
+```
+[client]
+user=webworkWrite
+password=passwordRW
+host=db
+port=3306
+default-character-set=utf8mb4
+```
+
+**Change the password to match what you set.**
+
+---
+
+**Sample** for `/root/ww-mysqldump`:
+
+```
+#!/bin/bash
+HOME=/root
+/usr/bin/mysqldump --opt webwork | /bin/gzip -c > /database_backup/webwork.sql.gz
+```
+
+**Change the backup path to match what you set.**
+
+---
+
+Sample mount lines to add to `docker-compose.yml`:
+
+```
+      # For mysql backup
+      - "/your_path_to/root-my.cnf:/root/.my.cnf"
+      - "/your_path_to/ww-mysqldump:/root/ww-mysqldump"
+      - "/your_path_to/database_backup:/database_backup"
+```
+
+**Change the paths to match where things are on your system.**
