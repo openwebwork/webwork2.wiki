@@ -1,11 +1,17 @@
-If you are interested in writing code for WeBWorK you need to first get WeBWorK installation running, either on your own server or on a virtual machine.  This can be done using the automated installation script at https://github.com/aubreyja/ww_install by running the commands:
+If you are interested in writing code for WeBWorK you need to first get WeBWorK installation running, either on your own server or on a virtual machine.  The easiest way to install WeBWorK on a local laptop is to use the app `Docker` as described in https://github.com/openwebwork/webwork2/wiki/Docker-newbie-instructions.
+
+This can also be done using the automated installation script at https://github.com/aubreyja/ww_install by running the commands:
 ```
 wget --no-check-certificate https://raw.github.com/aubreyja/ww_install/master/install_webwork.sh
 bash install_webwork.sh
 ```
-Now answer all of the questions asked by the script, including where you want to store your webwork repository, the database password, the site name, etc... Report any issues you have to aubreyja's github repository.  Alternatively you can manually install WeBWorK using the (somewhat outdated) instructions at http://webwork.maa.org/wiki/Get_WeBWorK. 
+Now answer all of the questions asked by the script, including where you want to store your webwork repository, the database password, the site name, etc... Report any issues you have to aubreyja's github repository. 
 
-Next you will need to set up your own repository and add it as a remote to your WeBWorK installation.  
+The `install_webwork.sh` method may be more appropriate to set up a public WeBWorK installation that will serve many people.  Alternatively you can manually install WeBWorK using the (somewhat outdated) instructions at http://webwork.maa.org/wiki/Get_WeBWorK. 
+
+## Setting up your github repository
+
+Next you will need to set up your own github repository and add it as a remote to your WeBWorK installation.  
 1.  Start by clicking the fork button on the upper right hand side of this page.  
 2.  Your WeBWorK installation currently has the openwebwork github repository set up as a remote named origin.  First go to the directory where you installed WeBWorK. Add your remote by using the commands
 ```
