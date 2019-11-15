@@ -19,7 +19,7 @@ git rebase --onto <new-tracking-branch> <old-tracking-branch> <feature-branch>
 ```
 This works by taking the changes you made in the feature branch commits and applying them to the new tracking branch.  Depending on your changes there may be conflicts you need to fix and sometimes the process can get quite messy. 
 
-In addition to `origin` which connects to the github.com/openwebwork repository (which you can read from but cannot write to) you should create a `personal` (you can call it what every you want) remote which connects to your github copy of the WeBWorK code. This repository you can write to.
+In addition to `origin` which connects to the github.com/openwebwork repository (which you can read from but cannot write to) you should create a `personal` remote which connects to your github fork of the WeBWorK code. This repository you can write to. See [First Time Setup](https://github.com/openwebwork/webwork2/wiki/First-Time-Setup#setting-up-your-github-repository) for the commands you must run to make sure that `personal` is defined  when used in the following commands. 
 
 Now you are ready to code.  The recommended workflow looks something like 
 
