@@ -18,14 +18,18 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
 
 1. **Before first starting** your Docker based system you **should** change the default sample SQL passwords. Once the Maria DB data volume is created, you would need to modify those values by hand via direct mysql commands.
     - `MYSQL_ROOT_PASSWORD` is the root password for mysql, and appears only once in the file.
+        - This is still set in `docker-compose.yml`.
+    - The `WEBWORK_DB_PASSWORD` and `WEBWORK_DB_USER` **are now set** via the `.env` file and not via the `docker-compose.yml` file.
     - `MYSQL_PASSWORD` is the password used by the WeBWorK server to access the `webwork` database and the same value needs to also be set for `WEBWORK_DB_PASSWORD:` in the `environment:` section further down in the file.
+        - These values are now **both** set via the `.env` file and not via the `docker-compose.yml` file.
 2. If you are using a shared `webwork2` directory on shared storage to operate several VMs each running WeBWorK via Docker, you will want to store your `docker-compose.yml` per VM in a special per-VM directory, and have each one point to the central location of `webwork2` using the settings in the `build:` section of the file. Sample lines are included.
 3. It is possible to mount `webwork2/` and/or `pg/` from outside the standard image.
     - Those options are intended for people doing development work, but is also useful is you need a customized version of the code. 
     - Small customizations could be better made by mounting just specific modified files from outside the image.
 4. The location from which the `courses` directory is mounted should be set. 
-    - The default is to store it in `../ww-docker-data/courses` namely, that a `ww-docker-data` directory will be in parallel to the `webwork2` directory.
-    - For production servers, a more appropriate location should be used.
+    - This can be set using the value of `COURSES_DIRECTORY_ON_HOST` in `.env` or directly set by making suitable changes to `docker-compose.yml`.
+    - The **current default** setting for Docker use is to store it in `../ww-docker-data/courses` namely, that a `ww-docker-data` directory will be in parallel to the `webwork2` directory.
+    - **For production servers, a more appropriate location should be used.**
 5. Several other directories and files should be mounted from a persistent location outside of the docker container.:
     - the WeBWorK log file directory `webwork2/logs/`,
     - the Apache logs directory `/var/log/apache2` (possibly relocated by Apache config)
@@ -63,9 +67,17 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
             - Adjust the in-container location of the SSLCertificateFile/KeyFile/ChainFail files in **both** `VirtualHost` blocks.
             - Set `ServerName`, `ServerAdmin`, and `ServerAlias` in the second `VirtualHost` block.
 7. Set the `hostname:`
-8. Adjust the `ports:` for production vs. personal PC use
+8. Adjust the `ports:` for production vs. personal PC use. See the setting in `.env` and check if it should be changed/used.
+9. As needed modify the environment variables set in the `.env` file:
+    - The SQL database password and user: `WEBWORK_DB_PASSWORD` and `WEBWORK_DB_USER`.
+    - `COURSES_DIRECTORY_ON_HOST` which is used to provide a value to mount (by default) to `/opt/webwork/courses` in the default version of `docker-compose.yml`.
+    - `WEBWORK2_HTTP_PORT_ON_HOST` sets the host port HTTP number used to which connects to the server.
+        - By default is is `8080` as suitable for using Docker on a development machine.
+        - For production use, it could be changed to `80`, but it would be simpler to just switch which lines are commented/uncommented in the `ports:` section of `docker-compose.yml`.
 9. Set/adjust the environment variables section `environment:`
-    - **very important** `WEBWORK_DB_PASSWORD:` the **same password** as set in the MariaDB section (not the mysql  root password).
+    - **very important** `WEBWORK_DB_PASSWORD:`
+        - **now set via** `.env` so both settings have a singe source.
+        - If either is manually setl then the **same password** must be used here and in MariaDB section (not the mysql  root password).
     - `SSL: 1` to turn on SSL
     - `PAPERSIZE: size` to change the default system paper-size (defaults to `letter` and `a4` or something else may be desired)
     - `ADD_LOCALES:` can be used to set which locales which will be generated and available in the running container.
