@@ -92,6 +92,14 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
 
 **Warning**: I have found that the default setting of `max_connections` for the MariaDB container is too low for production use. As a result, I copied `/etc/mysql/my.cnf` out of a running container, and edit the value for `max_connections` and now mount the modified file into the MariaDB container using `docker-compose.yml`.
 
+Symptoms of trouble: lines reporting `error instantiating DB driver WeBWorK::DB::Driver::SQL` in the Apache `error.log` file, and/or reports from students about error pages where that is reported.
+
+There are quite a few discussions in the forums about the need to use a relatively large value of `max_connections`:
+  - https://webwork.maa.org/moodle/mod/forum/discuss.php?d=1399
+  - https://webwork.maa.org/moodle/mod/forum/discuss.php?d=1511
+  - https://webwork.maa.org/moodle/mod/forum/discuss.php?d=2590
+  - https://webwork.maa.org/moodle/mod/forum/discuss.php?d=2927
+
 ---
 
 ## Backing up the SQL database outside the docker storage volume
