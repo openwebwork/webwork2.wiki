@@ -74,7 +74,7 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
     - `WEBWORK2_HTTP_PORT_ON_HOST` sets the host port HTTP number used to which connects to the server.
         - By default is is `8080` as suitable for using Docker on a development machine.
         - For production use, it could be changed to `80`, but it would be simpler to just switch which lines are commented/uncommented in the `ports:` section of `docker-compose.yml`.
-9. Set/adjust the environment variables section `environment:`
+10. Set/adjust the environment variables section `environment:`
     - **very important** `WEBWORK_DB_PASSWORD:`
         - **now set via** `.env` so both settings have a singe source.
         - If either is manually setl then the **same password** must be used here and in MariaDB section (not the mysql  root password).
@@ -86,6 +86,11 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
     - `WEBWORK_ROOT_URL:` can set the URL, and should be used in particular if you are using SSL.
     - `WEBWORK_SMTP_SERVER:`, `WEBWORK_SMTP_SENDER:` sets these environment variables used by the running container.
     - `WEBWORK_TIMEZONE:` sets the timezone WeBWorK uses by default.
+
+---
+## Configuring max_connections for the database
+
+**Warning**: I have found that the default setting of `max_connections` for the MariaDB container is too low for production use. As a result, I copied `/etc/mysql/my.cnf` out of a running container, and edit the value for `max_connections` and now mount the modified file into the MariaDB container using `docker-compose.yml`.
 
 ---
 
