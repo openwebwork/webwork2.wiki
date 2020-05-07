@@ -1,41 +1,56 @@
 ##  Instructions for installing WeBWorK3
 
-Make sure that you are successfully running the current version of WeBWork2.  Information on this can be found [on the main webwork webpage](http://webwork.maa.org)
+Make sure that you are successfully running the current version of WeBWork2.  Information on this can be found [on the main webwork webpage](http://webwork.maa.org).
 
-The first step to installing WeBWorK3 is to get the ww3 branch from the repository and to set up the config files.  
+The first step to installing WeBWorK3 is to get the `ww3-vue` branch from `pstaabp` repository.  
+
+NOTE: UPDATE THIS WHEN THIS GET PULLED INTO openwebwork.
 
 *  Use git to pull the branch with new features from the openwebwork account
    *  `cd $WEBWORK_ROOT`
-   *  `git remote add openwebwork   http://github.com/openwebwork/webwork2.git` -- add the openwebwork github as remote
-   *  `git fetch openwebwork`   -- update data on the server
-   *  `git branch -t ww3 openwebwork/ww3`  -- create a local branch which tracks the WW3 repo
-   *  `git checkout ww3`   -- checkout this local branch
+   *  `git remote add pstaabp   http://github.com/pstaabp/webwork2.git` -- add the openwebwork github as remote
+   *  `git fetch pstaabp`   -- update data on the server
+   *  `git branch -t ww3-vue pstaab/ww3-vue`  -- create a local branch which tracks the WW3 repo
+   *  `git checkout ww3-vue`   -- checkout this local branch
    *  `git pull`                       -- get recent updates (probably not needed this first time)
 *  Install Dancer and it's dependencies (NOTE: other modules may be needed)
-   * `cpan Dancer2` -- install Dancer
-   * (sudo) `cpan Template`  -- (uses gcc-4.2 to compile -- this caused problems on the Mac)
-        *  Fix:  create a link  in /usr/bin   gcc-4.2 ----> gcc 
-   * `cpan Dancer2::Plugin::Database`
-   * `cpan Dancer2::Plugin::Auth::Extensible::Role::Provider` -- installs a plugin to handle authorization
-   * `cpan Array::Utils`
-   * `cpan File::Find::Rule ` (may already be installed if upgrading from ww2.8)
-   * `cpan Plack::Runner`
-   * `cpan Plack::Handler::FCGI`
-   * `cpan Path::Class`
-   * `cpan FCGI`
-   * `cpan File::Slurp`
+   * `perl /opt/webwork/webwork2/bin/check_modules.pl apache2`
+
+      This should show you want modules still need to be installed. 
+
 
 * Configure Dancer
    * `cp webwork3.conf.dist webwork3.conf` -- copy the distribution file to your version of webwork3.conf
-     *  Replacements
-         * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
-         * `top_dir: webwork3/`                     -- defines that URL route starts with webwork3
-         * `pg_dir: /opt/webwork/pg`                -- define pg directory
-         * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
-  * Edit file: `webwork2/conf/localOverrides.conf`
-    *  This should be copied from or updated from `localOverrides.conf.dist`.  The key line is `ww3 => 1` which has to be part of the `%showEditors` hash. 
-  * Edit file: `webwork2/conf/webwork.apache2-config` or `webwork2/conf/webwork.apache2.4-config` as appropriate.  
-   *  This should be copied from or updated from the corresponding .dist file.  The important lines are described below. 
+      
+      Replacements
+
+      * `webwork_dir: /opt/webwork/webwork2`     -- define toplevel webwork directory
+      * `top_dir: webwork3/`                     -- defines that URL route starts with webwork3
+      * `pg_dir: /opt/webwork/pg`                -- define pg directory
+      * `plugins:Database:password: "password"`  -- replace password with the webworkWrite password for mysql
+
+    * Edit file: `webwork2/conf/localOverrides.conf`
+    *  This should be copied from or updated from `localOverrides.conf.dist`.  The key line is `ww3 => 1` which has to be part of the `%showEditors` hash.  NOTE: This doesn't work yet. 
+    * Edit file: `webwork2/conf/webwork.apache2.4-config` as appropriate.  
+    * This should be copied from or updated from the corresponding .dist file.  The important lines are around line 200: 
+
+```
+ServerName localhost # set this if not above.
+    SSLProxyEngine On
+    SSLProxyCheckPeerCN on
+    SSLProxyCheckPeerExpire on
+
+ProxyPass /webwork3/ http://localhost:5000/
+ProxyPassReverse /webwork3/ http://localhost:5000/
+```
+
+If you have SSL on the server the top 3 lines need to be set. 
+
+### Set up webwork3 Dancer2 code as a standalone service.  
+
+
+
+
 
 Now that you have the ww3 code there are two was to integrate it with apache.  
 1.  Using a fast-cgi script (default) 
