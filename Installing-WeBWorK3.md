@@ -46,50 +46,12 @@ ProxyPassReverse /webwork3/ http://localhost:5000/
 
 If you have SSL on the server the top 3 lines need to be set. 
 
-### Set up webwork3 Dancer2 code as a standalone service.  
+## Set up webwork3 Dancer2 code as a standalone service.  
 
+There are a number of ways to do this and tie into apache, which is important to keep the webwork2 side of things functional.  See the [Dancer2 deployment page](https://metacpan.org/pod/distribution/Dancer2/lib/Dancer2/Manual/Deployment.pod) for other options.  Here we are going to set up Dancer2 as a standalone service. 
 
+Note: the fast cgi script option seems to be deprecated. 
 
-
-
-Now that you have the ww3 code there are two was to integrate it with apache.  
-1.  Using a fast-cgi script (default) 
-2.  Use Proxy on apache and run dancer via a service
-
-## Configure WeBWorK and Apache
-
-You should pick either the Fast CGI script option below or the Proxy Passthrough options below, but not both. 
-
-###Fast CGI script
-
-This option uses Fast CGI 
-
-First, install fcgid using your distros package manager. 
-*  CentOS, Fedora, etc...: `yum install mod_fcgid`
-*  Ubuntu, Debian, etc...: `apt-get install libapache2-mod-fcgid`
-
-Make sure the webwork3 Fast CGI lines are uncommented in the apache configuration file.  The important code is:
-```
-my $webwork3_htdocs_dir = $webwork_dir."/webwork3/public";
-# Set up /webwork3 to point to the dispatch cgi
-push @Alias, [ "/webwork3/js" => "$webwork3_htdocs_dir/js"];
-push @Alias, [ "/webwork3/css" => "$webwork3_htdocs_dir/css"];
-push @Alias, [ "/webwork3/images" => "$webwork3_htdocs_dir/images"];
-push @PerlConfig, "ScriptAlias /webwork3 $webwork3_htdocs_dir/dispatch.fcgi";
-
-# Allow cgi to run in the webwork3 dir
-$Directory{"$webwork3_htdocs_dir"} = {
-    AllowOverride => "None",
-    Options => "+ExecCGI -MultiViews +SymLinksIfOwnerMatch",
-    Order => "allow,deny",
-    Allow => "from all",
-    AddHandler => "fcgid-script .fcgi",
-};
-```
-Now restart the webserver.  If it doesnt work here are some things you can do to troubleshoot 
-*  From `webwork2` run `perl webwork3/bin/app.pl`.  This starts dancer manually and should run with no errors. 
-*  From `webwork2` run `perl webwork3/public/dispatch.fcgi`.  If running properly this should produce a single error about STDIN.  
-*  Sometimes the handle `fcgid-script` above should be `fcgi-script`.  Its not clear when this happens and there aren't good errors. 
 
 ### Proxy Passthrough
     * Make sure the mod_proxy and mod_proxy_http are installed and enabled for apache (not commented out).
@@ -113,24 +75,30 @@ Now restart the webserver.  If it doesnt work here are some things you can do to
    * `chmod 777 debug.log` -- so that both Dancer and apache can write to log
    * if this is a brand new installation there are other permissions that need to be set on webwork2 directories
 * Restart apache and webwork
-* Start Dancer from command line and run it in background
-   * edit the script /opt/webwork/webwork2/bin/startDancer to ensure that the webwork2 and pg perl libraries are set correctly.  (Note: we should have this detected automatically.)
-   * `startDancer`  (or can run in background with & at the end)
-   * Sample Output : 
-```
-[23094]  core @0.000015> 
-loading Dancer::Handler::Standalone handler in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer/Handler.pm l. 45
-[23094]  core @0.000281> loading handler 'Dancer::Handler::Standalone' in /Volumes/WW_test/opt/local/lib/perl5/site_perl/5.12.3/Dancer.pm l. 483
->> Dancer 1.3118 server 23094 listening on http://0.0.0.0:3000
->> Dancer::Plugin::Database::Core (0.04)
->> Dancer::Plugin::Database::Core::Handle (0.02)
->> Dancer::Plugin::Database (2.08)
->> Dancer::Plugin::Ajax (1.00)
-  == Entering the development dance floor ...
-```
-Keep this window open to see error messages from Dancer.  Use control-C to end the job and close
-Dancer, unless you have set Dancer up as a background job.
+* Setting up the dancer2 application as a system service.  Note: these are instructions for ubuntu and other server systems are similar.
+
+  1. copy `$WEBWORK_HOME/conf/webwork3.server.dist` to `/etc/systemd/system/webwork3.service`
+  2. Make any path changes to `/etc/systemd/system/webwork3.service` especially if `$WEBWORK_HOME` is not `/opt/webwork/webwork2`.
+  3. Make any path changes to `$WEBWORK_HOME/bin/webwork3.sh` especially if `$WEBWORK_HOME` is not `/opt/webwork/webwork2`. 
+  4. start up webwork3 using `sudo systemctl start webwork3`.
+  5. check that it is running by `sudo systemctl status webwork3`. It should look like:
+   ```
+   ● webwork3.service - webwork3 perl dancer2 service
+      Loaded: loaded (/etc/systemd/system/webwork3.service; enabled; vendor preset: enabled)
+      Active: active (running) since Wed 2020-05-06 17:15:57 UTC; 1 day 21h ago
+      Main PID: 23251 (webwork3-servic)
+        Tasks: 2 (limit: 1078)
+        Memory: 173.3M
+        CGroup: /system.slice/webwork3.service
+           ├─23251 /bin/bash /opt/webwork/webwork2/bin/webwork3-service.sh
+           └─23252 /usr/local/bin/plackup
+   ```
+
+
+
 ### Testing Webwork 3
+
+TODO: UPDATE THIS SECTION
 
 Note: this is assuming it is running on localhost.  If not, below replace localhost with your server name.
 
