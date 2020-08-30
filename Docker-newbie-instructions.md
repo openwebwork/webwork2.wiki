@@ -258,9 +258,9 @@ In a **new** terminal window go to webwork_docker/webwork2. **Don't close the fi
 Where is the data being stored?  You won't be able to see much of the data that you usually expect to 
 see stored in webwork on the disk, at least not from "outside" the docker environment.  One thing you can see is the courses directory.  
 
-A new directory has been created to hold persistent webwork2 data
+A new directory has been created to hold persistent webwork2 data: (We assume you are still in your `webwork_docker/webwork2`)
 ```
-cd webwork_docker
+cd ..
 ls ww-webwork-data
    courses
 ls ww-docker-data/courses
@@ -364,8 +364,9 @@ on the course you have imported.
 
 ### Misc:
 
-Double check that you are running the versions of webwork and pg that you want. At the bash prompt 
-(which you opened inside the Docker container) type:
+**The text below is not up to date** as the current Docker setup does not keep git information as part of the `pg` tree, so you cannot run the git commands listed. If you want to use a git tracker version of `pg` mount it from outside the image to the container by modifying the relevant lines of `docker-compose.yml` and restart the Docker container.
+
+Double check that you are running the versions of webwork and pg that you want. At the bash prompt (which you opened inside the Docker container) type:
 ```
 cd pg
 git fetch origin   # will refresh you copy of the index 
