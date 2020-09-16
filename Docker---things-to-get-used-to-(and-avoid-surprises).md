@@ -43,7 +43,7 @@ At present, the default configuration for using WeBWorK inside Docker makes the 
   * originally was bind mounted from the host machine `webwork2/.data/courses`
   * now bind mounted from the host machine `ww-docker-data/courses` where `ww-docker-data` is a subdirectory of `webwork2`'s parent directory. 
   * That keeps the courses data totally outside of the webwork2 tree.
-* Optional - no longer by default - the `webwork2` code tree
+* **Optional - no longer by default** - the `webwork2` code tree
   * bind mounted from the host machine `webwork2/` directory **no longer done by default**
 
 It is possible to uncomment lines in `docker-compose.yml` so that 
