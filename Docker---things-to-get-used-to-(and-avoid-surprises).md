@@ -43,11 +43,12 @@ At present, the default configuration for using WeBWorK inside Docker makes the 
   * originally was bind mounted from the host machine `webwork2/.data/courses`
   * now bind mounted from the host machine `ww-docker-data/courses` where `ww-docker-data` is a subdirectory of `webwork2`'s parent directory. 
   * That keeps the courses data totally outside of the webwork2 tree.
-* The `webwork2` code tree
-  * bind mounted from the host machine `webwork2/` directory
+* Optional - no longer by default - the `webwork2` code tree
+  * bind mounted from the host machine `webwork2/` directory **no longer done by default**
 
 It is possible to uncomment lines in `docker-compose.yml` so that 
-  * the `pg` code will also be bind mounted
+  * the `webwork2` code will be bind mounted
+  * the `pg` code will be bind mounted
   * a PC hosted version of the OPL will be used instead of the one inside the static Docker image.
 
 ## Host PC access to the courses data
