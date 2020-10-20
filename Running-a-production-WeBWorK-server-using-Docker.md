@@ -1,7 +1,3 @@
-**INITIAL DRAFT**
-
----
-
 ## Introduction
 
 It is possible to run a reasonable production WeBWorK server using Docker. It was already possible to do this using WeBWorK 2.14, but the 2.15 release will include a `docker-compose.yml` file and several sample configuration files to make setting up a production system much easier.
@@ -12,7 +8,7 @@ In the future, the Docker system may be extended to also allow using lighthttpd 
 
 ---
 
-## Main confuguration
+## Main configuration
 
 Configuration in the `docker-compose.yml` file and files it **may** mount to a running container:
 
@@ -22,10 +18,13 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
     - The `WEBWORK_DB_PASSWORD` and `WEBWORK_DB_USER` **are now set** via the `.env` file and not via the `docker-compose.yml` file.
     - `MYSQL_PASSWORD` is the password used by the WeBWorK server to access the `webwork` database and the same value needs to also be set for `WEBWORK_DB_PASSWORD:` in the `environment:` section further down in the file.
         - These values are now **both** set via the `.env` file and not via the `docker-compose.yml` file.
-2. If you are using a shared `webwork2` directory on shared storage to operate several VMs each running WeBWorK via Docker, you will want to store your `docker-compose.yml` per VM in a special per-VM directory, and have each one point to the central location of `webwork2` using the settings in the `build:` section of the file. Sample lines are included.
+2. Consider where to store `docker-compose.yml`:
+    - If you are using a shared `webwork2` directory on shared storage to operate several VMs each running WeBWorK via Docker, you will want to store your `docker-compose.yml` per VM in a special per-VM directory, and have each one point to the central location of `webwork2` using the settings in the `build:` section of the file. Sample lines are included.
+    - Using a special directory to store `docker-compose.yml` also allows you to use modifications to the file to keep different Socker images of webwork available in parallel. This is helpful when you upgrade the Docker image (to get core OS upgrades, etc.) or build a different Docker image of WW for any other reason. Some comments on this are given below in the section on updating the Docker image.
 3. It is possible to mount `webwork2/` and/or `pg/` from outside the standard image.
     - Those options are intended for people doing development work, but is also useful is you need a customized version of the code. 
     - Small customizations could be better made by mounting just specific modified files from outside the image.
+        - By keeping locally customized files **outside** the main `webwork2` tree and mounting them to the image using specific lines in `docker-compose.yml` you can easily get such local versions into upgraded WW2 Docker images.
 4. The location from which the `courses` directory is mounted should be set. 
     - This can be set using the value of `COURSES_DIRECTORY_ON_HOST` in `.env` or directly set by making suitable changes to `docker-compose.yml`.
     - The **current default** setting for Docker use is to store it in `../ww-docker-data/courses` namely, that a `ww-docker-data` directory will be in parallel to the `webwork2` directory.
@@ -177,3 +176,78 @@ Sample mount lines to add to `docker-compose.yml`:
 ```
 
 **Change the paths to match where things are on your system.**
+
+---
+
+## Updating the Docker images - to get core OS upgrades, etc.
+
+The Docker image for webwork is built on top of an ubuntu system image and with many additional packages installed.
+
+Just as a real server needs to be maintained by updating packages, so does the WeBWorK image.
+
+One benefit of using Docker is that by renaming the image, you can keep the prior image (for emergency rollback) when you create a new image.
+
+Below are my notes on the process I used to do this.
+
+### Pull updated Docker images the system and build-process depend on
+
+The lines below assume that WW is still using the noted versions of ubuntu and mariadb. Adjust as necessary:
+```
+docker image ls
+docker pull ubuntu:18.04
+docker pull alpine:latest
+docker pull alpine/git
+docker pull mariadb:10.4
+docker image ls
+```
+
+Old and unneeded images can be removed using `docker image rm hash`.
+
+### Make sure you have the current version of WW (if necessary)
+
+Assuming you want to use the current version of WW (and in particular of the Dockerfile) with any updates:
+
+1. **First** change into the location where you have your `webwork2` directory (the one used when you built the images).
+2. **Check if you have any local modifications to `Dockerfile` and if so save a copy for comparison.**
+    - If you have the local version of `Dockerfile` stored outside the main `webwork2` tree - look at that file, and keep a backup copy if relevant.
+3. **Save** a copy of your local version of `docker-compose.yml` (from wherever you keep it).
+    - You may need to `git checkout -- docker-compose.yml` before you can run `git pull` below if you store your locally modified file in the main `webwork2` tree.
+    - Keeping the different versions of `docker-compose.yml` which refer to different image builds in separate directories will make switching between which image to run easier.
+    - When doing so, you should set the `context:` in the `build:` section to point to path to where your main (Git controlled) `webwork2` directory is located.
+    - If you need a custom `Dockerfile` it can be specified using `dockerfile:` in the `build:` section, and that allows keeping the locally modified file outside the Git controlled `webwork2` tree.
+    - *Note:* You will need to run the `docker-compose` commands in the directory where you have the relevant version of `docker-compose.yml`.
+4. Use `git branch` to check that you are on the expected branch (ex. `master`).
+5. If necessary change branch using `git checkout branchname`.
+6. Fetch and pull updates
+```
+git fetch origin
+git pull
+git status
+```
+7. Merge in any local modifications to `Dockerfile` as necessary.
+    - If such modifications are needed, I recommend storing the `Dockerfile` elsewhere and using the `dockerfile:` setting in the `build:` section of `docker-compose.yml`.
+
+### Build the new image
+
+1. **Make sure you are in the location with the correct version of `docker-compose.yml`.**
+2. Run `docker-compose build`
+3. Pay attention to the end of the output. If all went well there should be a message `Successfully built` with the new image hash ID, and possibly followed by one `Successfully tagged` with the image name you are using.
+4. Check what `docker image ls` shows.
+5. Most likely there will be some temporary images from the build process which can be removed using `docker image rm`.
+6. **You probably will want to save** the prior webwork and ubuntu images until you are sure that the new image is working properly.
+
+### Restart the container with the new image.
+
+1. Change into the location of the **old** `docker-compose.yml` file.
+2. `docker-compose down`
+3. Change into the location of the **new** `docker-compose.yml` file.
+4. `docker-compose up -d`
+5. Check that your container is working as expected.
+
+### Clean up unneeded Docker images
+
+When you are certain you do not need the older Docker images, you can remove them.
+
+Use `docker image ls` to see what images there are and `docker image rm hash` to remove unneeded images.
+
+**Warning:** Do not rush to remove your old images until you are certain that you will not want to roll-back to the prior image.
