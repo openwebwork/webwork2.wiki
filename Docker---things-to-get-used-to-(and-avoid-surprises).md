@@ -1,17 +1,20 @@
 ## Docker cheat sheet
+##### restart just one container (sample is for the WeBWorK app container, while DB/R stay running):
+* `docker-compose restart app`
+
 ##### containers
-* docker container ps     # ls can be used as a synonym for ps
-* docker container ps -a  # need -a to list stopped containers
-* docker container rm ....
+* `docker container ps`     # ls can be used as a synonym for ps
+* `docker container ps -a`  # need -a to list stopped containers
+* `docker container rm ....`
 
 ##### images
-* docker images
-* docker rmi ......
-* docker rmi -f ....
+* `docker images`
+* `docker rmi ......`
+* `docker rmi -f ....`
 
 ##### volumes
-* docker volume ls
-* docker volume rm ....
+* `docker volume ls`
+* `docker volume rm ....`
 
 ##### a useful alias
 * Type `dockerbash` in the directory containing the docker file and you will be "logged in" via a terminal window to the running docker container. The webworkID may need to be adjusted -- but `webwork2_app_1` is the default. Place this alias in your `.bashrc` file, or where ever you keep your command line aliases.
