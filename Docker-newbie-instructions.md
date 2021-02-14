@@ -383,6 +383,8 @@ of webwork to another. (whew!)
 * Now try adding a new course from the browser using the Course Administration web page. 
 * You should see that you can build it using modelCourse as a template. 
 
+### Restarting just the WeBWorK container and keeping the database container running:
+* `docker-compose restart app`
 
 ### Shutting down (and restarting) the Docker container:
 * When you are done using your Docker container type `docker-compose down` and docker will stop using CPU's on  your computer.
