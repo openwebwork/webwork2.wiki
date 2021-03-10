@@ -49,6 +49,16 @@ Install Docker on your computer. (There are versions for Mac, Windows and Linux)
 The setup of docker on the Mac is standard and quick, see the [Mac Instructions](https://docs.docker.com/docker-for-mac/).
 For Windows see the [Windows Instructions](https://docs.docker.com/docker-for-windows/) and <https://servingmath.org/wp/2018/08/installing-webwork-on-docker-on-windows/>
 
+#### Linux Installation
+
+For Ubuntu 20.04 (LTS) follow the [Ubuntu Instructions](https://docs.docker.com/engine/install/ubuntu/)
+
+Additionally install `docker-compose` via
+
+```
+$ sudo apt install docker-compose
+```
+
 ### Testing the Docker installation
 
 Test that it is installed by opening up a terminal and entering
