@@ -261,7 +261,7 @@ see stored in webwork on the disk, at least not from "outside" the docker enviro
 A new directory has been created to hold persistent webwork2 data: (We assume you are still in your `webwork_docker/webwork2`)
 ```
 cd ..
-ls ww-webwork-data
+ls ww-docker-data
    courses
 ls ww-docker-data/courses
   admin/			adminClasslist.lst	defaultClasslist.lst	modelCourse/		test_course/
