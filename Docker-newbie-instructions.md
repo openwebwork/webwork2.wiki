@@ -164,7 +164,7 @@ If everything is successful the `ls` listing will show the usual webwork files b
 
 Now while still in the `webwork2` directory type
 ```
-docker build .
+docker-compose build
 docker-compose up 
 ```
 You will now have to wait for a while.  The terminal window will scroll through lots of lines to 
@@ -201,7 +201,7 @@ app_1  |    100   200   300   400   500   600   700   800   900  1000
 ```
 as docker-compose completes the installation of webwork (app_1), the database (db_1) and R (r_1) and it starts to build the OPL database.  Creating the OPL database takes the most time.   There are about 35K files that have to be processed. Go get some coffee.   After the files are processed there are 126 textbooks that need to be processed to line up problems relevant to those text books. 
 
-On my iMac the whole process took about 35 minutes from typing `docker build . ; docker-compose up;` to the final  result
+On my iMac the whole process took about 35 minutes from typing `docker-compose build . ; docker-compose up;` to the final  result
 
 ```
 app_1  | Updating Library Statistics.
@@ -255,7 +255,7 @@ Create a new course 'test_course', add some guest "students" by importing from d
  
   * I found a message in the error log at /var/log/apache2/error.log indicating that no homework set had been created for the course (see more information below on reading this log) but that message was not transmitted to the screen.  It's likely that this particular error can only occur with a brand new, empty course.
 
-* On some builds I got an "app_1 exited with error 1" at the end of the "docker build ." command or 
+* On some builds I got an "app_1 exited with error 1" at the end of the "docker-compose build ." command or 
 the "docker-compose up".  This is obviously not good.  In some cases I had to go back to the beginning and start the reinstall from the beginning.  This involved removing all prebuilt docker packages so
 `docker container ps -a` and `docker images` should all be empty.  If they are not use 
 `docker container rm <id>` and `docker rmi <id>` to remove them.  You only need to type the first couple of numbers/letters of the SHA identifier -- not the whole thing. 
