@@ -159,8 +159,12 @@ default-character-set=utf8mb4
 ```
 #!/bin/bash
 HOME=/root
-/usr/bin/mysqldump --opt webwork | /bin/gzip -c > /database_backup/webwork.sql.gz
+# Some versions of mysqldump need "--column-statistics=0" below and others do not.
+/usr/bin/mysqldump --column-statistics=0 --opt webwork | /bin/gzip -c > /database_backup/webwork.sql.gz
+#/usr/bin/mysqldump --opt webwork | /bin/gzip -c > /database_backup/webwork.sql.gz
 ```
+
+It seems that with `mysqldump` from Ubuntu 20.04 the extra `--column-statistics=0` switch is needed when the actual database is on Maria DB 10.4. 
 
 **Change the backup path to match what you set.**
 
