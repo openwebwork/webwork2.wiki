@@ -1,4 +1,4 @@
--- by Mike Gage   
+-- by Mike Gage (and others)
 
 ## Background
 
@@ -151,7 +151,7 @@ git branch
   * The revised files will run `OPL-update` automatically when the container is first run.
     * this takes 20 minutes to complete.
 
-### Docker commands
+### Preparations before you build the Docker image
 
 Before proceeding, shut everything down in Docker and clear images. `docker ps -a` should be clear.
 
@@ -162,76 +162,103 @@ ls
 If everything is successful the `ls` listing will show the usual webwork files but also the files   
 `Dockerfile`, `docker-compose.yml` and `docker-entrypoint.sh`
 
+Before building the images and starting up the server for the first time, you probably should replace the default values of the database passwords. These passwords are easily changed only when the database is first started, by the first run of `docker-compose up` below.
+  - The "regular" DB password used by WeBWorK to communicate with the database is set in the `.env` file on the line which begins `WEBWORK_DB_PASSWORD=`. The password starts immediately after the `=` sign.
+  - The SQL `root` password is set in `docker-compose.yml` on the line with `MYSQL_ROOT_PASSWORD:` and there should be a space after the colon.
+    - **Warning**: Were you to edit the lines for `MYSQL_USER:` and `MYSQL_PASSWORD:` to override the definition which takes the values provided in `.env` you would also need to change the other pair of lines in the file which depend on those values,
+You probably **should** edit these files **now** before the database is created with the default passwords (unless you are only doing local work and do not care if the default passwords remain in use). Production servers should certainly set suitable passwords. See also: https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker
+
+
+### Building the Docker image
+
 Now while still in the `webwork2` directory type
 ```
 docker-compose build
-docker-compose up 
 ```
+to build the Docker image.
+
 You will now have to wait for a while.  The terminal window will scroll through lots of lines to 
 let you know that something is running.  
+
+You can see that it is installing a lot of things for the ubuntu version of the Linux operating system.
+Eventually it installs several additional CPAN modules, and does necessary configuration for WeBWorK.
+
+Once the build process is complete you should see a line like
+```
+Successfully tagged webwork:latest
+```
+
+### Starting up WeBWorK
+
+Reminder: If you do not want default passwords for the database, they should be changed before the next step.
+
+Starting the container (the server) for the first time:
+```
+docker-compose up 
+```
+
+When this runs for the first time there is initial setup work which must be done. If things are properly set up, less of that is necessary on later startups.
+
+Then there are lines about creating the
+mysql (dabase) application db_1 and finally the webwork application app_1.  Then the admin
+course is created and then it sets up the OPL and related databases.
+
+**IMPORTANT**: Don't close the terminal window since that will stop the container running the website.
+
+Towards the end you should see
+```
+app_1  | WebworkSOAP::WSDL: webwork_directory set to /opt/webwork/webwork2 via $WeBWorK::Constants::WEBWORK_DIRECTORY set in webwork.apache2-config
+app_1  | WebworkSOAP::WSDL: rpc_url set to http://localhost/webwork2_rpc 
+app_1  | WebworkWebservice: webwork_directory set to /opt/webwork/webwork2 via $WeBWorK::Constants::WEBWORK_DIRECTORY set in webwork.apache2-config
+app_1  | webwork.apache2-config:  WeBWorK server is starting
+app_1  | webwork.apache2-config:  WeBWorK root directory set to /opt/webwork/webwork2 in webwork2/conf/webwork.apache2-config
+app_1  | webwork.apache2-config:  The following locations and urls are set in webwork2/conf/site.conf
+app_1  | webwork.apache2-config:  PG root directory set to /opt/webwork/pg
+app_1  | webwork.apache2-config:  WeBWorK server userID is www-data
+app_1  | webwork.apache2-config:  WeBWorK server groupID is www-data
+app_1  | webwork.apache2-config:  The webwork url on this site is http://localhost/webwork2
+app_1  | webwork.apache2-config:  The webwork smtp server address is localhost
+app_1  | webwork.apache2-config:     The webwork smtp server port is 
+app_1  | webwork.apache2-config:     The webwork smtp server protocol is 'not ssl'
+```
+
+There may also be lines like
+```
+app_1  | Check in with MAA site
+app_1  | PING webwork.maa.org (34.204.106.157) 100(128) bytes of data.
+app_1  | 108 bytes from ec2-34-204-106-157.compute-1.amazonaws.com (34.204.106.157): icmp_seq=1 ttl=39 time=153 ms
+app_1  | 
+app_1  | --- webwork.maa.org ping statistics ---
+app_1  | 1 packets transmitted, 1 received, 0% packet loss, time 0ms
+app_1  | rtt min/avg/max/mdev = 152.583/152.583/152.583/0.000 ms
+```
+but this is something schedule for removal.
+
+
+On my iMac the whole process took about 35 minutes from typing `docker-compose build . ; docker-compose up;` to the final result
+
+```
+app_1  | webwork.apache2-config:  WeBWorK server is starting
+app_1  | webwork.apache2-config:  WeBWorK root directory set to /opt/webwork/webwork2 in webwork2/conf/webwork.apache2-config
+app_1  | webwork.apache2-config:  The following locations and urls are set in webwork2/conf/site.conf
+app_1  | webwork.apache2-config:  PG root directory set to /opt/webwork/pg
+app_1  | webwork.apache2-config:  WeBWorK server userID is www-data
+app_1  | webwork.apache2-config:  WeBWorK server groupID is www-data
+app_1  | webwork.apache2-config:  The webwork url on this site is http://localhost/webwork2
+app_1  | webwork.apache2-config:  The webwork smtp server address is localhost
+app_1  | webwork.apache2-config:     The webwork smtp server port is 
+app_1  | webwork.apache2-config:     The webwork smtp server protocol is 'not ssl'
+```
+
+DO NOT CLOSE THIS WINDOW!!!!  The window must be kept open while running the webserver. If you close the window it will shut down
+the webwork server. 
 
 Next time you will probably prefer to run
 ```
 docker-compose up -d   # detaches the terminal so you don't see all the output
                      # and so that you can quit the terminal without stopping the container.
 ```
-You can see that it is installing a lot of things for the ubuntu version of the linux operating system.
-Eventually it installs TeX and Apache, various CPAN modules (you'll see a lot of 
-`Building and testing` lines) and then MathJax.  Then there are lines about creating the
-mysql (dabase) application db_1 and finally the webwork application app_1.  Then the admin
-course is created and then it starts creating the OPL database.
 
-IMPORTANT: Don't close the terminal window since that will stop the container running the website.
-
-Towards the end you should see
-```
-........
-app_1  | Admin course is created.
-app_1  | create modelCourse subdirectory
-app_1  | defaultClasslist.lst is being created
-app_1  | Library version is 2.5; using OPLtables!
-app_1  | Mysql database reinitialized.
-app_1  | Reading in textbook data from Textbooks in the library /opt/webwork/libraries/webwork-open-problem-library/OpenProblemLibrary.
-app_1  | Reading in OPL taxonomy from Taxonomy2 in the library /opt/webwork/libraries/webwork-open-problem-library/OpenProblemLibrary.
-app_1  | Saved taxonomy to /opt/webwork/webwork2/htdocs/DATA/tagging-taxonomy.json.
-app_1  | Converting data from tagged pgfiles into mysql.
-app_1  | Number of files processed:
-app_1  |    100   200   300   400   500   600   700   800   900  1000
-.....
-```
-as docker-compose completes the installation of webwork (app_1), the database (db_1) and R (r_1) and it starts to build the OPL database.  Creating the OPL database takes the most time.   There are about 35K files that have to be processed. Go get some coffee.   After the files are processed there are 126 textbooks that need to be processed to line up problems relevant to those text books. 
-
-On my iMac the whole process took about 35 minutes from typing `docker-compose build . ; docker-compose up;` to the final  result
-
-```
-app_1  | Updating Library Statistics.
-app_1  | Importing statistics for 2 courses.
-app_1  |    1   2
-app_1  |
-app_1  | mysql: [Warning] Using a password on the command line interface can be insecure.
-app_1  |
-app_1  | Done.
-app_1  | Fixing ownership and permissions (just in case it is needed)
-app_1  | AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.4. Set the 'ServerName' directive globally to suppress this message
-app_1  | webwork.apache2-config:  WeBWorK server is starting
-app_1  | webwork.apache2-config:  WeBWorK root directory set to /opt/webwork/webwork2 in webwork2/conf/webwork.apache2-config
-app_1  | webwork.apache2-config:  The following locations and urls are set in webwork2/conf/site.conf
-app_1  | webwork.apache2-config:  PG root directory set to /opt/webwork/pg
-app_1  | webwork.apache2-config:  WeBWorK server userID is www-data
-app_1  | webwork.apache2-config:  WeBWorK server groupID is root
-app_1  | webwork.apache2-config:  The webwork url on this site is http://localhost/webwork2
-app_1  | webwork.apache2-config:  The webwork smtp server address is localhost
-app_1  | webwork.apache2-config:     The webwork smtp server port is
-app_1  | webwork.apache2-config:     The webwork smtp server protocol is 'not ssl'
-app_1  | WebworkSOAP::WSDL: webwork_directory set to /opt/webwork/webwork2 via $WeBWorK::Constants::WEBWORK_DIRECTORY set in webwork.apache2-config
-app_1  | WebworkSOAP::WSDL: rpc_url set to http://localhost/webwork2_rpc
-app_1  | WebworkWebservice: webwork_directory set to /opt/webwork/webwork2 via $WeBWorK::Constants::WEBWORK_DIRECTORY set in webwork.apache2-config
-
-```
-
-
-DO NOT CLOSE THIS WINDOW!!!!  The window must be kept open while running the webserver. If you close the window it will shut down
-the webwork server. 
 
 ### Testing out the locally running WeBWorK container
 
@@ -410,7 +437,9 @@ Docker's [getting started](https://docs.docker.com/get-started/) docs to try to 
 done. We've only used the first two sections of that document -- there is more that you can do to 
 create a "production site" that can handle many students. 
 
-**Warning** With what we have so far you **DO NOT** want to use this as a production WeBWorK site -- this is a local installation on your machine for your use only. None of the databases are using passwords for example, so there would not be much security if you start letting people do homework on a network connected to your computer.  
+**Warning** With what we have so far you **DO NOT** want to use this as a production WeBWorK site -- this is a local installation on your machine for your use only. Most likely the databases are not using secure passwords for example, so there would not be much security if you start letting people do homework on a network connected to your computer.
+
+You can read some suggestions for using WeBWorK inside Docker on a production server at  https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker
 
 To repeat, the purpose of using Docker (so far) is to allow nearly everyone who has worked with WeBWorK using the command line to  download and test new patches or pull requests to WeBWorK.  Faster testing will allow us to proceed more quickly with new WeBWorK features. You can for example create homework questions that use the latest features in the develop branch without endangering the behavior of your school's production WeBWorK site.
 
