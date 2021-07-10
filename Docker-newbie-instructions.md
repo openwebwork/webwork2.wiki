@@ -177,6 +177,12 @@ docker-compose build
 ```
 to build the Docker image.
 
+_If you are using WeBWorK-2.16, an extra command is needed before the build:_
+```
+docker build --tag webwork-base:forWW216 -f DockerfileStage1 .
+docker-compose build
+```
+
 You will now have to wait for a while.  The terminal window will scroll through lots of lines to 
 let you know that something is running.  
 
