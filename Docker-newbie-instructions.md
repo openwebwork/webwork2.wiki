@@ -163,8 +163,9 @@ If everything is successful the `ls` listing will show the usual webwork files b
 `Dockerfile`, `docker-compose.yml` and `docker-entrypoint.sh`
 
 Before building the images and starting up the server for the first time, you probably should replace the default values of the database passwords. These passwords are easily changed only when the database is first started, by the first run of `docker-compose up` below.
-  - The "regular" DB password used by WeBWorK to communicate with the database is set in the `.env` file on the line which begins `WEBWORK_DB_PASSWORD=`. The password starts immediately after the `=` sign.
-  - The SQL `root` password is set in `docker-compose.yml` on the line with `MYSQL_ROOT_PASSWORD:` and there should be a space after the colon.
+  - The "regular" (webworkWrite) DB password used by WeBWorK to communicate with the database is set in the hidden `.env` file on the line which begins `WEBWORK_DB_PASSWORD=`. The password starts immediately after the `=` sign.
+  - Also in `.env` edit the WEBWORK_ROOT_PASSWORD, which is the SQL `root` password for the mariaDB database, and replace it with something reasonable.
+  - <s>The SQL `root` password is set in `docker-compose.yml` on the line with `MYSQL_ROOT_PASSWORD:` and there should be a space after the colon.</s>
     - **Warning**: Were you to edit the lines for `MYSQL_USER:` and `MYSQL_PASSWORD:` to override the definition which takes the values provided in `.env` you would also need to change the other pair of lines in the file which depend on those values,
 You probably **should** edit these files **now** before the database is created with the default passwords (unless you are only doing local work and do not care if the default passwords remain in use). Production servers should certainly set suitable passwords. See also: https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker
 
