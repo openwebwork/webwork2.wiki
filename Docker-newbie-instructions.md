@@ -293,7 +293,11 @@ Create a new course 'test_course', add some guest "students" by importing from d
 the "docker-compose up".  This is obviously not good.  In some cases I had to go back to the beginning and start the reinstall from the beginning.  This involved removing all prebuilt docker packages so
 `docker container ps -a` and `docker images` should all be empty.  If they are not use 
 `docker container rm <id>` and `docker rmi <id>` to remove them.  You only need to type the first couple of numbers/letters of the SHA identifier -- not the whole thing. 
-  * <s>The docker set up is still fragile.  We hope to break it into pieces so that webwork2, pg, mysql and OPL are all handled separately.  This way if one download fails you don't have to start the entire process over.  In particular you can update changes to webwork2 and pg without necessarily rebuilding the OPL database. </s> With WeBWorK-2.16 (which is also now the 'main' download) the docker build process has been split into pieces so that the operating system layer (Stage 1) doesn't need to be rebuilt each time you make changes.
+  * <s>The docker set up is still fragile.  We hope to break it into pieces so that webwork2, pg, mysql and OPL are all handled separately.  This way if one download fails you don't have to start the entire process over.  In particular you can update changes to webwork2 and pg without necessarily rebuilding the OPL database. </s> With WeBWorK-2.16 (which is also now the 'main' download) the docker build process has been split into pieces so that the operating system layer (Stage 1) doesn't need to be rebuilt each time you make changes. 
+* If you want to force a rebuild of the base OS image (the one which installs lots of Ubuntu packages, etc.) you would:
+cd into `webwork2` directory (as usual)
+run: `docker build --no-cache --tag webwork-base:forWW216 -f DockerfileStage1 .`
+using the --no-cache setting to force Docker not to use cached layers from the prior builds.
 
 ## Next step
 
