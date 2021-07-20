@@ -126,7 +126,7 @@ but first let's actually set up a webwork installation using docker.
 ### Github and git activity
 
 * The two Git config settings included below `-c core.autocrlf=false -c core.symlinks=true` should really only be needed on Windows (as these are the default values on Linux and MacOS X), however forcing them should not interfere with anything on Linux and MacOS X.
-* It is not necessary to install the `pg` repository below. You can skip that `git clone` instruction unless you plan to make changes to the core `pg` code, in which case you will also need to edit `webwork2/docker-compose.yml` to include your local `pg` tree at run-time. ( See https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises))
+* It is not necessary to install the `pg` repository below. You can skip that `git clone` instruction unless you plan to make changes to the core `pg` code, in which case you will also need to edit `webwork2/docker-compose.yml` to include your local `pg` tree at run-time. ( See https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises) -- do this on the second time you build WW :-) )
 
 ```
 cd webwork_docker
@@ -140,12 +140,12 @@ git clone https://github.com/openwebwork/webwork2 -c core.autocrlf=false -c core
 # grab and install the pg repo
 
 cd webwork2
-# Change to the branch needed. (Docker is now part of the master branch so no change is needed. 
+# Change to the branch needed. (WeBWorK-2.16 is now part of the master branch so no change is needed. 
 # If you are doing advanced work you may want to switch to the develop branch.
 
 git branch 
  * master               
-# should show  "* master"  highlighted.
+# should show  "* main"  highlighted.
 ``` 
 * Depending on how fast and how accurately you type these git commands will take 5 minutes or less.
   * The revised files will run `OPL-update` automatically when the container is first run.
@@ -163,22 +163,20 @@ If everything is successful the `ls` listing will show the usual webwork files b
 `Dockerfile`, `docker-compose.yml` and `docker-entrypoint.sh`
 
 Before building the images and starting up the server for the first time, you probably should replace the default values of the database passwords. These passwords are easily changed only when the database is first started, by the first run of `docker-compose up` below.
-  - The "regular" (webworkWrite) DB password used by WeBWorK to communicate with the database is set in the hidden `.env` file on the line which begins `WEBWORK_DB_PASSWORD=`. The password starts immediately after the `=` sign.
-  - Also in `.env` edit the `WEBWORK_ROOT_PASSWORD`, which is the SQL `root` password for the mariaDB database, and replace it with something reasonable.
-  - <s>The SQL `root` password is set in `docker-compose.yml` on the line with `MYSQL_ROOT_PASSWORD:` and there should be a space after the colon.</s>
-    - **Warning**: Were you to edit the lines for `MYSQL_USER:` and `MYSQL_PASSWORD:` to override the definition which takes the values provided in `.env` you would also need to change the other pair of lines in the file which depend on those values,
-You probably **should** edit these files **now** before the database is created with the default passwords (unless you are only doing local work and do not care if the default passwords remain in use). Production servers should certainly set suitable passwords. See also: https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker
+  - The "regular" (webworkWrite) DB password used by WeBWorK to communicate with the database is set in the hidden `.env` file on the line which begins `WEBWORK_DB_PASSWORD=setItBeforeFirstStartingTheDBcontainer`. The password for webworkWrite starts immediately after the `=` sign.
+  - Also in `.env` edit the `WEBWORK_ROOT_PASSWORD=setItBeforeFirstStartingTheDBcontainer`, to choose an SQL `root` password for the mariaDB database.
 
+These notes are for those planning to build WeBWorK-2.16 to do  local work. Those interested in creating a production server should look at: https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker.
+
+* sanity checks:
+
+	* git branch  should return WeBWorK-2.16
+	* git status should show that the file `webwork2/.env` has been modified
+	* `git diff .env` should show only the new password has been changed
 
 ### Building the Docker image
 
 Now while still in the `webwork2` directory type
-```
-docker-compose build
-```
-to build the Docker image.
-
-_If you are using WeBWorK-2.16, an extra command is needed before the build:_
 ```
 docker build --tag webwork-base:forWW216 -f DockerfileStage1 .
 docker-compose build
@@ -194,23 +192,25 @@ Once the build process is complete you should see a line like
 ```
 Successfully tagged webwork:latest
 ```
+Having built the underlying operating system we now build WeBWorK:
 
-### Starting up WeBWorK
+Stage 2:
+```
+docker-compose build .
+```
+This phase builds the WeBWorK code on top of the operating system. It should not take long.
 
-Reminder: If you do not want default passwords for the database, they should be changed before the next step.
-
-Starting the container (the server) for the first time:
+### Starting up the WeBWorK container
 ```
 docker-compose up 
 ```
-
-When this runs for the first time there is initial setup work which must be done. If things are properly set up, less of that is necessary on later startups.
-
-Then there are lines about creating the
+This ties everything together and again will take some time, 5 to 10 minutes as the installation
+lines fly by. 
+Toward the end there are lines about creating the
 mysql (dabase) application db_1 and finally the webwork application app_1.  Then the admin
-course is created and then it sets up the OPL and related databases.
+course is created and then it sets up the OPL and related databases.  Setting up the OPL
+also takes some time, be patient.
 
-**IMPORTANT**: Don't close the terminal window since that will stop the container running the website.
 
 Towards the end you should see
 ```
@@ -229,33 +229,13 @@ app_1  | webwork.apache2-config:     The webwork smtp server port is
 app_1  | webwork.apache2-config:     The webwork smtp server protocol is 'not ssl'
 ```
 
-There may also be lines like
-```
-app_1  | Check in with MAA site
-app_1  | PING webwork.maa.org (34.204.106.157) 100(128) bytes of data.
-app_1  | 108 bytes from ec2-34-204-106-157.compute-1.amazonaws.com (34.204.106.157): icmp_seq=1 ttl=39 time=153 ms
-app_1  | 
-app_1  | --- webwork.maa.org ping statistics ---
-app_1  | 1 packets transmitted, 1 received, 0% packet loss, time 0ms
-app_1  | rtt min/avg/max/mdev = 152.583/152.583/152.583/0.000 ms
-```
-but this is something schedule for removal.
+**IMPORTANT**: Don't close the terminal window since that will stop the container running the website.
 
 
 On my iMac the whole process took about 35 minutes from typing `docker-compose build . ; docker-compose up;` to the final result
 
 ```
-app_1  | webwork.apache2-config:  WeBWorK server is starting
-app_1  | webwork.apache2-config:  WeBWorK root directory set to /opt/webwork/webwork2 in webwork2/conf/webwork.apache2-config
-app_1  | webwork.apache2-config:  The following locations and urls are set in webwork2/conf/site.conf
-app_1  | webwork.apache2-config:  PG root directory set to /opt/webwork/pg
-app_1  | webwork.apache2-config:  WeBWorK server userID is www-data
-app_1  | webwork.apache2-config:  WeBWorK server groupID is www-data
-app_1  | webwork.apache2-config:  The webwork url on this site is http://localhost/webwork2
-app_1  | webwork.apache2-config:  The webwork smtp server address is localhost
-app_1  | webwork.apache2-config:     The webwork smtp server port is 
-app_1  | webwork.apache2-config:     The webwork smtp server protocol is 'not ssl'
-```
+
 
 DO NOT CLOSE THIS WINDOW!!!!  The window must be kept open while running the webserver. If you close the window it will shut down
 the webwork server. 
@@ -270,7 +250,7 @@ docker-compose up -d   # detaches the terminal so you don't see all the output
 ### Testing out the locally running WeBWorK container
 
 Once the lines have stopped scrolling you can type
-`http://localhost:8080/webwork2`  into your browser and you have a webwork site running.
+`http://localhost:8080/webwork2`  into your browser and you should have a webwork site running.
 
 The only course is "course administration" and it has login "admin" with password "admin".
 
