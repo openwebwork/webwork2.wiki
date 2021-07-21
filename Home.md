@@ -26,13 +26,3 @@ The following pages contain information for developers interested in submitting 
 ## High level WeBWorK code descriptions
 *  [[WeBWorK request execution path]]
 *  [[PG problem rendering execution path]]
-
-## WeBWorK3
-
-The following pages contain information about the development version of the new WeBWorK3 interface.  This is useful information for people wanting to install the interface on their own machines, people wanting to write new features, or port old features, for the new interface. 
-
-*  [[Installing WeBWorK3]] - This contains information for installing WeBWorK3 with a running WeBWorK2 
-*  [[Deploy WeBWorK3]]  - This contains information for setting up WeBWorK3 so that it runs independently from apache in a robust way.
-*  [[WeBWorK3 and Perl Dancer]] - This contains background information on Perl Dancer, the system we are using to build WeBWorK3
-*  [[Developing for WeBWorK3]] - This contains information for people interested in developing new features for WeBWorK3
-*  [[Testing WeBWorK3]] -  This contains a testing checklist for WeBWorK3
