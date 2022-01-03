@@ -20,7 +20,7 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
         - These values are now **both** set via the `.env` file and not via the `docker-compose.yml` file.
 2. Consider where to store `docker-compose.yml`:
     - If you are using a shared `webwork2` directory on shared storage to operate several VMs each running WeBWorK via Docker, you will want to store your `docker-compose.yml` per VM in a special per-VM directory, and have each one point to the central location of `webwork2` using the settings in the `build:` section of the file. Sample lines are included.
-    - Using a special directory to store `docker-compose.yml` also allows you to use modifications to the file to keep different Socker images of webwork available in parallel. This is helpful when you upgrade the Docker image (to get core OS upgrades, etc.) or build a different Docker image of WW for any other reason. Some comments on this are given below in the section on updating the Docker image.
+    - Using a special directory to store `docker-compose.yml` also allows you to use modifications to the file to keep different Docker images of webwork available in parallel. This is helpful when you upgrade the Docker image (to get core OS upgrades, etc.) or build a different Docker image of WW for any other reason. Some comments on this are given below in the section on updating the Docker image.
 3. It is possible to mount `webwork2/` and/or `pg/` from outside the standard image.
     - Those options are intended for people doing development work, but is also useful is you need a customized version of the code. 
     - Small customizations could be better made by mounting just specific modified files from outside the image.
@@ -75,8 +75,8 @@ Configuration in the `docker-compose.yml` file and files it **may** mount to a r
         - For production use, it could be changed to `80`, but it would be simpler to just switch which lines are commented/uncommented in the `ports:` section of `docker-compose.yml`.
 10. Set/adjust the environment variables section `environment:`
     - **very important** `WEBWORK_DB_PASSWORD:`
-        - **now set via** `.env` so both settings have a singe source.
-        - If either is manually setl then the **same password** must be used here and in MariaDB section (not the mysql  root password).
+        - **now set via** `.env` so both settings have a single source.
+        - If either is manually set then the **same password** must be used here and in MariaDB section (not the mysql root password).
     - `SSL: 1` to turn on SSL
     - `PAPERSIZE: size` to change the default system paper-size (defaults to `letter` and `a4` or something else may be desired)
     - `ADD_LOCALES:` can be used to set which locales which will be generated and available in the running container.
