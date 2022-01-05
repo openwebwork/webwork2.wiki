@@ -234,7 +234,7 @@ app_1  | webwork.apache2-config:     The webwork smtp server protocol is 'not ss
 
 On my iMac the whole process took about 35 minutes from typing `docker-compose build . ; docker-compose up;` to the final result
 
-```
+
 
 
 DO NOT CLOSE THIS WINDOW!!!!  The window must be kept open while running the webserver. If you close the window it will shut down
