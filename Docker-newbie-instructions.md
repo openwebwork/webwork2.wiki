@@ -170,7 +170,7 @@ These notes are for those planning to build WeBWorK-2.16 to do  local work. Thos
 
 * sanity checks:
 
-	* git branch  should return WeBWorK-2.16
+	* git branch  should return `main`
 	* git status should show that the file `webwork2/.env` has been modified
 	* `git diff .env` should show only the new password has been changed
 
@@ -196,7 +196,7 @@ Having built the underlying operating system we now build WeBWorK:
 
 Stage 2:
 ```
-docker-compose build .
+docker-compose build
 ```
 This phase builds the WeBWorK code on top of the operating system. It should not take long.
 
