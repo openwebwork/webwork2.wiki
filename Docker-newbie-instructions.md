@@ -136,15 +136,15 @@ git clone https://github.com/openwebwork/webwork2 -c core.autocrlf=false -c core
   # grab the webwork2 repo
 
 #optional -- not needed until you start modifying pg
-# git clone https://github.com/openwebwork/pg       -c core.autocrlf=false -c core.symlinks=true 
+# git clone https://github.com/openwebwork/pg -c core.autocrlf=false -c core.symlinks=true 
 # grab and install the pg repo
 
 cd webwork2
-# Change to the branch needed. (WeBWorK-2.16 is now part of the master branch so no change is needed. 
+# Change to the branch needed. (WeBWorK-2.16 is now part of the master branch so no change is needed.)
 # If you are doing advanced work you may want to switch to the develop branch.
 
 git branch 
- * master               
+ * main               
 # should show  "* main"  highlighted.
 ``` 
 * Depending on how fast and how accurately you type these git commands will take 5 minutes or less.
