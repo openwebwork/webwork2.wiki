@@ -1,4 +1,7 @@
-Under construction by Mike Gage (January 6, 2018)
+
+## daemon_course, sendXMLRPC
+
+## incomplete instruction fragments
 
 These are instructions for installing a "daemon_course" in the WeBWorK container described in "Docker instructions for newbies" and using it to allow editing and rendering of PG problems from a standard command line editor. 
 The same daemon_course will also run exercises in PreTeXt documents.
