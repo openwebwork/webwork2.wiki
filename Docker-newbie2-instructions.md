@@ -64,4 +64,7 @@ Use `http` for now until we turn on SSL for `https` access and do not include th
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 ```
-
+### Summary
+* changes in `webwork2/.env`
+* changes in `webwork2/docker-compose.yml
+* changes in `webwork2/docker-config/apache
