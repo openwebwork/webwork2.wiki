@@ -65,6 +65,11 @@ Use `http` for now until we turn on SSL for `https` access and do not include th
 </VirtualHost>
 ```
 ### Summary
-* changes in `webwork2/.env`
+* changes in `webwork2/.env` to
+    * WEBWORK_DB_PASSWORD
+    * WEBWORK_MYSQL_ROOT_PASSWORD
 * changes in `webwork2/docker-compose.yml
-* changes in `webwork2/docker-config/apache
+    * hostname:
+    * WEBWORK_ROOT_URL:
+* changes in `webwork2/docker-config/apache/ooo-default.conf
+    * add <VirtualHost> segments for external domains addressing the docker container
