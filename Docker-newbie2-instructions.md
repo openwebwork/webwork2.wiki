@@ -71,5 +71,5 @@ Use `http` for now until we turn on SSL for `https` access and do not include th
 * changes in `webwork2/docker-compose.yml
     * hostname:
     * WEBWORK_ROOT_URL:
-* changes in `webwork2/docker-config/apache/ooo-default.conf
+* changes in `webwork2/docker-config/apache/000-default.conf
     * add <VirtualHost> segments for external domains addressing the docker container
