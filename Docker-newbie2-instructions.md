@@ -13,8 +13,8 @@ There is increased risk if your site can be reached from some ip address other t
 * If your webwork site run nicely with the command `localhost:8080/webwork2` (the choice of the port is up to you)  then you need to make the following changes in the container to access it via
 `mydomainName.net:8080/webwork2`. 
 
-1. If your docker container is `webwork2` then in the file `webwork2/docker-compose.yml` uncomment and change the `hosthame:` section to `myDomain.net`. (Do not add a port number or "webwork2" here.)
-
+1. If your docker container is `webwork2` then in the file `webwork2/docker-compose.yml` uncomment and change the `hostname:` section to `myDomain.net`. (Do not add a port number or "webwork2" here.)
+q/p
 2.  You can change the port number in the `.env` file by modifiying the environment variable `WEBWORK2_HTTP_PORT_ON_HOST` or by modifying the `ports` section of `docker-compose.yml` near line 187
 
 3.  Around line 248 override the WEBWORK_ROOT_URL environment variable by entering:
