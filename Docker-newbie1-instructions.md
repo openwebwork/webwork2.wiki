@@ -166,7 +166,7 @@ Before building the images and starting up the server for the first time, you pr
   - The "regular" (webworkWrite) DB password used by WeBWorK to communicate with the database is set in the hidden `.env` file on the line which begins `WEBWORK_DB_PASSWORD=setItBeforeFirstStartingTheDBcontainer`. The password for webworkWrite starts immediately after the `=` sign.
   - Also in `.env` edit the `WEBWORK_ROOT_PASSWORD=setItBeforeFirstStartingTheDBcontainer`, to choose an SQL `root` password for the mariaDB database.
 
-These notes are for those planning to build WeBWorK-2.16 to do  local work. Those interested in creating a production server should look at: https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker.
+These notes are for those planning to build WeBWorK-2.17 to do  local work. Those interested in creating a production server should look at: https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker.
 
 * sanity checks:
 
@@ -178,7 +178,7 @@ These notes are for those planning to build WeBWorK-2.16 to do  local work. Thos
 
 Now while still in the `webwork2` directory type
 ```
-docker build --tag webwork-base:forWW216 -f DockerfileStage1 .
+docker build --tag webwork-base:forWW217 -f DockerfileStage1 .
 docker-compose build
 ```
 
