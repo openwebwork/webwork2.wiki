@@ -118,8 +118,10 @@ docker rmi nginx  # will remove the image completely
 
 At this point you can read/skim the rest of the [Mac Instructions](https://docs.docker.com/docker-for-mac/), [Windows Instructions](https://docs.docker.com/docker-for-windows/), etc pages at your leisure. There are no changes that need to be made, but skimming to see what is available on this page can be helpful.
 
-There is a second [getting started](https://docs.docker.com/get-started/) page that is useful to read in order to get oriented. For example it explains the difference between a container and an image
-but first let's actually set up a webwork installation using docker. 
+There is a second [getting started](https://docs.docker.com/get-started/) page that is useful to read in order to get oriented. For example it explains the difference between a container and an image.  You might also like to skim
+https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises) 
+
+Next step:  actually set up a webwork installation using docker:   
 
 ## Download and install a WeBWorK container:
 
