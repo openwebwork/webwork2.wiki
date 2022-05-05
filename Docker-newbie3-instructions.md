@@ -7,8 +7,8 @@
 * * enable the SSL switch    SSL: 1   (SSL: 0  or commented line  #SSL: 1 disables SSL
 * * uncomment or redefine `WEBWORK_ROOT_URL`
 * * * `WEBWORK_ROOT_URL: https://MyDomainName.com`
-* * *          If uncommented, the entry should include `http` or `https`  e.g.  `http://localhost` or `https://myDomain.com`
-* * *          The default is `http://localhost (when the line is commented out)
+* * *  If uncommented, the entry should include `http` or `https`  e.g.  `http://localhost` or `https://myDomain.com`
+    *  The default is `http://localhost (when the line is commented out)
  
 ** in the `ports:` section 
 *** comment out `# - "${WEBWORK2_HTTP_PORT_ON_HOST}:80"`
