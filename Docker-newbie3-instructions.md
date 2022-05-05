@@ -31,6 +31,32 @@
 
 
 * edit `docker-config/ssl/default-ssl.conf` to add a virtual  segment for your `myDomain.com` server
+```
+     <VirtualHost *:443>
+                ServerAdmin support@mydomain.edu
+                DocumentRoot /var/www/michaelegage.com/html/
+                ServerName MyDomainName.com
+                ServerAlias MyOtherDomainName.net
 
+                UseCanonicalName On
 
-* add certificate and key (or better yet a link to the same) to docker-config/ssl/local
+                ErrorLog ${APACHE_LOG_DIR}/error.log
+                CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+                SSLEngine on
+
+                SSLCertificateFile      /etc/ssl/local/apache-selfsigned.crt
+                SSLCertificateKeyFile   /etc/ssl/local/apache-selfsigned.key
+ 
+                <FilesMatch "\.(cgi|shtml|phtml|php)$">
+                                SSLOptions +StdEnvVars
+                </FilesMatch>
+                <Directory /usr/lib/cgi-bin>
+                                SSLOptions +StdEnvVars
+                </Directory>
+
+        </VirtualHost>
+
+```
+
+* add certificate and key (or better yet a link to the same) to `docker-config/ssl/local`
