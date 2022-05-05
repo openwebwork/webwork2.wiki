@@ -16,6 +16,17 @@
        "80:80"  
        "443:443"
   * turn off the apache server for the computer or reassign the port it listens on to something other 80 and 443. (Alternatively assign the ports used in the docker to alternate ports -- say 8080 and 8443) otherwise you will be informed of port conflicts. 
-* edit docker-config/apache/000-default.....
-* edit docker-config/ssl/default-ssl.conf
+* edit `docker-config/apache/000-default to add a virtual  host for your `myDomain.com` server
+> <VirtualHost *:80>
+>     ServerName michaelegage.com 
+>     DocumentRoot /var/www/html
+>     ErrorLog ${APACHE_LOG_DIR}/error.log
+>     CustomLog ${APACHE_LOG_DIR}/access.log combined
+> </VirtualHost>
+ 
+
+
+* edit `docker-config/ssl/default-ssl.conf` to add a virtual  segment for your `myDomain.com` server
+
+
 * add certificate and key (or better yet a link to the same) to docker-config/ssl/local
