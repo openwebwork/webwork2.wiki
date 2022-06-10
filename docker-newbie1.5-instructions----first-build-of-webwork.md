@@ -3,7 +3,7 @@
 ### Github and git activity
 
 * The two Git config settings included below `-c core.autocrlf=false -c core.symlinks=true` should really only be needed on Windows (as these are the default values on Linux and MacOS X), however forcing them should not interfere with anything on Linux and MacOS X.
-* It is not necessary to install the `pg` repository below. You can skip that `git clone` instruction unless you plan to make changes to the core `pg` code, in which case you will also need to edit `webwork2/docker-compose.yml` to include your local `pg` tree at run-time. ( See https://github.com/openwebwork/webwork2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises) -- do this on the second time you build WW :-) )
+* It is not necessary to install the `pg` repository below. You can skip that `git clone` instruction unless you plan to make changes to the core `pg` code, in which case you will also need to edit `webwork2/docker-compose.yml` to include your local `pg` tree at run-time. ( See https://github.com/openwebwork/webwor1k2/wiki/Docker---things-to-get-used-to-(and-avoid-surprises) -- do this on the second time you build WW :-) )
 
 ```
 cd webwork_docker
@@ -17,65 +17,82 @@ git clone https://github.com/openwebwork/webwork2 -c core.autocrlf=false -c core
 # grab and install the pg repo
 
 cd webwork2
-# Change to the branch needed. (WeBWorK-2.16 is now part of the master branch so no change is needed.)
-# If you are doing advanced work you may want to switch to the develop branch.
 
 git branch 
  * main               
 # should show  "* main"  highlighted.
+
+# Change to the branch needed.
+#   If you are doing advanced work you may want to switch to the develop branch or some other special branch.
+#   If you intend to build a docker image using a special branch of WW/PG you will need to modify `docker-compose.yml` to use it.
+
 ``` 
 * Depending on how fast and how accurately you type these git commands will take 5 minutes or less.
-  * The revised files will run `OPL-update` automatically when the container is first run.
-    * this takes 20 minutes to complete.
+  * Typically a docker image will be able to download the OPL metadata from GitHub and avoid needed to locally run `OPL-update`.
+  * If there is a need to locally create the OPL database tables, the process takes quite some time (20+ minutes).
 
 ### Preparations before you build the Docker image
 
-Before proceeding, shut everything down in Docker and clear images. `docker ps -a` should be clear.
+Before proceeding, shut everything down in Docker and remove unwanted old images. `docker ps -a` should be clear.
 
 We are still in the webwork2 directory:
 ``` 
 ls
 ```
 If everything is successful the `ls` listing will show the usual webwork files but also the files   
-`Dockerfile`, `docker-compose.yml` and `docker-entrypoint.sh`
+`Dockerfile`, `DockerfileStage1`, `DockerfileStage2`, `docker-compose.yml`. Additional files are in the `docker-config` subdirectory including`docker-entrypoint.sh`.
 
 Before building the images and starting up the server for the first time, you probably should replace the default values of the database passwords. These passwords are easily changed only when the database is first started, by the first run of `docker-compose up` below.
-  - The "regular" (webworkWrite) DB password used by WeBWorK to communicate with the database is set in the hidden `.env` file on the line which begins `WEBWORK_DB_PASSWORD=setItBeforeFirstStartingTheDBcontainer`. The password for webworkWrite starts immediately after the `=` sign.
-  - Also in `.env` edit the `WEBWORK_ROOT_PASSWORD=setItBeforeFirstStartingTheDBcontainer`, to choose an SQL `root` password for the mariaDB database.
+  - The "regular" (webworkWrite) DB password used by WeBWorK to communicate with the database is set in the hidden `.env` file on the line which begins `WEBWORK_DB_PASSWORD=`. The password for webworkWrite starts immediately after the `=` sign.
+  - Also in `.env` edit the `WEBWORK_MYSQL_ROOT_PASSWORD=` line to set an SQL `root` password for the mariaDB database.
 
-These notes are for those planning to build WeBWorK-2.17 to do  local work. Those interested in creating a production server should look at: https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker.
+These notes are for those planning to build WeBWorK-2.16 (or WeBWorK-2.17) to do local work. Those interested in creating a production server should look at: https://github.com/openwebwork/webwork2/wiki/Running-a-production-WeBWorK-server-using-Docker.
 
 * sanity checks:
 
-	* git branch  should return `main`
-	* git status should show that the file `webwork2/.env` has been modified
-	* `git diff .env` should show only the new password has been changed
+	* `git branch`  should return `main` (or the branch you selected to use)
+	* `git status` should show that the file `webwork2/.env` has been modified
+	* `git diff .env` should show only the passwords you changed
 
-### Building the Docker image
+### Preparations for using a more recent version of WeBWorK:
+
+* If you want to build a Docker image for WeBWorK 2.17 before its formal release, you would need to:
+  1. `git checkout WeBWorK-2.17` (in the webwork2 directory)
+  2. Edit `docker-compose.yml` to set `WEBWORK2_BRANCH=WeBWorK-2.17` and `PG_BRANCH=PG-2.17` instead of using the `main` for these.
+  3. Use `--tag webwork-base:forWW217` below instead of `--tag webwork-base:forWW216`
+
+Similar changes can be used to make use of the `develop` branch or any other custom branch which has the Docker files suitable set up. The correct tag to use appears in the second `FROM` line of `DockerfileStage2` (the one which is in the `webwork2` directory you currently are in and which should be checked out the the relevant branch).
+
+### Building the Docker image (current release, WeBWorK 2.16 at the time this was written)
+
+#### Stage 1 (OS layer):
 
 Now while still in the `webwork2` directory type
 ```
-docker build --tag webwork-base:forWW217 -f DockerfileStage1 .
-docker-compose build
+docker build --tag webwork-base:forWW216 -f DockerfileStage1 .
 ```
 
-You will now have to wait for a while.  The terminal window will scroll through lots of lines to 
-let you know that something is running.  
+Note: For WeBWorK 2.17 the tag above should be `webwork-base:forWW217`. For a different branch check what value appears in the second `FROM` line in `DockerfileStage2`.
 
-You can see that it is installing a lot of things for the ubuntu version of the Linux operating system.
-Eventually it installs several additional CPAN modules, and does necessary configuration for WeBWorK.
+The `docker build` command takes quite some time. The terminal window will scroll through lots of lines to 
+let you know that something is running. You can see that it is installing a lot of things for the ubuntu version of the Linux operating system. Eventually it installs several additional CPAN modules.
+
+After building the underlying operating system layer, we build an additional later with WeBWorK in stage 2.
+
+#### Stage 2 (webwork):
+Run: 
+```
+docker-compose build
+```
+This phase builds the WeBWorK code on top of the operating system. It should not take long.
+
+The two stage process makes it faster and easier to update the "webwork" part of the Docker image.
 
 Once the build process is complete you should see a line like
 ```
 Successfully tagged webwork:latest
 ```
-Having built the underlying operating system we now build WeBWorK:
 
-Stage 2:
-```
-docker-compose build
-```
-This phase builds the WeBWorK code on top of the operating system. It should not take long.
 
 ### Starting up the WeBWorK container
 ```
@@ -84,7 +101,7 @@ docker-compose up
 This ties everything together and again will take some time, 5 to 10 minutes as the installation
 lines fly by. 
 Toward the end there are lines about creating the
-mysql (dabase) application db_1 and finally the webwork application app_1.  Then the admin
+mysql (database) application db_1 and finally the webwork application app_1.  Then the admin
 course is created and then it sets up the OPL and related databases.  Setting up the OPL
 also takes some time, be patient.
 
@@ -151,10 +168,21 @@ the "docker-compose up".  This is obviously not good.  In some cases I had to go
 `docker container ps -a` and `docker images` should all be empty.  If they are not use 
 `docker container rm <id>` and `docker rmi <id>` to remove them.  You only need to type the first couple of numbers/letters of the SHA identifier -- not the whole thing. 
   * <s>The docker set up is still fragile.  We hope to break it into pieces so that webwork2, pg, mysql and OPL are all handled separately.  This way if one download fails you don't have to start the entire process over.  In particular you can update changes to webwork2 and pg without necessarily rebuilding the OPL database. </s> With WeBWorK-2.16 (which is also now the 'main' download) the docker build process has been split into pieces so that the operating system layer (Stage 1) doesn't need to be rebuilt each time you make changes. 
-* If you want to force a rebuild of the base OS image (the one which installs lots of Ubuntu packages, etc.) you would:
-cd into `webwork2` directory (as usual)
-run: `docker build --no-cache --tag webwork-base:forWW217 -f DockerfileStage1 .`
-using the --no-cache setting to force Docker not to use cached layers from the prior builds.
+
+### Building updated Docker images:
+
+* If you want to force a rebuild of the base OS image (the one which installs lots of Ubuntu packages, etc.) to get updates to the base OS you would:
+  1. cd into `webwork2` directory (as usual)
+  2. Run: `docker pull ubuntu:20.04` (gets an update version of the Ubuntu base image)
+  3. Run: `docker pull alpine/git` 
+  3. Run: `docker build --no-cache --tag webwork-base:forWW216 -f DockerfileStage1 .`
+  4. (If WW 2.17 is in use the tag should be `webwork-base:forWW217` in the prior line).
+* If you want to rebuild the webwork layer of the image (to get updated webwork code from GitHub) you would:
+  1. cd into `webwork2` directory (as usual)
+  2. Run: `docker-compose build --no-cache`
+* Using the `--no-cache` setting to forces Docker not to use cached layers from the prior builds, so it will rebuild everything using the latest versions.
+* You can get an updated version of MariaDB 10.4 using
+  *. `docker pull mariadb:10.4`
 
 ## Next step
 
